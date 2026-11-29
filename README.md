@@ -12,9 +12,9 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 |---|---|---|
 | Pandas : nettoyer et préparer | premier coup d'œil, doublons, valeurs manquantes, outliers (IQR), merge, dates, texte, groupby, tests statistiques | ✅ disponible |
 | Python : les bases | variables, conditions, boucles, chaînes, listes, dictionnaires, tuples, sets, fonctions, modules, exceptions, PEP 8, JSON | ✅ disponible |
-| SQL (MySQL) | modéliser, créer, interroger, joindre | à venir |
 | Terminal, VS Code, Git et GitHub | terminal, VS Code, environnement virtuel, Git en local, branches et conflits, GitHub, travail en équipe | ✅ disponible |
 | Graphiques | df.plot, Matplotlib, Seaborn, lire un graphique | à venir |
+| SQL | MERISE (MCD, MLD, MPD), création des tables, requêtes, agrégats, jointures, sous-requêtes, CTE, vues, fonctions de fenêtrage, entrepôt et ETL, brief classicmodels | ✅ disponible |
 | Machine Learning | démarche commune, train / test, encodage, mise à l'échelle, régression, classification (logistique, arbres, forêts, k-NN), métriques, similarité, K-means, NLP | ✅ disponible (complété au fil du module) |
 
 ## Ce qu'on trouve sur le site

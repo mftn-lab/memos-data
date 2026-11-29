@@ -280,7 +280,7 @@ footer .fsub{margin:0 0 16px}
 .tg.empty{display:none}
 .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .lab .lang{margin-left:auto;flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:4px 8px;border-radius:6px;color:var(--lc);background:color-mix(in srgb,var(--lc) 13%,transparent);white-space:nowrap}
-.lang.lpy{--lc:#2f6fd6}.lang.lsh{--lc:#c25410}.lang.lnb{--lc:#7a4cc9}.lang.lfi{--lc:#5a6475}
+.lang.lpy{--lc:#2f6fd6}.lang.lsh{--lc:#c25410}.lang.lnb{--lc:#7a4cc9}.lang.lfi{--lc:#5a6475}.lang.lsq{--lc:#2e7d32}
 .sh{padding-bottom:12px;border-bottom:2px solid color-mix(in srgb,var(--gc) 30%,transparent);margin-bottom:18px}
 .favbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:12px 16px;border:1px solid color-mix(in srgb,#e8a400 45%,var(--line));border-left:5px solid #e8a400;border-radius:14px;background:color-mix(in srgb,#e8a400 9%,var(--bg))}
 .favbar b{font-size:16px}
@@ -441,7 +441,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"lambda": [["pandas-nettoyage.html", "lambda", "La même chose en une ligne (lambda)", "Pandas"]], "creer-fonction": [["pandas-nettoyage.html", "apply", "Appliquer sa propre fonction (apply)", "Pandas"]], "split-join": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "methodes-chaine": [["pandas-nettoyage.html", "str-base", "Espaces, majuscules, caractères à remplacer", "Pandas"]], "and-or-not": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"]], "creer-dict": [["pandas-nettoyage.html", "map-replace", "Remplacer des valeurs", "Pandas"]], "trier-liste": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "set-doublons": [["pandas-nettoyage.html", "doublons-compter", "Compter et voir les doublons", "Pandas"]], "types-base": [["pandas-nettoyage.html", "types", "Comprendre les types de colonnes", "Pandas"]], "convertir": [["pandas-nettoyage.html", "astype", "Changer le type d'une colonne", "Pandas"]], "importer": [["pandas-nettoyage.html", "importer", "Importer pandas", "Pandas"]], "lire-erreur": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "print-debug": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "creer-module": [["git.html", "lancer-script", "Exécuter un script Python", "Git & VS Code"]], "flake8": [["git.html", "pip", "Installer et regarder ses bibliothèques", "Git & VS Code"]], "catalogue-erreurs": [["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "parcourir-liste": [["ml.html", "stop-words", "Retirer les mots vides et la ponctuation", "Machine Learning"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"lambda": [["pandas-nettoyage.html", "lambda", "La même chose en une ligne (lambda)", "Pandas"]], "creer-fonction": [["pandas-nettoyage.html", "apply", "Appliquer sa propre fonction (apply)", "Pandas"]], "split-join": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "methodes-chaine": [["pandas-nettoyage.html", "str-base", "Espaces, majuscules, caractères à remplacer", "Pandas"], ["sql.html", "texte", "Les fonctions de texte", "SQL"]], "and-or-not": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"]], "creer-dict": [["pandas-nettoyage.html", "map-replace", "Remplacer des valeurs", "Pandas"]], "trier-liste": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "set-doublons": [["pandas-nettoyage.html", "doublons-compter", "Compter et voir les doublons", "Pandas"]], "types-base": [["pandas-nettoyage.html", "types", "Comprendre les types de colonnes", "Pandas"]], "convertir": [["pandas-nettoyage.html", "astype", "Changer le type d'une colonne", "Pandas"]], "importer": [["pandas-nettoyage.html", "importer", "Importer pandas", "Pandas"]], "lire-erreur": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "print-debug": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "creer-module": [["git.html", "lancer-script", "Exécuter un script Python", "Git & VS Code"]], "flake8": [["git.html", "pip", "Installer et regarder ses bibliothèques", "Git & VS Code"]], "catalogue-erreurs": [["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "parcourir-liste": [["ml.html", "stop-words", "Retirer les mots vides et la ponctuation", "Machine Learning"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -3294,6 +3294,14 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -3303,7 +3311,7 @@ function loadF(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } 
 function saveF(f){ mem = f; try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
 const memoA = document.querySelector('.pdfm a[href*="pdf/memo-"]');
 const MEMO = memoA ? memoA.getAttribute("href").match(/memo-([a-z]+)/)[1] : "memo";
-const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html"}[MEMO] || location.pathname.split("/").pop();
+const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html"}[MEMO] || location.pathname.split("/").pop();
 const TITLE = document.querySelector(".top h1") ? document.querySelector(".top h1").textContent.trim() : document.title;
 const STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 const k = (id) => PAGE + "#" + id;
@@ -3422,7 +3430,7 @@ if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend",
 
 /* ---------- Voir aussi ---------- */
 const SEE = window.SEE || {};
-const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a"};
+const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32"};
 const LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 Object.keys(SEE).forEach((id) => {
   const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
@@ -3470,7 +3478,9 @@ function langOf(code){
   if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
   if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
   if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
+  if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (SHELL.test(t)) return ["Git Bash", "lsh"];
+  if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|SHOW|USE|DESCRIBE|START|SET|TRUNCATE)\b/.test(t)) return ["SQL", "lsq"];
   return ["Python", "lpy"];
 }
 document.querySelectorAll(".snip").forEach((sn) => {
@@ -3592,14 +3602,6 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 }
 </script>
 <script>/*SON*/
