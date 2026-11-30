@@ -1953,9 +1953,9 @@ const FIGS = {
     const asso = (cx, cy, n, extra) => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="52" ry="' + (extra ? 26 : 19) + '" class="ft o2 st"/>' + TX(cx, cy + (extra ? -2 : 5), n, "s", "middle") + (extra ? TX(cx, cy + 15, extra, "acc xs", "middle") : "");
     return SV("0 0 600 250", ent(10, 30, "CLIENT", "nom, email…") + ent(470, 30, "CATÉGORIE", "intitulé…")
       + ent(10, 170, "VENTE", "date") + ent(470, 170, "PRODUIT", "nom, prix, stock")
-      + LN(70, 86, 70, 170, "sm") + asso(70, 128, "Passer") + TX(80, 104, "(0,n)", "b xs acc2") + TX(80, 162, "(1,1)", "b xs acc2")
-      + LN(530, 86, 530, 170, "sm") + asso(530, 128, "Contenir") + TX(540, 104, "(0,n)", "b xs acc2") + TX(540, 162, "(1,1)", "b xs acc2")
-      + LN(130, 198, 470, 198, "sm") + asso(300, 198, "Concerner", "quantité") + TX(140, 190, "(1,n)", "b xs acc2") + TX(462, 190, "(0,n)", "b xs acc2", "end")
+      + LN(70, 86, 70, 109, "sm") + LN(70, 147, 70, 170, "sm") + asso(70, 128, "Passer") + TX(80, 104, "(0,n)", "b xs acc2") + TX(80, 162, "(1,1)", "b xs acc2")
+      + LN(530, 86, 530, 109, "sm") + LN(530, 147, 530, 170, "sm") + asso(530, 128, "Contenir") + TX(540, 104, "(0,n)", "b xs acc2") + TX(540, 162, "(1,1)", "b xs acc2")
+      + LN(130, 198, 248, 198, "sm") + LN(352, 198, 470, 198, "sm") + asso(300, 198, "Concerner", "quantité") + TX(140, 190, "(1,n)", "b xs acc2") + TX(462, 190, "(0,n)", "b xs acc2", "end")
       + TX(300, 60, "« Une catégorie contient de 0 à n produits ;", "m xs", "middle") + TX(300, 78, "un produit appartient à 1 et 1 seule catégorie. »", "m xs", "middle"),
       "Le MCD du cours : quatre entités, trois associations, et une donnée portée par l'association Concerner, la quantité. Chaque cardinalité est posée du côté de l'entité qui « parle ».");
   },
@@ -1978,15 +1978,17 @@ const FIGS = {
   },
 
   /* Le schéma de sales_db */
-  schema: () => SV("0 0 600 300", DEFS
+  schema: () => SV("0 0 620 330", DEFS
     + TBL(8, 10, 170, "customer", ["id PK", "firstname", "lastname", "email", "phone"], "fv")
     + TBL(214, 10, 170, "sale", ["id PK", "sale_date", "customer_id FK"], "fb")
     + TBL(420, 10, 172, "category", ["id PK", "category_name", "description"], "ft")
     + TBL(214, 150, 170, "sale_product", ["sale_id PK FK", "product_id PK FK", "quantity"], "fo")
-    + TBL(420, 136, 172, "product", ["id PK", "product_name", "description", "price", "stock", "category_id FK"], "ft")
-    + AR(214, 94, 180, 54, "ar sv") + AR(298, 194, 298, 96, "ar") + AR(384, 214, 420, 160, "ar")
-    + '<path d="M592 270 q 34 -100 2 -214" class="ar" marker-end="url(#mfa)"/>'
-    + TX(8, 270, "Les flèches vont de la clé étrangère", "m xs") + TX(8, 288, "vers la clé primaire qu'elle référence.", "m xs"),
+    + TBL(420, 170, 172, "product", ["id PK", "product_name", "description", "price", "stock", "category_id FK"], "ft")
+    + '<path d="M214 90H196V50H180" class="ar sv" marker-end="url(#mfa)"/>'
+    + '<path d="M384 190H402V50H386" class="ar" marker-end="url(#mfa)"/>'
+    + '<path d="M384 210H418" class="ar" marker-end="url(#mfa)"/>'
+    + '<path d="M592 310H608V50H594" class="ar" marker-end="url(#mfa)"/>'
+    + TX(8, 280, "Les flèches vont de la clé étrangère", "m xs") + TX(8, 298, "vers la clé primaire qu'elle référence.", "m xs"),
     "Le MPD final de sales_db : cinq tables. product et sale portent chacune une clé étrangère (règle 2), sale_product en porte deux qui forment sa clé primaire (règle 3)."),
 
   /* Normalisation */
