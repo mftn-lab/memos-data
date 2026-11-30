@@ -254,8 +254,13 @@ mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-sha
 @keyframes flash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,#e8a400 55%,transparent)}}
 #favall .fc{font-size:12px;font-weight:800;min-width:18px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,#e8a400 22%,transparent);color:inherit}
 #favall .fc:empty{display:none}
-.tpdf{margin:22px 0 10px;padding:14px 12px 12px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
-.tpdf h4{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink)}
+.tpdf{margin:18px 0 10px;border-top:1px dashed var(--line);padding-top:10px}
+.tpdf summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:8px}
+.tpdf summary::-webkit-details-marker{display:none}
+.tpdf summary:hover{color:var(--ink);background:var(--bg2)}
+.tpdf summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;transition:transform .15s;opacity:.7}
+.tpdf[open] summary::after{transform:rotate(45deg)}
+.tpdf .tpb{margin:6px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
 .prow{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px}
 .prow .pn{flex:1;min-width:0;color:var(--mute);display:flex;align-items:center;gap:7px}
 .prow .pn::before{content:"";flex:none;width:8px;height:8px;border-radius:3px;background:var(--gc)}
@@ -279,6 +284,10 @@ footer .fsub{margin:0 0 16px}
 .totop:hover{color:var(--blue);border-color:var(--blue)}
 @media (max-width:700px){.totop{right:14px;bottom:14px;width:42px;height:42px}}
 .tg h4{cursor:pointer;user-select:none;border-radius:8px;padding:5px 8px;margin:0 0 4px;transition:background .15s}
+.tgall{display:flex;gap:6px;margin:0 0 12px;padding:0 2px}
+.tgall button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:5px 8px;cursor:pointer;transition:color .15s,border-color .15s}
+.tgall button:hover{color:var(--ink);border-color:var(--mute)}
+.tgall svg{flex:none}
 .tg h4:hover{background:color-mix(in srgb,var(--gc) 10%,transparent)}
 .tg h4 .tgn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--mute);display:none}
 .tg h4::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .15s;opacity:.7}
@@ -306,7 +315,6 @@ footer .fsub{margin:0 0 16px}
 #favall{--tc:var(--amberl)}
 .bar .pdfm summary.tb{--tc:var(--redl)}
 #theme{--tc:var(--orange)}
-#son{--tc:var(--teal)}
 #favall[aria-pressed=true] svg{fill:currentColor}
 .pnav{display:flex;align-items:center;gap:12px;margin:34px 0 10px;padding:14px 0 0;border-top:1px solid var(--line)}
 .pnav .pc{flex:1;text-align:center;font-size:13.5px;font-weight:600;color:var(--mute)}
@@ -1201,7 +1209,7 @@ const whole = document.querySelector('.pdfm a[href$="-court.pdf"]') ? document.q
 const DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const row = (name, pdf, col, all) => '<div class="prow' + (all ? " all" : "") + '" style="--gc:var(--' + col + ')"><span class="pn">' + name + '</span><a href="' + pdf.replace(".pdf", "-court.pdf") + '" download title="Version courte">court</a><a href="' + pdf + '" download title="Version complète, avec les « Pourquoi ? »">complet</a></div>';
 const rows = (whole ? row("Tout le mémo", whole, "blue", true) : "") + parts.map((p) => row(esc(p[0]), p[1], p[2])).join("");
-if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend", '<div class="tpdf"><h4>' + DL + "Télécharger en PDF</h4>" + rows + "</div>");
+if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend", '<details class="tpdf"><summary>' + DL + "Télécharger en PDF</summary><div class=\"tpb\">" + rows + "</div></details>");
 
 
 /* ---------- Voir aussi ---------- */
@@ -1292,6 +1300,18 @@ groupsT.forEach((g) => {
   if (h && !h.querySelector(".tgn")) h.insertAdjacentHTML("beforeend", '<span class="tgn">' + n + "</span>");
   if (h) h.addEventListener("click", () => { if (filtering()) g.classList.toggle("shut"); else toggleGroup(groupsT.indexOf(g)); });
 });
+if (!tocEl.querySelector(".tgall")) {
+  const UNF = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>';
+  const FLD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>';
+  tocEl.insertAdjacentHTML("afterbegin", '<div class="tgall"><button type="button" data-all="1" title="Ouvrir toutes les parties">' + UNF + 'Tout déplier</button><button type="button" data-all="0" title="Replier toutes les parties">' + FLD + 'Tout replier</button></div>');
+  tocEl.querySelector(".tgall").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-all]"); if (!b) return;
+    const on = b.dataset.all === "1";
+    if (filtering()) { groupsT.forEach((g) => g.classList.toggle("shut", !on)); return; }
+    openSet = on ? new Set(GROUPS.map((_, i) => i)) : new Set();
+    saveOpen(); applyPart(); layout(); spy();
+  });
+}
 var openG = null;
 function accordion(){ if (typeof syncToc === "function" && typeof openSet !== "undefined") syncToc(); }
 
