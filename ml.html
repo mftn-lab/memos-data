@@ -1761,7 +1761,16 @@ quartiers = imputer.fit_transform(taxis[["pickup_borough"]])
   {id:"pipe-branches", but:"Assembler cases vides, encodage, mise à l'échelle et modèle dans un seul objet, qui accepte les données brutes.", u:1, t:"Le pipeline complet : préparation et modèle", k:"pipeline complet branche num cat imputer scaler encoder columntransformer modele schema",
    lead:"Il ne reste qu'à tout assembler. Chaque branche du `ColumnTransformer` peut elle-même être un petit pipeline à deux étapes : d'abord boucher les trous, puis préparer.",
    fig:"pipeline",
-   s:[["Les deux branches, puis la préparation", c`from sklearn.compose import ColumnTransformer
+   s:[["Étape 1 : charger les données et ranger les colonnes en deux listes", c`import seaborn as sns
+
+taxis = sns.load_dataset("taxis")
+
+# ← à adapter : les noms des colonnes de TON tableau
+colonnes_num = ["distance", "passengers"]                 # les colonnes chiffrées
+colonnes_cat = ["color", "payment", "pickup_borough"]     # les colonnes texte
+
+X = taxis[colonnes_num + colonnes_cat]   # les colonnes brutes, cases vides comprises
+y = taxis["fare"]                        # ← à adapter : la colonne à prédire`],["Étape 2 : une branche par liste, puis la préparation qui les réunit", c`from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -1772,27 +1781,30 @@ branche_num = Pipeline([
     ("scaler", StandardScaler()),
 ])
 
-# branche catégorielle : la valeur la plus fréquente, PUIS l'encodage
+# branche texte : la valeur la plus fréquente, PUIS l'encodage
 branche_cat = Pipeline([
     ("imputer", SimpleImputer(strategy="most_frequent")),
     ("encoder", OneHotEncoder(handle_unknown="ignore")),
 ])
 
+# chaque branche reçoit SA liste de colonnes
 preparation = ColumnTransformer([
     ("num", branche_num, colonnes_num),
     ("cat", branche_cat, colonnes_cat),
-])`],["Le pipeline final : la préparation, puis le modèle", c`X = taxis[colonnes_num + colonnes_cat]   # les colonnes brutes, cases vides comprises
-y = taxis["fare"]
+])`],["Étape 3 : découper, puis assembler la préparation et le modèle", c`from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 pipeline = Pipeline([
     ("preparation", preparation),
-    ("modele", LinearRegression()),
+    ("modele", LinearRegression()),       # ← à adapter : le modèle
 ])
 pipeline.fit(X_train, y_train)
 print(f"R² test : {pipeline.score(X_test, y_test):.3f}")`]],
+   tab:[["Ce que tu adaptes à ton projet","Où","Exemple des taxis","Exemple des prêts"],["les colonnes chiffrées","`colonnes_num`","distance, passengers","revenu_mensuel, montant_pret_k…"],["les colonnes texte","`colonnes_cat`","color, payment, pickup_borough","situation, diplome, zone…"],["la colonne à prédire","`y`","`fare` (un prix)","`pret_accorde` (oui / non)"],["le modèle","l'étape `\"modele\"`","`LinearRegression()`","`LogisticRegression(max_iter=1000)`"],["tout le reste","branches, préparation, découpage","ne change pas","ne change pas"]],
    why:"Pourquoi un imputer sur les colonnes chiffrées des taxis, alors qu'elles n'ont aucune case vide ? Parce que le pipeline doit être prêt pour la production : une nouvelle course peut arriver sans distance. On protège chaque colonne, pas seulement celles qui ont des trous aujourd'hui.",
-   tip:"Ce squelette se recopie de projet en projet. D'une fois sur l'autre, tu ne changes que **trois choses** : la liste des colonnes chiffrées, la liste des colonnes texte, et le modèle au bout (une `LinearRegression` pour un nombre, une `LogisticRegression` pour une catégorie, un k-NN pour essayer, qui profite au passage de la mise à l'échelle déjà en place)."},
+   tip:"Ce squelette se recopie de projet en projet : repère les lignes marquées « ← à adapter », tout le reste reste identique. Une colonne que tu oublies dans les deux listes disparaît sans prévenir : relis-les avec `X.columns` sous les yeux. Pour une catégorie, mets une `LogisticRegression` ; pour essayer un k-NN, il profite de la mise à l'échelle déjà en place."},
   {id:"pipe-prets", but:"Donner un premier avis sur une demande de prêt, à partir de données brutes et incomplètes, même pour une zone jamais vue.", t:"Ton exercice : les demandes de prêt", k:"exercice pret credit pipeline logisticregression classification demandes_pret montagne predict_proba knn sexe discrimination",
    lead:"Une banque veut un premier avis automatique sur chaque demande de prêt. Le fichier a tout pour piéger : des chiffres, du texte, et des trous un peu partout. C'est le cas typique où un pipeline s'impose.",
    s:[["Ranger les colonnes en deux listes", c`colonnes_num = ["revenu_mensuel", "revenu_co_emprunteur", "montant_pret_k",
