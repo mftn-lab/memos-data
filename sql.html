@@ -2460,10 +2460,14 @@ search = function(){
   favBar();
 };
 const favBtn = document.getElementById("favall");
-if (favBtn) favBtn.addEventListener("click", () => {
-  favMode = !favMode; favSel = "f"; favBtn.setAttribute("aria-pressed", favMode);
-  search(); window.scrollTo({top: document.querySelector(".bar").offsetTop});
-});
+/* Le bouton Favoris ouvre la page qui regroupe tout (★ et couleurs, tous mémos) */
+if (favBtn) {
+  const a = document.createElement("a");
+  a.id = favBtn.id; a.className = favBtn.className; a.innerHTML = favBtn.innerHTML;
+  a.href = "favoris.html?memo=" + PAGE; a.title = "Mes favoris ★ et mes fiches de couleur, tous mémos";
+  a.addEventListener("click", () => { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} });
+  favBtn.replaceWith(a);
+}
 
 /* ---------- Mode Favoris : bandeau avec le PDF de ce mémo ---------- */
 function favBar(){
@@ -2632,7 +2636,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePas(); });
 
-document.addEventListener("click", (e) => { const a = e.target.closest("a[data-coul]"); if (a) { e.preventDefault(); voirCouleur(a.dataset.coul); } });
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-coul]"); if (a) { try { sessionStorage.setItem("memos-favvue", a.dataset.coul); sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
 /* ---------- Réglette : où j'en suis dans ce mémo ---------- */
 function loadL(){ try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch (x) { return {}; } }
 function regl(){
@@ -2647,7 +2651,7 @@ function regl(){
   box.innerHTML = '<div class="rh"><b>Où j\'en suis</b><span>' + (pos >= 0 ? "fiche " + (pos + 1) + " / " + n : n + " fiches") + "</span></div>"
     + '<div class="rbar" title="' + (pos >= 0 ? "Aller à mon repère" : "Pas de repère : clique sur le rond d\'une fiche, puis sur ⚑") + '">' + (pos >= 0 ? '<span class="rf" style="width:' + pct(pos) + '"></span>' : "") + ticks.join("") + (pos >= 0 ? '<span class="rm" style="left:' + pct(pos) + '"></span>' : "") + "</div>"
     + (pos >= 0 ? '<a class="rgo" href="#' + L.id + '" title="' + esc(L.t) + '">↳ ' + esc(L.t) + "</a>" : "")
-    + (cnt.v + cnt.o + cnt.r ? '<div class="rc">' + ["r", "o", "v"].filter((v) => cnt[v]).map((v) => '<a href="#" data-coul="' + v + '" title="Voir mes fiches de cette couleur"><i class="' + v + '"></i>' + cnt[v] + "</a>").join("") + "</div>" : "");
+    + (cnt.v + cnt.o + cnt.r ? '<div class="rc">' + ["r", "o", "v"].filter((v) => cnt[v]).map((v) => '<a href="favoris.html?vue=' + v + '&memo=' + PAGE + '" data-coul="' + v + '" title="Voir mes fiches de cette couleur"><i class="' + v + '"></i>' + cnt[v] + "</a>").join("") + "</div>" : "");
 }
 document.addEventListener("click", (e) => {
   if (!e.target.closest("#regl .rbar, #regl .rgo")) return;

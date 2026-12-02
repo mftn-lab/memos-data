@@ -137,12 +137,12 @@ if (!DATA.some((m) => m.page === only)) only = "";
 const SNIPS = [];
 function draw(){
   const FAV = load(), ET = loadE(), fav = {}; SNIPS.length = 0;
-  if (AUTO && (AUTO = false, true) && vue === "f" && !Object.keys(FAV).length) { const c = ["r", "o", "v"].find((x) => Object.values(ET).includes(x)); if (c) vue = c; }
+  if (AUTO && (AUTO = false, true) && vue === "f") { const inF = Object.keys(FAV).some((k) => !only || k.indexOf(only + "#") === 0), inE = Object.keys(ET).some((k) => !only || k.indexOf(only + "#") === 0); if (!inF && (inE || Object.keys(ET).length)) vue = "t"; }
   if (vue === "f") Object.assign(fav, FAV); else Object.keys(ET).forEach((k) => { if (vue === "t" ? ["v", "o", "r"].includes(ET[k]) : ET[k] === vue) fav[k] = 1; });
   const nb = {f: Object.keys(FAV).length, t: 0, v: 0, o: 0, r: 0}; Object.values(ET).forEach((x) => { if (nb[x] !== undefined) { nb[x]++; nb.t++; } });
   document.getElementById("vues").innerHTML = ["f", "t", "r", "o", "v"].map((x) => '<button type="button" class="' + x + (x === vue ? " on" : "") + '" data-v="' + x + '" data-n="' + nb[x] + '" title="' + VUES[x] + '">' + (x === "f" ? "★ Favoris" : x === "t" ? '<span class="tri"><i class="r"></i><i class="o"></i><i class="v"></i></span>Toutes' : "<i></i>") + " " + nb[x] + "</button>").join("");
   document.getElementById("h1").innerHTML = (vue === "f" ? H1 : "") + VUES[vue];
-  document.getElementById("raz").style.display = nb.v + nb.o + nb.r || Object.keys((() => { try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch (e) { return {}; } })()).length ? "" : "none";
+
   let n = 0, html = "";
   const counts = {};
   DATA.forEach((m) => { counts[m.page] = m.cards.filter((c) => fav[m.page + "#" + c.id]).length; });
