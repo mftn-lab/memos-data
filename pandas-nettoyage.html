@@ -1276,7 +1276,13 @@ Object.keys(SEE).forEach((id) => {
   const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
   cd.insertAdjacentHTML("beforeend", '<div class="see"><span>' + LINK + "Voir aussi</span>" + SEE[id].map((l) => '<a href="' + (l[0] === PAGE ? "#" + l[1] : l[0]) + '" data-page="' + l[0] + '" data-go="' + l[1] + '" style="--mc:' + (MC[l[0]] || "var(--blue)") + '">' + (l[0] === PAGE ? "" : "<b>" + esc(l[3]) + "</b>") + esc(l[2]) + "</a>").join("") + "</div>");
 });
-function flashTo(el){ reveal(el); el.scrollIntoView({block: "center", behavior: "smooth"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }
+function flashTo(el){
+  reveal(el);
+  const go = (how) => { const bar = document.querySelector(".bar"); window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 14), behavior: how}); };
+  requestAnimationFrame(() => { go("smooth"); setTimeout(() => go("instant"), 900); setTimeout(() => go("instant"), 1150); });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700);
+}
+window.flashTo = flashTo; window.showBack = (...a) => showBack(...a);
 document.addEventListener("click", (e) => {
   const a = e.target.closest(".see a"); if (!a) return;
   if (a.dataset.page === PAGE) {
