@@ -376,10 +376,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .regl{margin:0 2px 12px;padding:9px 10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--bg2);font-size:12.5px;color:var(--mute)}
 .regl .rh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
 .regl .rh b{color:var(--ink);font-weight:650}
-.rbar{position:relative;height:6px;border-radius:99px;background:color-mix(in srgb,var(--mute) 22%,transparent);cursor:pointer}
+.rbar{position:relative;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--mute) 22%,transparent);cursor:pointer}
 .rbar .rf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--blue) 55%,transparent)}
-.rbar .rm{position:absolute;top:-3px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
-.rbar .rt{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px}
+.rbar .rm{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.rbar .rt{position:absolute;top:0;bottom:0;min-width:2px}
 .rbar .rt.v{background:#2e9d5a}.rbar .rt.o{background:#e8930c}.rbar .rt.r{background:#d93a3a}
 .regl .rgo{display:block;margin-top:7px;color:var(--ink);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .regl .rgo:hover{text-decoration:underline}
@@ -1730,11 +1730,11 @@ function regl(){
   if (!box) { box = document.createElement("div"); box.id = "regl"; box.className = "regl"; toc.insertBefore(box, toc.firstChild); }
   const L = loadL()[PAGE], E = loadE(), n = ORDERIDS.length;
   const pos = L ? ORDERIDS.indexOf(L.id) : -1;
-  const pct = (i) => (n > 1 ? (i / (n - 1)) * 100 : 0).toFixed(2) + "%";
+  const pct = (i) => (n ? (i / n) * 100 : 0).toFixed(3) + "%", mid = (i) => (n ? ((i + 0.5) / n) * 100 : 0).toFixed(3) + "%", w = "calc(" + (n ? 100 / n : 0).toFixed(3) + "% + 0.5px)";
   const cnt = {v: 0, o: 0, r: 0}, ticks = [];
-  ORDERIDS.forEach((id, i) => { const v = E[k(id)]; if (v) { cnt[v]++; ticks.push('<span class="rt ' + v + '" style="left:' + pct(i) + '"></span>'); } });
+  ORDERIDS.forEach((id, i) => { const v = E[k(id)]; if (v) { cnt[v]++; ticks.push('<span class="rt ' + v + '" style="left:' + pct(i) + ';width:' + w + '"></span>'); } });
   box.innerHTML = '<div class="rh"><b>Où j\'en suis</b><span>' + (pos >= 0 ? "fiche " + (pos + 1) + " / " + n : n + " fiches") + "</span></div>"
-    + '<div class="rbar" title="' + (pos >= 0 ? "Aller à mon repère" : "Pas de repère : clique sur le rond d\'une fiche, puis sur ⚑") + '">' + (pos >= 0 ? '<span class="rf" style="width:' + pct(pos) + '"></span>' : "") + ticks.join("") + (pos >= 0 ? '<span class="rm" style="left:' + pct(pos) + '"></span>' : "") + "</div>"
+    + '<div class="rbar" title="' + (pos >= 0 ? "Aller à mon repère" : "Pas de repère : clique sur le rond d\'une fiche, puis sur ⚑") + '">' + ticks.join("") + (pos >= 0 ? '<span class="rm" style="left:' + mid(pos) + '"></span>' : "") + "</div>"
     + (pos >= 0 ? '<a class="rgo" href="#' + L.id + '" title="' + esc(L.t) + '">↳ ' + esc(L.t) + "</a>" : "")
     + (cnt.v + cnt.o + cnt.r ? '<div class="rc">' + ["r", "o", "v"].filter((v) => cnt[v]).map((v) => '<a href="favoris.html?vue=' + v + '&memo=' + PAGE + '" data-coul="' + v + '" title="Voir mes fiches de cette couleur"><i class="' + v + '"></i>' + cnt[v] + "</a>").join("") + "</div>" : "");
 }
