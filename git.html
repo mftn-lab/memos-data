@@ -521,6 +521,119 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 const c = String.raw;
 const GOLD = [["1. Récupérer la dernière version (en équipe)", c`git pull`], ["2. Voir ce qui a changé", c`git status`], ["3. Préparer les fichiers modifiés", c`git add .`], ["4. Enregistrer une étape", c`git commit -m "Ajoute le filtre sur les dates"`], ["5. Envoyer sur GitHub", c`git push`]];
 const GROUPS = [
+{g:"Mettre en place un projet data", col:"green", sections:[
+ {id:"guide-projet", ic:"rocket", t:"Du dossier vide à GitHub, étape par étape", cards:[
+  {id:"gp-routine", t:"La routine en un coup d'œil", k:"routine mise en place projet data demarrer nouveau projet resume structure arborescence raw processed",
+   lead:"Tout le démarrage d'un projet data, au même endroit. Les étapes détaillées suivent, dans l'ordre. Commandes pour **Git Bash**, lancées depuis la **racine du projet** (en cas de doute : `pwd`).",
+   s:[["Le résultat visé", c`mon_projet/
+├── .venv/            environnement virtuel
+├── data/
+│   ├── raw/          brut, jamais modifié
+│   └── processed/    retravaillé
+├── notebooks/        analyses (.ipynb)
+├── .gitignore        ce que Git ignore
+├── README.md         présentation
+└── requirements.txt  paquets à installer`],["La routine complète", c`mkdir mon_projet && cd mon_projet
+mkdir -p data/raw data/processed notebooks
+python -m venv .venv
+source .venv/Scripts/activate
+pip install pandas notebook ipykernel
+# placer les données dans data/raw/
+pip freeze > requirements.txt
+# écrire README.md et .gitignore
+git init
+git add .
+git commit -m "Mise en place du projet"`],["À chaque reprise du projet", c`source .venv/Scripts/activate`]],
+   tab:[["L'idée","Pourquoi"],["1. **Ranger**","séparer les données, le code et l'environnement"],["2. **Isoler**","un environnement virtuel par projet"],["3. **Documenter**","un README et la liste des dépendances"],["4. **Versionner**","Git dès le premier jour"]],
+   tip:"Le rendu PDF de cette partie (bouton PDF en haut de page) te redonne ta fiche « mise en place d'un projet data », complète."},
+  {id:"gp-dossier", t:"1. Créer le dossier et sa structure", k:"guide projet creer dossier structure mkdir -p data raw processed notebooks code point vscode nouveau projet",
+   lead:"Les commandes sont pour Git Bash. Dans VS Code : terminal intégré (Ctrl + ù), puis Git Bash dans la petite flèche à droite du +.",
+   s:[["Créer le dossier et y entrer", c`cd ~/Documents
+mkdir nom-du-projet
+cd nom-du-projet`],["Créer la structure (-p crée aussi les dossiers parents)", c`mkdir -p data/raw data/processed notebooks`],["Ouvrir le dossier dans VS Code", c`code .`]],
+   why:"Le fichier téléchargé va dans `data/raw/` et **on n'y touche plus** : si une transformation tourne mal, on repart du brut. Ce qu'on fabrique va dans `data/processed/`. VS Code s'ouvre ensuite sur le dossier : reprends le terminal intégré de cette nouvelle fenêtre, il s'ouvre directement au bon endroit.",
+   tip:"Nom sans accent ni espace (minuscules et tirets) : il servira aussi de nom au dépôt GitHub."},
+  {id:"gp-venv", t:"2. L'environnement virtuel, et la vérification", k:"guide venv creer activer verifier which python pip -V",
+   s:[["Créer et activer", c`python -m venv .venv
+source .venv/Scripts/activate`],["Vérifier : les deux chemins doivent contenir .venv", c`which python
+pip -V`]],
+   why:"L'environnement isole les paquets du projet de ceux du reste de l'ordinateur. On le crée **une fois**, on l'active **à chaque nouveau terminal**. Tu dois voir **(.venv)** au début de la ligne. `which python` dit quel Python répond, `pip -V` où pip installe : si le chemin ne contient pas `.venv`, l'activation n'a pas pris.",
+   trap:"Le module s'appelle `venv`, pas `env`. Et recommence l'activation avant d'installer quoi que ce soit : sinon tout part dans le Python global, sans aucun message."},
+  {id:"gp-deps", t:"3. Installer les bibliothèques", k:"guide pip install pandas notebook ipykernel pip list pip install notebook",
+   s:[["Installer ce dont le projet a besoin (ipykernel : pour les notebooks)", c`pip install pandas notebook ipykernel`],["Contrôler : une liste courte = environnement isolé", c`pip list`]],
+   why:"On **installe** dans le terminal, une fois. On **importe** dans le notebook, à chaque session. `ipykernel` fournit le noyau qui exécute les cellules.",
+   trap:"Une liste de deux cents paquets veut dire que tu installes dans le Python global, pas dans ton projet. Et `pandas` prend un « s ».",
+   tip:"Dans un notebook, préfère `%pip install` à `!pip install` : `!pip` peut viser un autre Python que celui du noyau."},
+  {id:"gp-kernel", t:"4. Le notebook et son noyau (kernel)", k:"guide notebook kernel select kernel sys executable getcwd pd version redemarrer",
+   lead:"Crée `notebooks/analyse.ipynb` dans l'explorateur de VS Code. En haut à droite : **Select Kernel** → celui dont le chemin contient `.venv`.",
+   s:[["Première cellule : tester pandas", c`import pandas as pd
+pd.__version__`],["Vérifier le Python et le dossier de travail", c`import sys, os
+print(sys.executable)
+print(os.getcwd())`]],
+   why:"`sys.executable` doit contenir `.venv` ; `os.getcwd()` se termine par `notebooks`. `as pd` n'est qu'un surnom dans le code.",
+   trap:"Le noyau du notebook est indépendant du terminal. Oublié, il donne le symptôme le plus déroutant : `pip install` répond « Successfully installed », et la cellule suivante « No module named pandas ».",
+   tip:"Le noyau garde les variables en mémoire. « Redémarrer » la vide : il faut réexécuter les cellules, **imports en premier**."},
+  {id:"gp-donnees", t:"5. Ranger les données dans data/raw", k:"guide ranger donnees mv deplacer raw ls -R chemin notebook remonter",
+   s:[["Où suis-je ? Puis déplacer le fichier dans raw", c`pwd
+mv data/fichier.csv data/raw/`],["Vérifier tout le contenu de data", c`ls -R data`],["Dans le notebook : les chemins partent de notebooks/, on remonte avec ../", c`df = pd.read_csv("../data/raw/fichier.csv")`]],
+   why:"`mv source destination` déplace un fichier ; les deux chemins se lisent depuis le dossier courant. Le notebook, lui, tourne depuis `notebooks/` : les deux points `..` remontent d'un dossier.",
+   trap:"Si le dossier de destination n'existe pas, `mv` **renomme** le fichier au lieu de le déplacer. Le `/` final (`data/raw/`) l'en empêche : il exige un dossier."},
+  {id:"gp-readme", t:"6. Écrire le README", k:"guide readme markdown titre contexte donnees source licence odbl date outils structure installation avancement apercu",
+   lead:"`README.md`, à la racine. C'est la première page vue sur GitHub : ce qu'est le projet, d'où viennent les données, comment le relancer.",
+   s:[["Le modèle", c`# Titre du projet
+
+## Contexte et objectif
+
+## Données
+Source, licence, date de téléchargement.
+
+## Outils
+
+## Structure du projet
+
+## Installation
+pip install -r requirements.txt
+
+## Avancement`]],
+   why:"Toujours noter la **source**, la **licence** et la **date** des données : une licence comme ODbL impose de citer la source, et la date dit de quand datent tes chiffres.",
+   tip:"Markdown : `#` titre, `##` sous-titre, `-` liste. Aperçu dans VS Code : **Ctrl + Shift + V**."},
+  {id:"gp-git-local", t:"7. Git en local : identité, .gitignore, premier commit", k:"guide git config gitignore init status premier commit requirements freeze env",
+   s:[["Git me connaît-il ? (rien ne s'affiche = pas configuré)", c`git config --global user.name
+git config --global user.email`],["Sinon, se présenter (avec l'adresse du compte GitHub)", c`git config --global user.name "Prénom Nom"
+git config --global user.email "ton.adresse@exemple.fr"`],["Contenu du fichier .gitignore, à la racine (un motif par ligne)", c`.venv/
+__pycache__/
+.ipynb_checkpoints/
+.history/
+.env`],["Figer les bibliothèques (à relancer après chaque nouvelle installation)", c`pip freeze > requirements.txt`],["Initialiser et contrôler : .venv/ ne doit PAS apparaître", c`git init
+git status`],["Le premier commit", c`git add .
+git status
+git commit -m "Mise en place du projet"
+git status`]],
+   why:"`git add` met les fichiers dans le carton, `git commit` le ferme et colle l'étiquette. Le dernier `git status` doit répondre *working tree clean*. La liste de `pip freeze` est plus longue que ce que tu as installé : ce sont les dépendances de tes paquets, c'est normal.",
+   trap:"Ne confonds pas `.venv/` (le dossier de l'environnement) et `.env` (un fichier de secrets : mots de passe, clés d'API). Crée le `.gitignore` dans VS Code, pas avec le Bloc-notes, qui ajoute en silence `.txt`. Si `.venv/` apparaît dans `git status`, corrige avant de continuer.",
+   tip:"Un dossier vide (`data/processed/`) n'apparaît pas dans `git status` : Git ne suit que les fichiers. Pour le garder quand même, voir la fiche « Garder un dossier vide dans le dépôt ». Et `data/raw/` ? On l'ignore si c'est lourd ou récupérable, on le garde si c'est petit et libre de droits."},
+  {id:"gp-github", t:"8. Le dépôt GitHub, strictement vide", k:"guide github new depot vide readme license public",
+   tab:[["Champ","Ce que tu mets"],["Repository name","le nom du dossier, sans accent ni espace (GitHub remplace le reste par des tirets)"],["Visibilité","Public"],["Add a README","décoché"],["Add .gitignore","None"],["Choose a license","None"]],
+   why:"Un dépôt qui contient déjà un fichier a son propre historique : ton push serait refusé pour « historiques divergents »."},
+  {id:"gp-push", t:"9. Relier et envoyer", k:"guide remote add origin branch main push u remote v chevrons",
+   s:[["Relier (URL copiée depuis GitHub, collée telle quelle), puis envoyer", c`git remote add origin URL_COPIEE_DEPUIS_GITHUB
+git branch -M main
+git push -u origin main`],["Contrôler : deux lignes commençant par origin", c`git remote -v`]],
+   trap:"Colle l'URL sans chevrons `< >` ni guillemets. Pour le terminal, `<` veut dire « lis ce fichier » : tu obtiendrais `bash: syntax error near unexpected token`, puis `fatal: 'origin' does not appear to be a git repository` au push.",
+   tip:"Au push, une fenêtre d'authentification s'ouvre : choisis **Sign in with your browser** si elle le propose. Sous Windows, le gestionnaire d'identification s'en souvient ensuite. Sinon, c'est le jeton (fiche « Le jeton »)."},
+  {id:"gp-quotidien", t:"10. Le quotidien, ensuite", k:"guide quotidien pull add commit push requirements binome",
+   s:[["Chaque séance", c`git pull
+git add .
+git commit -m "Message explicite"
+git push`],["J'installe une nouvelle bibliothèque : régénérer la liste, puis la pousser", c`pip freeze > requirements.txt
+git add requirements.txt
+git commit -m "Ajoute seaborn aux dépendances"
+git push`],["Mon binôme récupère et installe", c`git pull
+pip install -r requirements.txt`]],
+   why:"Le `git pull` d'ouverture, avant de coder, évite la grande majorité des conflits à plusieurs.",
+   trap:"`pip freeze >` écrase le fichier : si ton binôme avait une bibliothèque que tu n'as pas, elle disparaît de la liste sans un mot."}
+ ]}
+]},
 {g:"Le terminal", col:"blue", sections:[
  {id:"ouvrir", ic:"terminal", t:"Ouvrir son terminal", cards:[
   {id:"ouvrir-terminal", t:"Le bon terminal : Git Bash", k:"terminal ouvrir git bash windows powershell mingw64 invite",
@@ -901,65 +1014,6 @@ Password:`],["Ne plus le retaper (machine personnelle seulement)", c`git config 
    s:[["Mauvaise URL : la corriger", c`git remote set-url origin BONNE_URL`],["Repartir de zéro", c`git remote remove origin`],["Push refusé : le distant a des commits que tu n'as pas", c`git pull --rebase origin main`]],
    tip:"« remote origin already exists » : tu as déjà déclaré un distant. Vérifie avec `git remote -v`, puis `set-url` plutôt que d'en ajouter un second.",
    why:"`--rebase` repose tes commits par-dessus ceux du distant, au lieu de créer une fusion inutile. Ensuite : `git push -u origin main`."}
- ]},
- {id:"guide-projet", ic:"rocket", t:"Pas à pas : du dossier vide à GitHub", cards:[
-  {id:"gp-dossier", t:"1. Le dossier du projet", k:"guide projet creer dossier code point vscode nouveau projet",
-   lead:"Les commandes sont pour Git Bash. Dans VS Code : terminal intégré (Ctrl + ù), puis Git Bash dans la petite flèche à droite du +.",
-   s:[["Créer le dossier, y entrer, l'ouvrir dans VS Code", c`cd ~/Documents
-mkdir nom-du-projet
-cd nom-du-projet
-code .`]],
-   why:"VS Code s'ouvre sur le dossier : reprends ensuite le terminal intégré de cette nouvelle fenêtre. Il s'ouvre directement au bon endroit.",
-   tip:"Nom sans accent ni espace (minuscules et tirets) : il servira aussi de nom au dépôt GitHub."},
-  {id:"gp-venv", t:"2. L'environnement virtuel, et la vérification", k:"guide venv creer activer verifier which python pip -V",
-   s:[["Créer et activer", c`python -m venv .venv
-source .venv/Scripts/activate`],["Vérifier : les deux chemins doivent contenir .venv", c`which python
-pip -V`]],
-   why:"Tu dois voir **(.venv)** au début de la ligne. `which python` dit quel Python répond, `pip -V` où pip installe : si le chemin ne contient pas `.venv`, l'activation n'a pas pris.",
-   trap:"Recommence l'activation avant d'installer quoi que ce soit : sinon tout part dans le Python global, sans aucun message."},
-  {id:"gp-deps", t:"3. Les bibliothèques et la structure", k:"guide pip install ipykernel notebook structure data notebooks pip list",
-   s:[["Installer ce dont le projet a besoin (ipykernel : pour les notebooks)", c`pip install pandas notebook ipykernel`],["Créer la structure", c`mkdir data notebooks src`],["Contrôler : une liste courte = environnement isolé", c`pip list`]],
-   trap:"Une liste de deux cents paquets veut dire que tu installes dans le Python global, pas dans ton projet."},
-  {id:"gp-kernel", t:"4. Le notebook et son noyau (kernel)", k:"guide notebook kernel select kernel sys executable getcwd chemin data",
-   lead:"Crée `notebooks/analyse.ipynb` dans l'explorateur de VS Code. En haut à droite : **Select Kernel** → celui dont le chemin contient `.venv`.",
-   s:[["Première cellule : vérifier le Python et le dossier de travail", c`import sys, os
-print(sys.executable)
-print(os.getcwd())`],["Le notebook tourne depuis notebooks/ : on remonte d'un dossier pour lire les données", c`df = pd.read_csv("../data/ventes.csv")`]],
-   why:"`sys.executable` doit contenir `.venv` ; `os.getcwd()` se termine par `notebooks`. Les deux points `..` remontent d'un dossier.",
-   trap:"Le noyau du notebook est indépendant du terminal. Oublié, il donne le symptôme le plus déroutant : `pip install` répond « Successfully installed », et la cellule suivante « No module named pandas »."},
-  {id:"gp-git-local", t:"5. Git en local : identité, .gitignore, premier commit", k:"guide git config gitignore init status premier commit requirements",
-   s:[["Git me connaît-il ? (rien ne s'affiche = pas configuré)", c`git config --global user.name
-git config --global user.email`],["Sinon, se présenter (avec l'adresse du compte GitHub)", c`git config --global user.name "Prénom Nom"
-git config --global user.email "ton.adresse@exemple.fr"`],["Contenu du fichier .gitignore, à la racine", c`.venv/
-__pycache__/
-.ipynb_checkpoints/
-.history/
-.env`],["Initialiser et contrôler : .venv/ ne doit PAS apparaître", c`git init
-git status`],["Figer les bibliothèques, puis le premier commit", c`pip freeze > requirements.txt
-git add .
-git commit -m "Mise en place du projet"`]],
-   trap:"Crée le `.gitignore` dans VS Code, pas avec le Bloc-notes, qui ajoute en silence `.txt` à la fin. Si `.venv/` apparaît dans `git status`, le `.gitignore` n'est pas à la racine ou contient une faute de frappe : corrige avant de continuer.",
-   tip:"Et `data/` ? Ça dépend du projet : on l'ignore si c'est lourd ou récupérable, on le garde si les CSV sont le résultat de ton travail."},
-  {id:"gp-github", t:"6. Le dépôt GitHub, strictement vide", k:"guide github new depot vide readme license public",
-   tab:[["Champ","Ce que tu mets"],["Repository name","le nom du dossier, sans accent ni espace (GitHub remplace le reste par des tirets)"],["Visibilité","Public"],["Add a README","décoché"],["Add .gitignore","None"],["Choose a license","None"]],
-   why:"Un dépôt qui contient déjà un fichier a son propre historique : ton push serait refusé pour « historiques divergents »."},
-  {id:"gp-push", t:"7. Relier et envoyer", k:"guide remote add origin branch main push u remote v chevrons",
-   s:[["Relier (URL copiée depuis GitHub, collée telle quelle), puis envoyer", c`git remote add origin URL_COPIEE_DEPUIS_GITHUB
-git branch -M main
-git push -u origin main`],["Contrôler : deux lignes commençant par origin", c`git remote -v`]],
-   trap:"Colle l'URL sans chevrons `< >` ni guillemets. Pour le terminal, `<` veut dire « lis ce fichier » : tu obtiendrais `bash: syntax error near unexpected token`, puis `fatal: 'origin' does not appear to be a git repository` au push.",
-   tip:"Au push, une fenêtre d'authentification s'ouvre : choisis **Sign in with your browser** si elle le propose. Sous Windows, le gestionnaire d'identification s'en souvient ensuite. Sinon, c'est le jeton (fiche « Le jeton »)."},
-  {id:"gp-quotidien", t:"8. Le quotidien, ensuite", k:"guide quotidien pull add commit push requirements binome",
-   s:[["Chaque séance", c`git pull
-git add .
-git commit -m "Message explicite"
-git push`],["J'installe une nouvelle bibliothèque : régénérer la liste, puis la pousser", c`pip freeze > requirements.txt
-git add requirements.txt
-git commit -m "Ajoute seaborn aux dépendances"
-git push`],["Mon binôme récupère et installe", c`git pull
-pip install -r requirements.txt`]],
-   why:"Le `git pull` d'ouverture, avant de coder, évite la grande majorité des conflits à plusieurs.",
-   trap:"`pip freeze >` écrase le fichier : si ton binôme avait une bibliothèque que tu n'as pas, elle disparaît de la liste sans un mot."}
  ]},
  {id:"recuperer", ic:"download", t:"Récupérer : pull, fetch, clone", cards:[
   {id:"pull-fetch", t:"pull ou fetch ?", k:"git pull fetch recuperer retard behind origin",
