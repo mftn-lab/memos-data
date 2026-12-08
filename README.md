@@ -16,6 +16,8 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 | Graphiques | df.plot, Matplotlib, Seaborn, lire un graphique | à venir |
 | SQL | MERISE (MCD, MLD, MPD), création des tables, requêtes, agrégats, jointures, sous-requêtes, CTE, vues, fonctions de fenêtrage, entrepôt et ETL, brief classicmodels | ✅ disponible |
 | Machine Learning | démarche commune, train / test, encodage, mise à l'échelle, régression, classification (logistique, arbres, forêts, k-NN), métriques, similarité, K-means, NLP | ✅ disponible (complété au fil du module) |
+| Cloud & data | le cloud (IaaS, PaaS, SaaS, déploiement, risques), Big Data, scalabilité, CapEx / OpEx, sécurité, data lake et warehouse, ETL / ELT, médaillon, Google Cloud (projet, budget, IAM, Cloud Shell), Cloud Storage, le pipeline du projet | ✅ disponible (complété avec BigQuery, dbt, Power BI) |
+| Gestion de projet | design thinking : empathie (entretien, persona, carte d'empathie), définition (parcours client, 5 pourquoi, « Comment pourrions-nous… ? », user stories), idéation, prototype et test, atelier en binôme, modèles à copier | ✅ disponible |
 
 ## Ce qu'on trouve sur le site
 
@@ -24,7 +26,8 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 - Pandas et Git : un bouton **Copier** sur chaque bloc de code ; Python, Pandas et Git : le **résultat** au clic quand il aide ;
 - une étiquette sur chaque bloc (Python, Git Bash, Notebook…) pour savoir où taper la commande ;
 - des encadrés **Pourquoi ?**, **Astuce** et **Piège**, et des liens **Voir aussi** entre les fiches qui se répondent ;
-- une **étoile** pour mettre une fiche en favori, et le filtre **Favoris** ;
+- une **étoile** pour mettre une fiche en favori, et une **pastille** de couleur (vert, orange, rouge) pour noter où l'on en est ; un drapeau ⚑ marque l'endroit où l'on s'est arrêté, et une réglette résume la progression ;
+- des fiches **Questions d'oral**, réponses repliées, dans les mémos Cloud & data et Gestion de projet ;
 - des mémos **PDF** à télécharger, en version courte (le code, les astuces, les pièges) ou complète (avec les « Pourquoi »), pour tout le mémo ou une seule partie ;
 - Machine Learning : des cartes **Comprendre** (l'idée en mots simples, une image, un schéma, le vocabulaire) ; chaque schéma s'agrandit d'un clic ;
 - un mode clair et sombre, lisible sur téléphone.

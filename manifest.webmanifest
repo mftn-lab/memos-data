@@ -2,7 +2,7 @@
   "name": "Mémos Data Analyst",
   "short_name": "Mémos Data",
   "lang": "fr",
-  "description": "Mes fiches mémo du bootcamp Data Analyst : Python, Pandas, Terminal, Git et GitHub, SQL, Machine Learning.",
+  "description": "Mes fiches mémo du bootcamp Data Analyst : Python, Pandas, Terminal, Git et GitHub, SQL, Machine Learning, Cloud et data, gestion de projet.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -46,6 +46,14 @@
     {
       "name": "Machine Learning",
       "url": "./ml.html"
+    },
+    {
+      "name": "Cloud & data",
+      "url": "./cloud.html"
+    },
+    {
+      "name": "Gestion de projet",
+      "url": "./projet.html"
     },
     {
       "name": "Réviser",

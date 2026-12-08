@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--PWA-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c3f8f">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mémos Data">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!--/PWA-->
+<title>Mémo Gestion de projet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  vif mais lisible : un carnet de recettes de code qu'on a plaisir à ouvrir
+   IDEA   comprendre avant de coder : des cartes « Comprendre » illustrées, puis le code à copier
+   PICTURE en-tête : les quatre lignes communes à tous les modèles
+   COLOUR bleu (commencer), sarcelle (nettoyer), violet (transformer), orange (analyser) ; code sur fond nuit
+   TYPE   Inter 800 pour les titres + JetBrains Mono
+   LAYOUT sommaire coloré à gauche, fiches à droite ; tiroir sur téléphone */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f6fa;--ink:#141922;--mute:#5b6576;--line:#e3e8ef;--blue:#2457c5;--teal:#0f8a7e;--violet:#6d3fd0;--orange:#d4570f;--pink:#c0306a;--green:#2e7d32;--amber:#fff6dc;--amberl:#c38d00;--red:#fdeeee;--redl:#d03a3a;--why:#eaf6f2;--whyl:#0f7d6f;--cbg:#141b2d;--cink:#e6ebf5;--cline:#141b2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--pink:#ff8fbf;--green:#7ed88a;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--pink:#ff8fbf;--green:#7ed88a;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+/* Pas de ligatures : != reste != (et non ≠), >= reste >= */
+pre,code,table.dfr{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+p code,td code,.note code,.lead code,.why code,.gold p code{background:var(--bg2);border:1px solid var(--line);padding:0 5px;border-radius:5px;font-size:.86em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{background:linear-gradient(135deg,#1c3f8f,#2457c5 55%,#0f8a7e);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:20px;padding-bottom:26px}
+.back{color:#fff;opacity:.85;text-decoration:none;font-size:15px}
+.back:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:12px 0 8px;text-wrap:balance}
+.sub{margin:0;opacity:.9;font-size:16.5px;max-width:52ch}
+.sub code{background:rgba(255,255,255,.18);border:0;color:#fff}
+.hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px}
+.mini{display:grid;grid-template-columns:repeat(4,24px);gap:4px}
+.mini i{display:block;height:13px;border-radius:3px;background:rgba(255,255,255,.4)}
+.mini i.h{background:#fff}
+.mini i.v{background:transparent;border:1.5px dashed #ffb3b3}
+.mini i.d{background:#ffd166}
+.mini i.o{background:#ff8f5a}
+.hero figure{margin:0;text-align:center}
+.hero figcaption{font-size:12.5px;opacity:.85;margin-top:6px}
+.hero .arrow{font-size:22px;opacity:.9}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:12.5px;opacity:.95;margin-left:4px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 12px 11px 40px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);min-height:46px}
+.search input:focus{outline:none;border-color:var(--blue);background:var(--bg)}
+.tb{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 12px;min-height:46px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tb:hover{border-color:var(--blue);color:var(--blue)}
+.tb[aria-pressed=true]{background:var(--why);border-color:var(--whyl);color:var(--whyl)}
+#menu{display:none}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:44px;padding-top:28px;padding-bottom:70px}
+.toc{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.tg{margin-bottom:16px}
+.tg h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--gc);margin:0 0 4px 8px}
+.tg h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gc)}
+.gnote{font-size:12.5px;color:var(--mute);margin:0 8px 6px 8px;line-height:1.4}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{position:relative}
+.toc a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3}
+.toc a:hover{background:var(--bg2)}
+.toc a.on{background:color-mix(in srgb,var(--gc) 13%,transparent);color:var(--gc);font-weight:600}
+.toc a .ic{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--gc) 13%,transparent);color:var(--gc)}
+.toc .steps li:not(:last-child)::after{content:"";position:absolute;left:20px;top:31px;bottom:-7px;width:2px;background:color-mix(in srgb,var(--gc) 35%,transparent)}
+.toc .steps a .ic{border-radius:50%;background:var(--gc);color:var(--bg);font-weight:800;font-size:13px}
+.toc li.hide{display:none}
+main{max-width:880px}
+.gold{border-radius:16px;padding:18px 20px 10px;margin-bottom:36px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 10%,var(--bg)),color-mix(in srgb,var(--teal) 10%,var(--bg)));border:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+.gold h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.gold p{margin:0 0 6px;font-size:15px}
+.grp{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--gc);margin:46px 0 14px}
+.grp::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--gc) 25%,transparent)}
+.grp a{order:2;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--gc);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--gc) 40%,transparent);border-radius:999px;padding:2px 10px}
+.grp a:hover{background:color-mix(in srgb,var(--gc) 12%,transparent)}
+a.tb{text-decoration:none}
+.pdfm{position:relative}
+.pdfm summary{list-style:none}.pdfm summary::-webkit-details-marker{display:none}
+.pdfm[open] summary{border-color:var(--blue);color:var(--blue)}
+.pdfm div{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:240px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.pdfm div a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.pdfm div a:hover{background:var(--bg2)}
+.pdfm div b{display:block;font-size:14.5px}
+.pdfm div span{display:block;font-size:13px;color:var(--mute)}
+.grp a + a{margin-left:-2px}
+.grp:first-of-type{margin-top:0}
+section.sec{margin-bottom:32px}
+.sec.hide,.card.hide,.grp.hide{display:none}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.sh .ic{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gc);color:#fff}
+:root[data-theme=dark] .sh .ic{color:#0d1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sh .ic{color:#0d1220}}
+.sh .ic b{font-size:18px}
+.sh h2{font-size:24px;line-height:1.15;margin:0;letter-spacing:-.015em;font-weight:800}
+.sh .step{font-size:12.5px;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,transparent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;margin-bottom:14px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--gc) 45%,var(--line));box-shadow:0 4px 18px -10px color-mix(in srgb,var(--gc) 60%,transparent)}
+.card h3{font-size:17.5px;line-height:1.3;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--gc)}
+.comp{font-size:12px;font-weight:700;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);border-radius:999px;padding:1px 9px}
+.lead{margin:2px 0 4px;color:var(--mute);font-size:15px}
+.snip{margin:12px 0 0}
+.lab{font-size:14.5px;margin:0 0 5px;font-weight:500}
+.cl{display:flex;align-items:stretch;border:1px solid var(--cline);border-radius:10px;background:var(--cbg);color:var(--cink);overflow:hidden}
+.cl pre{flex:1;margin:0;padding:10px 14px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:4}
+.cp{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfd8ea;font:inherit;font-size:13px;font-weight:600;padding:0 13px;min-width:48px;cursor:pointer}
+.cp:hover{background:rgba(255,255,255,.12);color:#fff}
+.cp.ok{color:#6ee7c8}
+.cp span{display:none}.cp.ok span{display:inline}
+.cl[data-r]{cursor:pointer;transition:border-color .15s}
+.cl[data-r]:hover{border-color:#5b6b8c}
+.run{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfd8ea;font:inherit;font-size:13px;font-weight:600;padding:0 13px;min-width:48px;cursor:pointer}
+.run:hover,.cl[data-r]:hover .run{background:rgba(110,231,200,.14);color:#6ee7c8}
+.run[aria-expanded="true"]{color:#6ee7c8;background:rgba(110,231,200,.1)}
+.run svg{transition:transform .15s}.run[aria-expanded="true"] svg{transform:rotate(90deg)}
+.snip.open .cl{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.res{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--bg2);padding:8px 14px 10px;font-size:14px}
+.res[hidden]{display:none}
+.res .rt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.res pre{margin:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.res .ctx{display:flex;gap:8px;align-items:baseline;margin:0 0 8px;padding:0 0 8px;border-bottom:1px dashed var(--line)}
+.res .ctx pre,.res .alt pre{color:var(--mute)}
+.res .ctx pre .ts,.res .ctx pre .tk,.res .ctx pre .tn,.res .ctx pre .tf,.res .alt pre span{color:inherit}
+.res .tag{flex:none;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6}
+.res .alt{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px}
+.res .nv{display:flex;gap:10px;align-items:baseline;margin:2px 0}
+.res .nv b{flex:none;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);border-radius:6px;padding:0 6px}
+.res .nv b::after{content:" vaut"}
+.res .err{color:var(--redl);font-weight:600}
+.res .info{margin:6px 0 0;font-size:13.5px;color:var(--mute);font-style:italic}
+.res pre + pre{margin-top:4px}
+@media (max-width:600px){.res .nv{display:block;margin:4px 0}.res .nv b{display:inline-block;margin-bottom:2px}.res{padding:8px 11px 10px}}
+@media (max-width:600px){.res .nv{display:block;margin:4px 0}.res .nv b{display:inline-block;margin-bottom:2px}.res{padding:8px 11px 10px}}
+.res .tw{overflow-x:auto;margin:2px 0 4px;-webkit-overflow-scrolling:touch}
+.res table.dfr{border-collapse:collapse;font:12.5px/1.4 "JetBrains Mono",monospace;width:auto;color:var(--ink)}
+.res table.dfr th,.res table.dfr td{padding:3px 9px;border:0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+.res table.dfr thead th{font-weight:700;color:var(--ink);font-size:12.5px;border-bottom:1.5px solid var(--mute)}
+.res table.dfr tbody th{font-weight:700;color:var(--mute)}
+.res table.dfr tbody tr:nth-child(odd){background:color-mix(in srgb,var(--line) 35%,transparent)}
+.res .dims{margin:4px 0 0;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.res img{display:block;max-width:100%;height:auto;border-radius:8px;background:#fff;margin:4px 0}
+.ts{color:#9fe3b0}.tk{color:#ff9fd2}.tn{color:#ffc58a}.tf{color:#8cc3ff}
+.tbl{overflow-x:auto;margin:12px 0 2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td svg{display:block}
+.notes{display:grid;gap:8px;margin-top:12px}
+.note{display:flex;gap:9px;align-items:flex-start;border-radius:11px;padding:9px 12px;font-size:15px;line-height:1.5}
+.note svg{flex:none;margin-top:3px}
+.tip{background:var(--amber)}.tip svg{color:var(--amberl)}
+.trap{background:var(--red)}.trap svg{color:var(--redl)}
+details.why{border-radius:11px;background:var(--why);font-size:15px}
+details.why summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--whyl);list-style:none;display:flex;align-items:center;gap:8px}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.why[open] summary::before{transform:rotate(45deg)}
+details.why div{padding:0 12px 10px 27px;line-height:1.55}
+.pt{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pt .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);background:var(--bg2);padding:7px 12px;border-bottom:1px solid var(--line)}
+.pt .cap b{color:var(--ink)}
+.pt table{font-size:13.5px}
+.pt td,.pt th{padding:6px 10px}
+.pt th{background:var(--bg2)}
+.pt td:first-child{font-family:"JetBrains Mono",monospace;font-weight:500}
+.pt .ty{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ty.num{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ty.txt{background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange)}
+.vb{display:flex;align-items:center;gap:8px;min-width:120px}
+.vb s{display:block;flex:1;height:8px;border-radius:9px;background:var(--bg2);text-decoration:none;overflow:hidden}
+.vb s i{display:block;height:100%;border-radius:9px;background:var(--redl)}
+.vb em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.6em;text-align:right}
+.vb.zero em{color:var(--mute)}
+.pt .ex{color:var(--mute);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.pt .nu{text-align:right;font-variant-numeric:tabular-nums}
+.iqr{position:relative;height:104px;margin:14px 6px 4px}
+.iqr .ax{position:absolute;left:0;right:0;top:51px;height:1px;background:var(--line)}
+.iqr .wh{position:absolute;top:51px;height:2px;background:var(--ink)}
+.iqr .tick{position:absolute;top:40px;width:2px;height:24px;background:var(--ink)}
+.iqr .box{position:absolute;top:36px;height:32px;border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:5px}
+.iqr .med{position:absolute;top:36px;width:2px;height:32px;background:var(--teal)}
+.iqr .dot{position:absolute;top:45px;width:12px;height:12px;border-radius:50%;background:var(--redl);transform:translateX(-50%)}
+.iqr .lb{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%);color:var(--mute)}
+.iqr .up{top:6px}.iqr .dn{top:76px}
+.iqr .lb b{color:var(--ink);font-weight:600}
+.figcap{font-size:14px;color:var(--mute);margin:4px 0 0}
+.empty{display:none;padding:34px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute)}
+.empty.show{display:block}
+footer{border-top:1px solid var(--line);padding:22px 0 44px;color:var(--mute);font-size:14px}
+.scrim{display:none}
+@media (max-width:920px){
+ #menu{display:inline-flex}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .toc{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;background:var(--bg);padding:18px 14px;border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .2s}
+ body.tocopen .toc{transform:none}
+ body.tocopen .scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4)}
+ .top .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{justify-self:start}
+}
+@media (max-width:600px){
+ html{scroll-padding-top:130px}
+ .bar .wrap{flex-wrap:wrap;justify-content:flex-end}
+ .search{order:9;flex-basis:100%}
+ #menu{margin-right:auto}
+ .tb .tx{display:none}
+ .legend{display:none}
+ .mini{grid-template-columns:repeat(4,18px)}
+ .sh h2{font-size:21px}
+ .sh .ic{width:36px;height:36px}
+ .card{padding:14px 14px 12px}
+ .tbl thead{display:none}
+ .tbl tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+ .tbl td{display:block;border:0;padding:2px 2px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+ .pt .hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.toc,.cp,.run,.hero{display:none}.layout{display:block}.card{break-inside:avoid}}
+mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px #e0b000}
+/*UX*/
+.grp a{display:none}
+.tb.home{text-decoration:none;color:inherit;flex:none}
+.grp::after{display:none}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.mcol>.card{margin-bottom:0}
+.card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.card h3>a{flex:0 1 auto}
+.fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
+.card:hover .fav,.fav:focus-visible{opacity:1}
+.fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
+.fav.on{opacity:1;color:#e8a400}
+.fav.on svg{fill:currentColor}
+.fav.pop{transform:scale(1.25)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,#e8a400 55%,transparent)}}
+#favall .fc{font-size:12px;font-weight:800;min-width:18px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,#e8a400 22%,transparent);color:inherit}
+#favall .fc:empty{display:none}
+.tpdf{margin:18px 0 10px;border-top:1px dashed var(--line);padding-top:10px}
+.tpdf summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:8px}
+.tpdf summary::-webkit-details-marker{display:none}
+.tpdf summary:hover{color:var(--ink);background:var(--bg2)}
+.tpdf summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;transition:transform .15s;opacity:.7}
+.tpdf[open] summary::after{transform:rotate(45deg)}
+.tpdf .tpb{margin:6px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.prow{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px}
+.prow .pn{flex:1;min-width:0;color:var(--mute);display:flex;align-items:center;gap:7px}
+.prow .pn::before{content:"";flex:none;width:8px;height:8px;border-radius:3px;background:var(--gc)}
+.prow.all .pn{color:var(--ink);font-weight:700}
+.prow.all .pn::before{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.prow a{flex:none;font-size:12px;font-weight:700;text-decoration:none;color:var(--gc);border:1.5px solid color-mix(in srgb,var(--gc) 35%,transparent);border-radius:999px;padding:1px 8px}
+.prow.all a{--gc:var(--blue)}
+.prow a:hover{background:color-mix(in srgb,var(--gc) 12%,transparent)}
+footer .fpdf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+footer .fpdf .prow{padding:12px 14px;border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:14px;background:var(--bg);font-size:14px}
+footer .fpdf .prow.all{border-top-color:var(--blue)}
+footer h2{font-size:20px;margin:0 0 4px;color:var(--ink)}
+footer .fsub{margin:0 0 16px}
+.see{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.see>span{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--mute);margin-right:2px}
+.see a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:color-mix(in srgb,var(--gc) 6%,var(--bg));border-radius:999px;padding:3px 10px 3px 4px;font-weight:600}
+.see a:hover{border-color:var(--gc);color:var(--gc)}
+.see a b{font-size:11px;font-weight:800;color:#fff;background:var(--mc);border-radius:999px;padding:1px 7px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px -10px rgba(15,25,50,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{color:var(--blue);border-color:var(--blue)}
+@media (max-width:700px){.totop{right:14px;bottom:14px;width:42px;height:42px}}
+.tg h4{cursor:pointer;user-select:none;border-radius:8px;padding:5px 8px;margin:0 0 4px;transition:background .15s}
+.tgall{display:flex;gap:6px;margin:0 0 12px;padding:0 2px}
+.tgall button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:5px 8px;cursor:pointer;transition:color .15s,border-color .15s}
+.tgall button:hover{color:var(--ink);border-color:var(--mute)}
+.tgall svg{flex:none}
+.tg h4:hover{background:color-mix(in srgb,var(--gc) 10%,transparent)}
+.tg h4 .tgn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--mute);display:none}
+.tg h4::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .15s;opacity:.7}
+.tg.shut h4::after{transform:rotate(-45deg);margin-top:0}
+.tg.shut h4 .tgn{display:inline}
+.tg.shut ol,.tg.shut .gnote{display:none}
+.tg.shut{margin-bottom:4px}
+.tg.empty{display:none}
+.lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lab .lang{margin-left:auto;flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:4px 8px;border-radius:6px;color:var(--lc);background:color-mix(in srgb,var(--lc) 13%,transparent);white-space:nowrap}
+.lang.lpy{--lc:#2f6fd6}.lang.lsh{--lc:#c25410}.lang.lnb{--lc:#7a4cc9}.lang.lfi{--lc:#5a6475}.lang.lsq{--lc:#2e7d32}
+.sh{padding-bottom:12px;border-bottom:2px solid color-mix(in srgb,var(--gc) 30%,transparent);margin-bottom:18px}
+.favbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:12px 16px;border:1px solid color-mix(in srgb,#e8a400 45%,var(--line));border-left:5px solid #e8a400;border-radius:14px;background:color-mix(in srgb,#e8a400 9%,var(--bg))}
+.favbar b{font-size:16px}
+.favbar span{color:var(--mute);font-size:14px}
+.favbar a{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;text-decoration:none;color:var(--bg);background:var(--blue);border-radius:10px;padding:8px 14px}
+.favbar a:hover{filter:brightness(1.1)}
+.bar .tb{--tc:var(--blue);color:var(--tc);border-color:color-mix(in srgb,var(--tc) 35%,var(--line));background:color-mix(in srgb,var(--tc) 9%,var(--bg));box-shadow:0 1px 2px rgba(15,25,50,.06);transition:background .15s,border-color .15s,color .15s}
+.bar .tb:hover{color:var(--tc);border-color:var(--tc);background:color-mix(in srgb,var(--tc) 17%,var(--bg))}
+.bar .tb[aria-pressed=true],.bar .pdfm[open] summary.tb{background:var(--tc);border-color:var(--tc);color:var(--bg)}
+.bar .tb[aria-pressed=true] .fc{background:color-mix(in srgb,var(--bg) 30%,transparent)}
+.bar .tb.home,#menu{--tc:var(--blue)}
+#whyall{--tc:var(--whyl)}
+#resall{--tc:var(--violet)}
+#favall{--tc:var(--amberl)}
+.bar .pdfm summary.tb{--tc:var(--redl)}
+#theme{--tc:var(--orange)}
+#son{--tc:var(--teal)}
+#favall[aria-pressed=true] svg{fill:currentColor}
+.pnav{display:flex;align-items:center;gap:12px;margin:34px 0 10px;padding:14px 0 0;border-top:1px solid var(--line)}
+.pnav .pc{flex:1;text-align:center;font-size:13.5px;font-weight:600;color:var(--mute)}
+.pnav button{font:inherit;font-size:15px;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--gc) 35%,var(--line));border-radius:12px;padding:10px 16px;cursor:pointer;max-width:42%;text-align:left}
+.pnav button.nx{text-align:right}
+.pnav button:hover{background:color-mix(in srgb,var(--gc) 17%,var(--bg));border-color:var(--gc)}
+.pnav button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.partoff{display:none!important}
+.gold{display:none!important}
+.grp.gfirst{margin-top:0}
+.nopart{display:none;margin:10px 0;padding:22px;border:1.5px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center;font-size:16px}
+.nopart.show{display:block}
+.backquiz{position:fixed;left:22px;bottom:22px;z-index:45;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--bg);background:var(--blue);border-radius:999px;padding:11px 18px;box-shadow:0 10px 26px -10px rgba(15,25,50,.6)}
+.backquiz:hover{filter:brightness(1.1)}
+.backcard{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:46;display:flex;align-items:center;max-width:calc(100vw - 120px);background:var(--ink);color:var(--bg);border-radius:999px;box-shadow:0 10px 26px -10px rgba(15,25,50,.6)}
+.backcard a{display:inline-flex;align-items:center;gap:8px;min-width:0;color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:11px 6px 11px 18px}
+.backcard a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.backcard button{flex:none;border:0;background:none;color:inherit;opacity:.7;font-size:15px;cursor:pointer;padding:11px 16px 11px 8px}
+.backcard button:hover,.backcard a:hover{opacity:1}
+@media (max-width:700px){.backcard{bottom:76px;max-width:calc(100vw - 28px)}.backcard a{font-size:14px;padding:10px 4px 10px 14px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-height:500px){header.top .hero{display:none}header.top .wrap{padding-top:14px;padding-bottom:18px}}
+@media (max-width:1100px){.bar .tb .tx{display:none}.bar .tb{padding:0 12px}}
+@media (max-width:600px){.bar .wrap{gap:5px}.bar .tb{padding:0 9px;min-height:42px}}
+@media (max-width:380px){.bar .wrap{gap:4px}.bar .tb{padding:0 7px;min-height:40px}}
+@media (max-width:700px){.backquiz{left:14px;bottom:14px;font-size:14px;padding:10px 14px}}
+.pas{order:8;flex:none;position:relative;width:26px;height:32px;margin-top:-4px;margin-left:auto;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.pas+.fav{margin-left:0}
+.pas>i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);opacity:.32;transition:opacity .15s,transform .15s}
+.card:hover .pas>i,.pas:focus-visible>i{opacity:.7}
+.pas:hover>i{transform:scale(1.2)}
+.pas[data-e]>i{opacity:1;border:0;width:13px;height:13px}
+.pas[data-e=v]>i,.pasm .v i{background:#2e9d5a}
+.pas[data-e=o]>i,.pasm .o i{background:#e8930c}
+.pas[data-e=r]>i,.pasm .r i{background:#d93a3a}
+.favbar .fsel{display:inline-flex;gap:5px;margin-right:6px}
+.favbar .fsel button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:700;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.favbar .fsel button.on{color:var(--ink);border-color:var(--ink)}
+.favbar .fsel button[data-z]{opacity:.5}
+.favbar .fsel i{display:block;width:10px;height:10px;border-radius:50%}
+.favbar .fsel .v i{background:#2e9d5a}.favbar .fsel .o i{background:#e8930c}.favbar .fsel .r i{background:#d93a3a}
+.pasm{position:absolute;z-index:30;right:0;top:34px;display:flex;flex-direction:row;align-items:center;gap:2px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 14px 30px -14px rgba(15,25,50,.5);font-size:14px;font-weight:500;text-align:left}
+.pasm button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:transparent;color:var(--ink);font:inherit;padding:0;border-radius:8px;cursor:pointer}
+.pasm button:hover{background:var(--bg2)}
+.pasm button.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px currentColor}
+.pasm .v{color:#2e9d5a}.pasm .o{color:#e8930c}.pasm .r{color:#d93a3a}
+.pasm i{display:block;width:16px;height:16px;border-radius:50%;flex:none}
+.pasm .mk{color:var(--mute);font-size:16px;line-height:1;border-left:1px solid var(--line);border-radius:0 8px 8px 0}
+.pasm .mk.on{color:var(--blue);background:var(--bg2)}
+.pas[data-m]::before{content:"⚑";position:absolute;left:-12px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1;color:var(--blue)}
+.pasm .x{color:var(--mute);font-size:15px;line-height:1;border-left:1px solid var(--line);border-radius:0}
+.regl{margin:0 2px 12px;padding:9px 10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--bg2);font-size:12.5px;color:var(--mute)}
+.regl .rh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.regl .rh b{color:var(--ink);font-weight:650}
+.rbar{position:relative;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--mute) 22%,transparent);cursor:pointer}
+.rbar .rf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--blue) 55%,transparent)}
+.rbar .rm{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.rbar .rt{position:absolute;top:0;bottom:0;min-width:2px}
+.rbar .rt.v{background:#2e9d5a}.rbar .rt.o{background:#e8930c}.rbar .rt.r{background:#d93a3a}
+.regl .rgo{display:block;margin-top:7px;color:var(--ink);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.regl .rgo:hover{text-decoration:underline}
+.regl .rc{display:flex;gap:10px;margin-top:5px}
+.regl .rc a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none}.regl .rc a:hover{color:var(--ink)}
+.regl .rc i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.regl .rc .v{background:#2e9d5a}.regl .rc .o{background:#e8930c}.regl .rc .r{background:#d93a3a}
+footer{display:none}
+/*/UX*/
+/*SKIN*/
+/* Pleine largeur sur grand écran */
+.wrap{max-width:2400px}
+@media (min-width:921px){.layout{grid-template-columns:300px minmax(0,1fr);gap:40px}}
+main{max-width:none}
+/* Fond légèrement teinté */
+body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at 100% 0,color-mix(in srgb,var(--teal) 8%,transparent),transparent 70%),radial-gradient(900px 600px at 0 40%,color-mix(in srgb,var(--blue) 6%,transparent),transparent 70%);background-attachment:fixed}
+/* En-tête : motif de points */
+.top{background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px),linear-gradient(135deg,#1c3f8f,#2457c5 55%,#0f8a7e);background-size:18px 18px,auto}
+/* Chaque partie : un bandeau coloré */
+.grp{font-size:21px;letter-spacing:-.01em;padding:14px 18px;border-radius:16px;border-left:6px solid var(--gc);background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 16%,var(--bg)),color-mix(in srgb,var(--gc) 3%,var(--bg)) 70%);margin:52px 0 20px}
+.grp:first-of-type{margin-top:0}
+.grp::after{opacity:.6}
+/* Titres de section */
+.sh .ic{box-shadow:0 6px 16px -8px var(--gc)}
+.sh h2{font-size:25px}
+/* Les fiches : bande de couleur, ombre douce */
+.card{border-top:4px solid color-mix(in srgb,var(--gc) 40%,var(--line));background:var(--bg);box-shadow:0 1px 2px rgba(15,25,50,.05),0 8px 22px -18px rgba(15,25,50,.3);transition:border-color .18s,box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gc) 55%,var(--line));border-top-color:var(--gc);box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 30%,transparent),0 18px 38px -16px color-mix(in srgb,var(--gc) 55%,transparent)}
+.card h3{font-size:18px}
+.cl{box-shadow:0 6px 18px -12px rgba(0,0,0,.6)}
+.gold{box-shadow:0 12px 30px -22px rgba(15,25,50,.5)}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+/*/SKIN*/
+
+/*MLCSS*/
+.mfw{margin:12px 0 6px}
+.mfw.wide{margin-left:-4px;margin-right:-4px}
+.mf{display:block;width:100%;height:auto;max-height:330px;font-family:Inter,system-ui,sans-serif;overflow:visible}
+.mf text{fill:var(--ink);font-size:14.5px}
+.mf .s{font-size:14px}.mf .xs{font-size:12.8px}.mf .big{font-size:24px}
+.mf .b{font-weight:700}.mf .m{fill:var(--mute)}.mf .w{fill:#fff}
+.mf .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:12px}
+.mf .acc{fill:var(--violet)}.mf .acc2{fill:var(--orange)}
+.mf .fb{fill:var(--blue)}.mf .ft{fill:var(--teal)}.mf .fo{fill:var(--orange)}.mf .fp{fill:var(--pink)}.mf .fg{fill:var(--green)}.mf .fr{fill:var(--redl)}.mf .fa{fill:var(--amberl)}.mf .fv{fill:var(--violet)}.mf .fm{fill:var(--mute)}
+.mf .o1{fill-opacity:.1}.mf .o2{fill-opacity:.18}.mf .o3{fill-opacity:.3}
+.mf .sb{stroke:var(--blue)}.mf .st{stroke:var(--teal)}.mf .so{stroke:var(--orange)}.mf .sp{stroke:var(--pink)}.mf .sg{stroke:var(--green)}.mf .sr{stroke:var(--redl)}.mf .sv{stroke:var(--violet)}.mf .sk{stroke:var(--ink)}.mf .sm{stroke:var(--mute)}.mf .sa{stroke:var(--amberl)}
+.mf .sb,.mf .so,.mf .sp,.mf .sg,.mf .sr,.mf .sv,.mf .sk,.mf .sm,.mf .sa,.mf .st{stroke-width:1.5}
+.mf .w2{stroke-width:2}.mf .w3{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mf .w4{stroke-width:4;stroke-linecap:round}
+.mf .nf{fill:none}
+.mf .card0{fill:var(--bg2,var(--bg));stroke:var(--line);stroke-width:1.2}
+.mf .dash{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 5}
+.mf .dash2{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
+.mf .dash.so{stroke:var(--orange)}.mf .dash.sk{stroke:var(--ink)}.mf .sr.dash{stroke:var(--redl)}.mf .sv.dash2{stroke:var(--violet)}
+.mf .ar{stroke:var(--mute);stroke-width:1.6;fill:none}.mf .ar.sp{stroke:var(--pink)}.mf .ar.sv{stroke:var(--violet)}
+.mf .ah{fill:var(--mute)}
+.mf .gs1{stop-color:var(--redl)}.mf .gs2{stop-color:var(--amberl)}.mf .gs3{stop-color:var(--green)}
+.card.learn{background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 7%,var(--bg)),var(--bg) 320px)}
+.lrn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);background:color-mix(in srgb,var(--gc) 13%,transparent);border-radius:999px;padding:3px 10px 3px 8px;margin-bottom:8px}
+.lrn svg{width:14px;height:14px}
+.ana{position:relative;margin:10px 0 12px;padding:10px 14px 10px 14px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--gc) 55%,var(--line));background:color-mix(in srgb,var(--gc) 5%,var(--bg));font-size:15px;line-height:1.55}
+.ana span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:3px}
+.card.learn .why[open] summary{color:var(--gc)}
+.but{margin:10px 0 10px;padding:9px 13px;border-radius:12px;border-left:4px solid var(--gc);background:color-mix(in srgb,var(--gc) 7%,var(--bg));font-size:15px;line-height:1.55}
+.but span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:2px}
+.but svg{width:14px;height:14px}
+.lire{margin:10px 0 4px;padding:10px 14px 8px;border-radius:12px;background:color-mix(in srgb,var(--green) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--green) 35%,var(--line))}
+.lire>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.dep{margin:12px 0 4px;border:1px dashed var(--line);border-radius:12px;padding:0 12px;background:var(--bg2)}
+.dep>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--mute)}
+.dep>summary::-webkit-details-marker{display:none}
+.dep>summary::before{content:"▸";font-size:12px;transition:transform .15s}
+.dep[open]>summary::before{transform:rotate(90deg)}
+.dep>summary b{color:var(--ink);font-weight:700}
+.dep>summary svg{width:14px;height:14px}
+.dep>summary:hover{color:var(--ink)}
+.dep .snip{margin-top:0}
+a.xref{color:var(--gc);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.lire ul{margin:0;padding-left:18px}.lire li{margin:0 0 5px;font-size:14.5px;line-height:1.5}
+.mfw{cursor:zoom-in}
+.mfz{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;padding:64px 12px 24px;cursor:zoom-out;-webkit-overflow-scrolling:touch}
+.mfz svg.mf{display:block;margin:0 auto;width:clamp(720px,94vw,1200px);max-height:none;max-width:none}
+.mfz p{max-width:70ch;text-align:center;color:var(--mute);font-size:15px;margin:14px auto 0}
+.mfz .mfh{display:none;margin:0 0 10px;font-size:13px}
+@media (max-width:760px){.mfz .mfh{display:block;position:sticky;left:0}}
+.mfz .x{position:fixed;top:12px;right:14px;font:700 15px Inter,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (max-width:640px){.mfw{overflow-x:auto;-webkit-overflow-scrolling:touch}.mfw svg.mf{min-width:500px}.mfw .figcap{position:sticky;left:0}}
+/*NEWCSS*/
+.qa{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.qa details{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:0 13px}
+.qa summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;line-height:1.45}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary b{color:var(--gc);margin-right:4px}
+.qa summary::after{content:"Voir la réponse";float:right;margin-left:10px;font-size:12px;font-weight:700;color:var(--gc);opacity:.85}
+.qa details[open] summary::after{content:"Masquer"}
+.qa details>div{padding:0 0 11px;font-size:15px;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px}
+/*HERO*/
+header.top .wrap{padding-top:22px;padding-bottom:30px}
+.sub{max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stats span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:5px 12px 5px 10px;backdrop-filter:blur(4px)}
+.stats b{font-size:15px;font-weight:800}
+.stats svg{opacity:.85}
+header.top .hero{background:none;border:0;padding:0}
+.win{min-width:420px;background:rgba(11,16,32,.82);border:1px solid rgba(255,255,255,.22);border-radius:14px;overflow:hidden;color:#e6eaf2;box-shadow:0 28px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.15)}
+.wbar{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 12px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#c3cce0}
+.wdot{width:9px;height:9px;border-radius:3px;background:var(--hc,#7aa7ff)}
+.wc{margin-left:auto;display:flex}
+.wc i{font-style:normal;width:30px;text-align:center;opacity:.6;font-size:12px}
+.wcode{margin:0;padding:12px 16px 10px;font:13.5px/1.75 "DejaVu Sans Mono",ui-monospace,monospace;font-variant-ligatures:none;white-space:pre;background:none;border:0;color:#e6eaf2}
+.wcode .ln{display:inline-block;width:22px;color:#5d6987;user-select:none}
+.cv{color:#e6eaf2}.cn{color:#ffb86b}.cf{color:#7fd6ff}.ck{color:#c792ea}.cs{color:#9fe3b0}
+.wout{display:flex;align-items:center;gap:10px;padding:9px 16px 11px;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.22);font:13.5px "DejaVu Sans Mono",ui-monospace,monospace;color:#9fe3b0}
+.wl{font:700 11px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8b95b0}
+.caret{display:inline-block;width:8px;height:16px;background:#9fe3b0;margin-left:-6px}
+.pdhero{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.ggraph{display:block;margin:6px 4px 2px}
+.gl{fill:none;stroke-width:4;stroke-linecap:round}
+.gm{stroke:#7aa7ff}.gb{stroke:#ffa45c}
+.gc circle{fill:#0b1020;stroke:#7aa7ff;stroke-width:3.5}
+.gc.b circle{stroke:#ffa45c}
+.gc circle.mg{fill:#7aa7ff}
+.gt1{font:700 13px Inter,system-ui,sans-serif;fill:#7aa7ff}.gt1.tb{fill:#ffa45c}
+.gt2{font:600 11px "DejaVu Sans Mono",monospace;fill:#aab4cc;text-anchor:middle}.gt2.tb{fill:#ffcfa6}
+.push path{fill:none;stroke:#9fe3b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.push text{fill:#9fe3b0;text-anchor:start}
+@media (max-width:1100px){.win{min-width:0}}
+@media (max-width:600px){header.top .hero{display:none}.stats span{font-size:12.5px}}
+header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px),linear-gradient(135deg,#3a2108,#8a5a12 52%,#d99a1e);background-size:18px 18px,auto}
+/*/HERO*/
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cpL"><circle cx="17" cy="14" r="11"/></clipPath></defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Gestion de projet : le design thinking</h1>
+      <p class="sub">Le design thinking pour ton projet data&nbsp;: comprendre l'utilisateur·rice, formuler le bon problème, trouver des idées, avec des modèles prêts à copier sur ton board.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <div class="win">
+        <div class="wbar"><span class="wdot"></span>board · Wild Data Hub<span class="wc"><i>&#8212;</i><i>&#9633;</i><i>&#10005;</i></span></div>
+        <pre class="wcode"><span class="ln">1</span><span class="ck">Empathie</span>    persona, carte d'empathie
+<span class="ln">2</span><span class="ck">Définition</span>  <span class="cs">« Comment pourrions-nous… ? »</span>
+<span class="ln">3</span><span class="ck">Idéation</span>    brainstorming, vote, top 3</pre>
+        <div class="wout"><span class="wl">Règle</span>partir du besoin, pas de la solution<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="tb home" href="index.html" title="Retour à l'accueil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/></svg><span class="tx">Accueil</span></a>
+    <button class="tb" id="menu" type="button" aria-label="Ouvrir le sommaire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tx">Sommaire</span></button>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Je veux… (persona, HMW, user story, vote)" autocomplete="off" aria-label="Rechercher">
+    </div>
+    <button class="tb" id="whyall" type="button" aria-pressed="false" title="Afficher ou masquer toutes les explications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="tx">Tous les pourquoi</span></button>
+    <button class="tb" id="resall" type="button" aria-pressed="false" title="Afficher ou masquer tous les résultats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l11 7-11 7z"/></svg><span class="tx">Tous les résultats</span></button>
+    <button class="tb" id="favall" type="button" aria-pressed="false" title="N'afficher que mes fiches favorites"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tx">Favoris</span><span class="fc" id="favcount"></span></button>
+    <details class="pdfm"><summary class="tb" title="Télécharger le mémo en PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="tx">PDF</span></summary>
+      <div><a href="pdf/memo-projet-court.pdf" download><b>Version courte</b><span>le code, les astuces, les pièges</span></a><a href="pdf/memo-projet.pdf" download><b>Version complète</b><span>avec tous les « Pourquoi ? »</span></a></div></details>
+    <button class="tb" id="theme" type="button" aria-label="Changer de thème" title="Clair / sombre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <button class="tb" id="son" type="button"></button>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" id="toc" aria-label="Sommaire"></nav>
+  <main id="main">
+    <div class="gold">
+      <h2>★ Les deux phrases à savoir écrire</h2>
+      <p>Le problème se formule en question ouverte, le besoin en user story. Ni l'une ni l'autre ne contient la solution.</p>
+      <div id="goldsnips"></div>
+    </div>
+    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « entretien », « persona », « pourquoi », « idée », « vote »…</div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<footer>
+  <div class="wrap">
+    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Design Thinking : résoudre un problème en partant de l'utilisateur·rice). Les fiches et modèles marqués « Complément » ne viennent pas du cours.</p>
+    <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
+  </div>
+</footer>
+
+<script>/*SEE*/window.SEE={"atelier-board": [["cloud.html", "pipe-vue", "Le pipeline du projet Wild Data Hub", "Cloud & data"]], "definition": [["ml.html", "cadrer", "Cadrer un problème en quatre questions", "Machine Learning"]]};/*/SEE*/</script>
+<script>
+{
+const c = String.raw;
+const GOLD = [["Formuler le problème (« Comment pourrions-nous… ? »)", c`Comment pourrions-nous [action] pour [utilisateur·rice] afin de [résultat souhaité] ?`], ["Formuler un besoin (user story)", c`En tant que [rôle], je veux [action] afin de [bénéfice].`]];
+const GROUPS = [
+{g:"Comprendre le design thinking", col:"violet", sections:[
+ {id:"principe", ic:"users", t:"Partir de l'utilisateur·rice", cards:[
+  {id:"dt-idee", u:1, t:"L'idée : le besoin d'abord, la solution à la fin", k:"design thinking methode resolution probleme utilisateur centre humain framework innovation brosse a dents connectee",
+   ana:"La brosse à dents connectée : musique et suivi du brossage, un gros investissement, des ventes qui ne décollent pas. Ce que voulaient les client·es ? La recharger facilement et recevoir des têtes de rechange sans y penser.",
+   lead:"Le **design thinking** est une méthode pour résoudre des problèmes complexes en mettant **l'utilisateur·rice final·e au centre**. Ce n'est pas réservé aux designers : c'est un cadre de travail (un *framework*) utilisé partout pour innover.",
+   tab:[["Principe","Ce que ça veut dire"],["**Centré sur l'humain**","on conçoit pour les personnes qui utiliseront la solution, pas pour soi"],["**Créativité et collaboration**","beaucoup d'idées, à plusieurs, avant d'en garder une"],["**Itération**","on avance par allers-retours : tester, corriger, recommencer"]],
+   why:"Le réflexe naturel est de partir de la solution qu'on a déjà en tête. Le design thinking impose l'inverse : comprendre le besoin réel, et ne construire la solution qu'une fois le problème vraiment compris. Après un atelier, l'entreprise de la brosse à dents a sorti une brosse rechargeable en USB, reliée à une application qui commande les têtes automatiquement, et le produit a marché. Pour un projet data, c'est la même leçon : **un tableau de bord ou un modèle dont personne n'a besoin, c'est la brosse à dents connectée**.",
+   tip:"À l'oral : « le design thinking part toujours de l'utilisateur·rice, jamais de la solution »."},
+  {id:"dt-etapes", u:1, fig:"cinq", t:"Cinq étapes, dans le désordre s'il le faut", k:"cinq etapes empathie definition ideation prototypage test iteratif non lineaire allers retours",
+   tab:[["Étape","Objectif","Outils principaux"],["1. **Empathie**","comprendre les utilisateur·rices","entretiens, études quantitatives, persona, carte d'empathie"],["2. **Définition**","formuler clairement le problème","parcours client, 5 pourquoi, « Comment pourrions-nous… ? », user stories"],["3. **Idéation**","produire puis choisir des idées","brainstorming, brainwriting 6-3-5, Crazy 8, carte mentale, vote par gommettes"],["4. **Prototypage**","construire une version simplifiée","maquette basse fidélité (papier, croquis)"],["5. **Test**","confronter aux utilisateur·rices","scénarios de test, « penser à voix haute »"]],
+   why:"Ce n'est pas une recette à suivre dans l'ordre : c'est un processus **itératif**. Un test révèle un nouveau problème ? On retourne à la définition. Une idée ne tient pas ? On retourne à l'idéation. Ces allers-retours sont normaux, et même souhaités : c'est comme ça qu'on s'améliore.",
+   tip:"Ton atelier de projet couvre les **trois premières étapes** (empathie, définition, idéation) : tu ne construis pas l'interface d'un produit mais une solution d'analyse de données. Le prototypage et le test sont à connaître pour la culture générale."},
+  {id:"dt-diamant", u:1, fig:"diamant", t:"Diverger, converger : le double diamant", k:"double diamant divergence convergence probleme solution explorer cibler",
+   ana:"Deux losanges côte à côte : on ouvre (on explore large), puis on referme (on choisit). Une fois pour le problème, une fois pour la solution.",
+   tab:[["Mouvement","Ce qu'on fait","Étapes"],["**Diverger** sur le problème","explorer large, sans présupposer","empathie"],["**Converger** sur le problème","cibler un seul problème clair","définition"],["**Diverger** sur la solution","produire un maximum d'idées, sans juger","idéation"],["**Converger** sur la solution","trier, choisir, tester","idéation (vote), prototype, test"]],
+   why:"Mélanger les deux mouvements tue les idées : critiquer pendant qu'on cherche fait taire les gens, et chercher sans jamais trancher ne mène nulle part. On sépare donc clairement le temps où l'on ouvre et celui où l'on ferme."}
+ ]},
+ {id:"interet", ic:"scale", t:"Pourquoi ça vaut le coup", cards:[
+  {id:"dt-risques", t:"Une méthode qui réduit les risques et les coûts", k:"risques couts erreurs tester tot prototype rapide retrospective feedback loop gaspillage",
+   tab:[["Ce que fait la méthode","Ce que ça évite"],["Tester et valider **dès le début**","découvrir après des semaines de travail que personne n'en voulait"],["**Prototyper vite** avant de développer","investir gros sur une idée jamais confrontée aux utilisateur·rices"],["Faire des **rétrospectives** régulières (la *feedback loop*)","refaire les mêmes erreurs ; on apprend des succès comme des échecs"]],
+   why:"Pour un projet data, le parallèle est direct : un tableau de bord ou un modèle de Machine Learning coûte du temps et des ressources cloud. **Cadrer le besoin et confronter ses hypothèses tôt** évite de livrer une solution technique que personne n'utilisera."},
+  {id:"dt-circulaire", t:"Le design thinking circulaire (éco-responsable)", k:"circulaire eco responsable economie circulaire 5 r reduire reparer reutiliser refabriquer upcycler recycler ellen macarthur ideo sobriete numerique",
+   lead:"Une variante qui ajoute l'**économie circulaire** : répondre au besoin tout en donnant à la solution une vie durable. Portée par la fondation Ellen MacArthur et l'agence IDEO.",
+   tab:[["Les 5 R","En clair"],["1. **Réduire**","consommer moins de ressources, d'eau, d'énergie"],["2. **Réparer**","prolonger la vie plutôt que remplacer"],["3. **Réutiliser**","donner un deuxième usage"],["4. **Refabriquer**","transformer en mieux (*upcycler*)"],["5. **Recycler**","récupérer la matière"]],
+   why:"Pour un projet data, cette logique s'appelle la **sobriété numérique** : se demander si chaque traitement, chaque stockage, chaque calcul est vraiment utile, au lieu d'empiler données et puissance de calcul sans penser à leur coût environnemental. C'est aussi ce qui fait baisser la facture cloud."},
+  {id:"oral-dt", t:"Questions d'oral : comprendre le design thinking", k:"oral questions revision design thinking etapes iteratif divergence",
+   lead:"Réponds à voix haute, puis ouvre la réponse.",
+   qa:[["Qu'est-ce que le design thinking, en une phrase ?","Une méthode de résolution de problèmes qui part du **besoin réel de l'utilisateur·rice** et n'arrive à la solution qu'à la fin."],["Cite les cinq étapes.","Empathie, définition, idéation, prototypage, test."],["Pourquoi dit-on que la méthode n'est pas linéaire ?","Parce qu'on peut **revenir en arrière** à tout moment : un test peut renvoyer à la définition, une idée qui ne tient pas à l'idéation."],["Divergence et convergence : la différence ?","Diverger, c'est produire un maximum d'idées **sans juger**. Converger, c'est **trier, regrouper et choisir**."],["En quoi le design thinking réduit-il les risques d'un projet data ?","On valide le besoin et on teste tôt, avant d'investir du temps et des ressources cloud dans un tableau de bord ou un modèle que personne n'utiliserait."]]}
+ ]}
+]},
+{g:"Cadrer, puis comprendre (empathie)", col:"blue", sections:[
+ {id:"cadrer", ic:"compass", t:"Avant de commencer", cards:[
+  {id:"cadrage", t:"Cadrer le projet : concurrence, parties prenantes, kick-off", k:"cadrer cadrage concurrence parties prenantes stakeholders kick off reunion lancement objectifs enjeux contraintes indicateurs",
+   lead:"Avant les étapes, on pose le décor : les objectifs, les enjeux et les contraintes.",
+   tab:[["Action","Ce qu'elle apporte"],["**Analyser la concurrence**","voir ce qui existe déjà, ses forces et ses faiblesses ; poser de premières hypothèses"],["**Identifier les parties prenantes** (*stakeholders*)","les personnes touchées par le projet ou qui décident : leurs attentes, la vision de l'organisation, les utilisateur·rices visé·es, les **indicateurs de réussite**"],["**Organiser le kick-off**","la réunion de lancement : tout le monde au même niveau d'information, le projet démarre officiellement"]],
+   why:"Sans cadrage, on risque de bien résoudre le mauvais problème. Les parties prenantes disent notamment **comment on saura que le projet a réussi** : c'est ce qui permettra, à la fin, de juger le tableau de bord ou l'analyse."},
+  {id:"cadrage-modele", comp:1, t:"Modèle : la fiche de cadrage", k:"modele fiche cadrage parties prenantes objectifs indicateurs contraintes",
+   s:[["Fiche de cadrage, à recopier sur ton board", c`PROJET : …
+Problème de départ (en une phrase) : …
+
+PARTIES PRENANTES
+- Qui décide : …
+- Qui utilisera la solution : …
+- Qui fournit les données : …
+
+OBJECTIF : …
+INDICATEUR DE RÉUSSITE (comment saura-t-on que c'est réussi ?) : …
+CONTRAINTES (délais, données disponibles, outils, RGPD) : …
+CE QUI EXISTE DÉJÀ (concurrence, outils actuels) : …`]],
+   tip:"Remplis-la avant l'atelier : elle te servira aussi d'introduction à l'oral."}
+ ]},
+ {id:"recherche", ic:"search", t:"Étape 1 : l'empathie", cards:[
+  {id:"empathie", u:1, t:"L'empathie : se mettre à la place des utilisateur·rices", k:"empathie premiere etape utilisateurs comprendre qui sont ils problemes recolter informations",
+   ana:"Pour la brosse à dents : qui l'utilise ? Quel est le profil de la clientèle ? Quels problèmes rencontre-t-elle au quotidien ?",
+   lead:"La première étape, et la plus importante : comprendre **qui** sont les utilisateur·rices, ce qu'ils et elles aiment, ce qui les agace, et surtout **quels problèmes** ils et elles rencontrent.",
+   why:"Le but est de récolter un maximum d'informations fiables **sans présupposer la solution**. Tout le reste du projet s'appuie sur cette étape : un persona ou un problème mal compris ici fausse tout ce qui suit."},
+  {id:"quali-quanti", t:"Recherche qualitative et quantitative", k:"recherche qualitative quantitative entretiens observation immersion avis reseaux sociaux enquetes questionnaires analytics tests a b",
+   tab:[["","Qualitative","Quantitative"],["But","**comprendre en profondeur**","**mesurer**"],["Sur combien de personnes","peu","beaucoup"],["Techniques","entretiens individuels ; observation et immersion (voir la personne agir dans son contexte) ; analyse des retours du service client, des avis, des réseaux sociaux","enquêtes et questionnaires ; outils d'analytics (données d'usage) ; tests A/B (deux versions comparées sur deux groupes)"]],
+   why:"Les deux sont complémentaires. Le qualitatif fait émerger des **hypothèses** et des ressentis ; le quantitatif permet de les **valider ou de les invalider** sur un volume représentatif, et d'éviter de donner trop de poids à un témoignage isolé.",
+   tip:"En tant que data analyst, le quantitatif est ton terrain : les données d'usage peuvent confirmer (ou contredire) ce que disent les entretiens."}
+ ]},
+ {id:"entretien", ic:"chat", t:"Mener un entretien", cards:[
+  {id:"entretien-regles", t:"Les règles d'un bon entretien", k:"entretien qualitatif regles echantillon script questions ouvertes relances verbal non verbal paraverbal binome notes enregistrement consentement",
+   tab:[["Règle","Comment"],["1. **Choisir les personnes**","un échantillon varié (âge, lieu, métier, aisance avec la technologie) pour représenter tout le public visé"],["2. **Préparer un script**","des **questions ouvertes**, et des relances pour faire développer"],["3. **Observer trois niveaux**","le **verbal** (ce qui est dit), le **non verbal** (gestes, visage), le **paraverbal** (ton, rythme, hésitations)"],["4. **Être deux si possible**","l'un mène, l'autre note. Seul·e : enregistrer, **avec le consentement** de la personne"]],
+   why:"Le non verbal et le paraverbal disent souvent ce que la personne n'ose pas dire : une hésitation avant « oui, c'est pratique » vaut une information."},
+  {id:"entretien-script", t:"Le déroulé d'un entretien, et son script", k:"structure entretien introduction echauffement coeur retrospective cloture duree script modele",
+   tab:[["Moment","Durée","Contenu"],["Introduction","5 min","se présenter, expliquer le but, demander le consentement"],["Échauffement","5 à 10 min","questions démographiques simples"],["Cœur de l'entretien","20 min","questions générales, puis précises"],["Rétrospective","5 à 10 min","synthèse, derniers retours"],["Clôture","5 min","remerciements"]],
+   s:[["Script d'entretien, à adapter", c`INTRODUCTION (5 min)
+Bonjour, je m'appelle … Je travaille sur … Je cherche à comprendre comment vous … ; il n'y a pas de bonne ou de mauvaise réponse.
+Est-ce que je peux prendre des notes (ou enregistrer) ?
+
+ÉCHAUFFEMENT (5 à 10 min)
+- Que faites-vous dans la vie ? Où habitez-vous ?
+- À quelle fréquence … ?
+
+CŒUR (20 min) : du général au précis
+- Racontez-moi la dernière fois que vous avez …
+- Comment vous y êtes-vous pris·e ?
+- Qu'est-ce qui a été le plus pénible ? Pourquoi ?
+- (relance) Pouvez-vous m'en dire plus ? / Qu'avez-vous fait ensuite ?
+
+RÉTROSPECTIVE (5 à 10 min)
+- Si vous deviez retenir une chose de tout ça ?
+- Y a-t-il quelque chose que je ne vous ai pas demandé ?
+
+CLÔTURE (5 min)
+Merci beaucoup pour votre temps.`]],
+   tip:"Les questions du script sont un **complément** pour démarrer : remplace les « … » par ton sujet."},
+  {id:"entretien-piege", t:"Le piège : orienter la personne", k:"piege orienter question fermee suggere reponse hotel vacances raconter",
+   tab:[["","Exemple"],["À éviter","« Avez-vous des problèmes pour trouver un bon hôtel pour vos vacances ? »"],["À préférer","« Pouvez-vous me raconter vos dernières vacances ? Comment avez-vous trouvé vos hôtels ? »"]],
+   why:"La première question **suggère déjà la réponse** : elle installe l'idée d'un problème. La seconde laisse la personne raconter son expérience réelle, ce qui peut révéler un problème auquel on n'avait pas pensé. Il faut accepter de se remettre en question : peut-être que le besoin qu'on imaginait n'existe pas.",
+   trap:"« Est-ce que vous aimeriez… ? » invite presque toujours un « oui » poli. Fais raconter des faits passés plutôt que des envies."}
+ ]},
+ {id:"synthese", ic:"users", t:"Le persona et la carte d'empathie", cards:[
+  {id:"persona", u:1, t:"Le persona : un personnage fictif, construit sur du réel", k:"persona personnage fictif type utilisateur objectifs motivations frustrations besoins contexte camille reference commune",
+   ana:"Camille, 34 ans, chargée de projet : veut organiser ses vacances vite et comparer les prix ; agacée par le nombre de sites à consulter ; utilise surtout son mobile, a peu de temps.",
+   lead:"Un **persona** représente un type d'utilisateur·rice. On le construit en regroupant les caractéristiques observées pendant la recherche ; on peut en avoir plusieurs, aux besoins distincts.",
+   s:[["Fiche persona, à recopier sur ton board", c`PERSONA : [prénom], [âge] ans, [métier]   (photo)
+
+INFOS : lieu de vie, situation, aisance avec le numérique…
+
+OBJECTIFS / MOTIVATIONS
+- …
+- …
+
+FRUSTRATIONS / POINTS DE DOULEUR
+- …
+- …
+
+BESOINS
+- …
+
+CONTEXTE (où, quand, avec quel outil)
+- …`],["L'exemple du cours, rempli", c`PERSONA : Camille, 34 ans, chargée de projet
+
+OBJECTIFS
+- organiser ses vacances vite
+- comparer facilement les prix
+
+FRUSTRATIONS
+- trop de sites à consulter
+- informations dispersées
+
+BESOINS
+- un point d'entrée unique
+- une vue claire et rapide
+
+CONTEXTE
+- utilise surtout son mobile
+- a peu de temps libre`]],
+   why:"Le persona est la **référence commune** de tout le monde sur le projet, et la boussole quand on avance seul·e : il rappelle, à chaque décision, **pour qui** on travaille et **dans quel contexte**. Le nom et la photo le rendent concret.",
+   trap:"Un persona inventé au bureau, sans entretiens ni données, n'est qu'un cliché. Il doit venir de la recherche."},
+  {id:"carte-empathie", u:1, fig:"carte", t:"La carte d'empathie : says, thinks, does, feels", k:"carte empathie empathy map says thinks does feels dit pense fait ressent quadrant",
+   tab:[["Case","Ce qu'on y note","Exemple"],["**SAYS** (dit)","les phrases marquantes de l'entretien","« je ne trouve jamais un bon site pour planifier mes vacances »"],["**THINKS** (pense)","ce que la personne pense sans forcément le dire","« c'est pénible, je perds mon temps »"],["**DOES** (fait)","ses actions concrètes","ouvre plusieurs onglets pour comparer les prix"],["**FEELS** (ressent)","son état émotionnel","perdue, agacée, mais curieuse"]],
+   s:[["Carte d'empathie, à recopier sur ton board", c`PERSONA : …
+
+SAYS (ce qu'il/elle dit) :
+- « … »
+
+THINKS (ce qu'il/elle pense) :
+- …
+
+DOES (ce qu'il/elle fait) :
+- …
+
+FEELS (ce qu'il/elle ressent) :
+- …`]],
+   why:"La carte résume en un coup d'œil ce qu'on sait d'un type d'utilisateur·rice. Elle sert deux fois : pendant l'empathie pour ranger les observations, et pendant la définition pour voir l'ensemble des problèmes vécus. Les écarts entre ce que la personne **dit** et ce qu'elle **fait** sont souvent les plus intéressants."},
+  {id:"oral-empathie", t:"Questions d'oral : cadrer et comprendre", k:"oral questions revision empathie entretien persona carte",
+   lead:"Réponds à voix haute, puis ouvre la réponse.",
+   qa:[["Que fait-on avant de lancer les étapes ?","On cadre : analyse de la **concurrence**, identification des **parties prenantes** (attentes, indicateurs de réussite), **réunion de lancement** (kick-off)."],["Qualitatif ou quantitatif : la différence, et pourquoi les deux ?","Le qualitatif comprend en profondeur sur peu de personnes (entretiens, observation) et fait naître des hypothèses. Le quantitatif mesure sur beaucoup (enquêtes, analytics, tests A/B) et les **valide ou les invalide**."],["Quels sont les trois niveaux à observer en entretien ?","Le **verbal** (ce qui est dit), le **non verbal** (gestes, visage), le **paraverbal** (ton, rythme, hésitations)."],["Pourquoi « Avez-vous des problèmes pour trouver un hôtel ? » est-elle une mauvaise question ?","Elle **suggère la réponse**. Mieux vaut faire raconter : « Comment avez-vous trouvé vos hôtels la dernière fois ? »"],["Qu'est-ce qu'un persona, et à quoi sert-il ?","Un personnage **fictif construit sur des données réelles**, qui représente un type d'utilisateur·rice. C'est la référence commune pour se rappeler pour qui l'on travaille."],["Que contiennent les quatre cases de la carte d'empathie ?","Ce que la personne **dit**, **pense**, **fait** et **ressent**."]]}
+ ]}
+]},
+{g:"Définir le problème", col:"orange", sections:[
+ {id:"analyser", ic:"filter", t:"Étape 2 : la définition", cards:[
+  {id:"definition", u:1, t:"La définition : du vrac à un problème clair", k:"definition deuxieme etape analyser synthetiser formuler probleme questions",
+   lead:"On analyse et on synthétise ce qu'on a appris, pour **formuler clairement le problème** à résoudre. La méthode n'étant pas linéaire, on revient ici sur l'empathie pour approfondir.",
+   tab:[["Les questions qui guident l'étape"],["Quel problème essaie-t-on de résoudre ?"],["Comment savoir si c'est un vrai problème ?"],["Pourquoi est-il important de le résoudre ?"],["Qui sont les utilisateur·rices, quelles sont leurs motivations ?"],["Comment saura-t-on que le problème est résolu ?"]],
+   why:"La dernière question est la plus utile pour un projet data : elle fixe **l'indicateur** qui dira si ton analyse ou ton tableau de bord a rempli son rôle."},
+  {id:"cjm", t:"Le parcours client (Customer Journey Map)", k:"customer journey map cjm parcours client etapes points de contact emotions friction chronologique",
+   lead:"La **Customer Journey Map** cartographie toutes les interactions d'un persona avec le produit ou le service, **étape par étape, dans l'ordre**.",
+   tab:[["Pour chaque étape, on note","Exemple (Camille prépare ses vacances)"],["les **points de contact**","comparateur sur mobile, site de l'hôtel, e-mail de confirmation"],["les **émotions**","curieuse au début, agacée en comparant"],["les **points de friction**","les prix diffèrent d'un site à l'autre"]],
+   s:[["Parcours client, à recopier sur ton board", c`PERSONA : …
+
+ÉTAPE 1 : …        | point de contact : …  | émotion : …  | friction : …
+ÉTAPE 2 : …        | point de contact : …  | émotion : …  | friction : …
+ÉTAPE 3 : …        | point de contact : …  | émotion : …  | friction : …
+ÉTAPE 4 : …        | point de contact : …  | émotion : …  | friction : …
+
+LE MOMENT OÙ ÇA COINCE LE PLUS : …`]],
+   why:"C'est le meilleur moyen de repérer **où, précisément, ça coince**. Dans ton atelier, c'est le « persona's journey » : les étapes que traverse ton persona face au problème.",
+   tip:"L'exemple Camille et le modèle sont des **compléments** pour t'aider à démarrer."},
+  {id:"cinq-pourquoi", u:1, fig:"pourquoi", t:"Les 5 pourquoi : remonter à la cause racine", k:"5 pourquoi cinq toyota sakichi cause racine symptome panier abandonne paiement compression images",
+   ana:"Un médecin ne soigne pas la fièvre : il cherche ce qui la provoque.",
+   lead:"Inventée par Sakichi Toyoda (fondateur de Toyota) : on se demande « **pourquoi ?** » cinq fois de suite, pour remonter à la **cause racine** au lieu de s'arrêter au symptôme visible.",
+   s:[["Les 5 pourquoi, à recopier", c`PROBLÈME : …
+Pourquoi ? …
+Pourquoi ? …
+Pourquoi ? …
+Pourquoi ? …
+CAUSE RACINE : …`]],
+   why:"Traiter le symptôme (« les gens abandonnent leur panier ») mène à des solutions à côté (une relance par e-mail). Remonter à la cause (« aucune étape ne compresse les images ») donne la vraie action à mener. Cinq n'est pas un chiffre magique : on s'arrête quand la réponse devient une cause sur laquelle on peut agir."}
+ ]},
+ {id:"formuler", ic:"pencil", t:"Formuler le problème", cards:[
+  {id:"enonce", t:"L'énoncé de problème : centré sur l'utilisateur·rice, sans solution", k:"enonce probleme problem statement formulation centre utilisateur jamais solution",
+   lead:"Après l'analyse, on écrit un **énoncé de problème** (*problem statement*) : une description claire de ce qu'on cherche à résoudre. C'est le point de départ de l'idéation.",
+   tab:[["Règle","Exemple"],["centré sur l'utilisateur·rice","« Camille perd du temps à comparer des prix dispersés »"],["**sans jamais suggérer la solution**","pas « il faut une appli de comparaison »"]],
+   why:"Un énoncé qui contient déjà la solution ferme l'idéation avant qu'elle commence : on ne cherchera plus qu'à construire cette solution-là, peut-être la mauvaise.",
+   trap:"Un bon énoncé de problème **ne contient jamais la solution**. C'est l'un des quatre points clés du cours."},
+  {id:"hmw", t:"« Comment pourrions-nous… ? » (How Might We)", k:"how might we hmw comment pourrions nous question ouverte formulation train billet",
+   s:[["La structure", c`Comment pourrions-nous [action] pour [utilisateur·rice] afin de [résultat souhaité] ?`],["L'exemple du cours", c`Comment pourrions-nous aider nos utilisateur·rices à changer leur billet de train de façon simple et rapide ?`]],
+   tab:[["Mot","Pourquoi il compte"],["**Comment**","sous-entend qu'une solution existe : ça donne confiance"],["**pourrions**","autorise à explorer sans s'engager tout de suite sur la faisabilité"],["**nous**","rappelle que la réponse se construira à plusieurs"]],
+   why:"On reformule le problème en **question ouverte** : elle appelle des idées au lieu d'une seule réponse. C'est exactement ce qu'on écrit dans la zone « Définition » de ton board."},
+  {id:"user-story", t:"La user story : rôle, besoin, bénéfice", k:"user story en tant que je veux afin de role besoin benefice agile backlog voyageur",
+   s:[["La structure", c`En tant que [rôle], je veux [action] afin de [bénéfice].`],["L'exemple du cours", c`En tant que voyageur·se indécis·e, je veux pouvoir changer mes billets de train, afin de gagner en flexibilité et d'adapter mes dates facilement.`]],
+   tab:[["Partie","Question"],["**En tant que** [rôle]","pour qui ?"],["**je veux** [action]","quel besoin ?"],["**afin de** [bénéfice]","pour quel résultat ?"]],
+   why:"La user story décrit un besoin **du point de vue de l'utilisateur·rice final·e**. Elle est aussi très utilisée en gestion de projet **Agile**, pour remplir le **backlog** : la liste ordonnée des tâches du projet.",
+   tip:"Pour un projet data : « En tant que responsable des ventes, je veux voir le chiffre d'affaires par région chaque lundi, afin de réagir avant la fin du mois. » Cet exemple est un complément."},
+  {id:"oral-definir", t:"Questions d'oral : définir le problème", k:"oral questions revision definition 5 pourquoi hmw user story enonce",
+   lead:"Réponds à voix haute, puis ouvre la réponse.",
+   qa:[["À quoi sert la Customer Journey Map ?","À suivre le persona **étape par étape** (points de contact, émotions, frictions) pour repérer **où ça coince**."],["Explique la méthode des 5 pourquoi avec un exemple.","On demande « pourquoi ? » plusieurs fois pour remonter du symptôme à la **cause racine**. Panier abandonné → paiement qui échoue → page trop lente → images trop lourdes → pas compressées → **aucune étape de compression prévue**."],["Quelle est la règle d'or d'un énoncé de problème ?","Centré sur l'utilisateur·rice, il **ne contient jamais la solution**."],["Donne la structure d'un « Comment pourrions-nous… ? » et explique un des mots.","« Comment pourrions-nous [action] pour [utilisateur·rice] afin de [résultat] ? ». « Pourrions » autorise à explorer sans s'engager sur la faisabilité (ou « nous » : la réponse sera collective)."],["Donne la structure d'une user story et dis où on l'utilise aussi.","« En tant que [rôle], je veux [action] afin de [bénéfice] ». On l'utilise aussi en Agile, pour alimenter le **backlog**."]]}
+ ]}
+]},
+{g:"Trouver des idées", col:"pink", sections:[
+ {id:"ideation", ic:"bolt", t:"Étape 3 : l'idéation", cards:[
+  {id:"ideation-principe", u:1, t:"L'idéation : beaucoup d'idées, puis les meilleures", k:"ideation generer idees intelligence collective divergence convergence quantite qualite",
+   lead:"On cherche à **générer le plus d'idées possible** pour résoudre le problème défini, en s'appuyant sur l'**intelligence collective** : plusieurs cerveaux et plusieurs points de vue valent mieux qu'un.",
+   tab:[["Temps","Ce qu'on fait","La règle"],["1. **Divergence**","produire un maximum d'idées","**la quantité prime** ; on ne juge pas, on ne filtre pas"],["2. **Convergence**","regrouper, évaluer la faisabilité, choisir","on garde la ou les idées qui apportent le plus de valeur"]],
+   why:"L'objectif final est de retenir **l'idée qui apporte le plus de valeur**, pour la prototyper ensuite. Mais pour qu'elle existe, il faut d'abord en avoir beaucoup : les premières idées sont souvent les plus évidentes, pas les meilleures."}
+ ]},
+ {id:"diverger", ic:"loop", t:"Diverger", cards:[
+  {id:"brainstorming", t:"Le brainstorming et ses règles d'or", k:"brainstorming facilitateur regles limite temps 45 minutes participants icebreaker brise glace idees folles jugement critique",
+   lead:"L'atelier le plus connu : chacun·e dit tout ce qui lui passe par la tête. Un point essentiel : un·e **facilitateur·rice** pose le cadre, énonce le problème, anime, relance, tempère et reste neutre.",
+   tab:[["Règle d'or","Pourquoi"],["Limiter le temps (**45 minutes maximum**)","garder l'énergie et le rythme"],["**8 à 10 participant·es** aux profils variés","des points de vue différents"],["Commencer par un **icebreaker** (brise-glace)","détendre l'ambiance"],["**Encourager les idées folles**","c'est souvent de là que vient l'innovation"],["**Interdire tout jugement** pendant la divergence","une critique fait taire tout le monde"]],
+   trap:"Dire « ça ne marchera jamais » pendant la divergence, c'est mélanger les deux temps. On trie **après**."},
+  {id:"brainwriting", t:"Le brainwriting, et sa version 6-3-5", k:"brainwriting 6 3 5 ecrire idees silencieux jugement monopoliser parole feuille",
+   lead:"Une variante **silencieuse** du brainstorming : on écrit ses idées au lieu de les dire.",
+   tab:[["Version 6-3-5",""],["**6** personnes","qui écrivent chacune…"],["**3** idées","en…"],["**5** minutes","puis passent leur feuille au voisin, qui rebondit sur les idées déjà écrites"]],
+   why:"Écrire évite la peur du jugement et empêche quelques personnes de **monopoliser la parole**. Les plus discrets produisent autant que les autres."},
+  {id:"crazy-8", t:"Le Crazy 8", k:"crazy 8 huit idees minutes feuille pliee croquis ecrans numerique",
+   lead:"Très utilisé pour le numérique : sur une feuille **pliée en 8 cases**, chacun·e dessine **8 idées (ou écrans) en 8 minutes**, une minute par case. On présente ensuite ses croquis au groupe.",
+   why:"La contrainte de temps empêche de s'attarder sur la première idée : le but est la **quantité**, pas la beauté du dessin."},
+  {id:"mind-map", t:"La carte mentale (mind mapping)", k:"mind mapping carte mentale arborescence ramifications organiser hierarchiser idees",
+   lead:"Un outil visuel : le problème au centre, et tout autour une arborescence de ramifications qui s'y rattachent.",
+   s:[["Une carte mentale en texte, à reproduire sur ton board", c`                [ PROBLÈME AU CENTRE ]
+              /            |             \
+       thème 1          thème 2          thème 3
+       /    \            |   \              |
+   idée   idée        idée  idée          idée`]],
+   why:"Pratique pour **organiser et hiérarchiser** les idées : on voit ce qui se rattache à quoi.",
+   tip:"Le schéma texte est un complément : sur Miro ou FigJam, on la dessine directement."}
+ ]},
+ {id:"converger", ic:"target", t:"Converger", cards:[
+  {id:"vote-gommettes", t:"Le vote par gommettes", k:"vote gommettes post it dot voting choisir idees regrouper fusionner",
+   lead:"On commence par **regrouper** les idées (en fusionnant celles qui se ressemblent). Puis chaque participant·e reçoit quelques votes (2 ou 3 gommettes) à placer sur ses idées préférées : les plus votées remontent.",
+   why:"Simple et rapide, le vote fait émerger un choix collectif sans longs débats. Regrouper d'abord évite que deux idées proches se partagent les voix.",
+   tip:"Dans ton atelier : **3 votes chacun·e**, soit 6 gommettes pour le binôme, pour faire ressortir un **top 3**."},
+  {id:"quatre-categories", t:"La méthode des 4 catégories", k:"4 categories rationnel plus grand nombre prefere audacieux classer idees",
+   tab:[["Catégorie","On y met l'idée…"],["**La plus rationnelle**","la plus raisonnable"],["**Celle qui plaira au plus grand nombre**","la plus populaire"],["**La préférée**","le coup de cœur personnel"],["**La plus audacieuse**","la plus risquée, la plus originale"]],
+   why:"On garde **une ou deux idées par catégorie**. Cela évite de ne retenir que des idées sages : la catégorie « audacieuse » protège une piste originale qu'un simple vote aurait éliminée."},
+  {id:"oral-idees", t:"Questions d'oral : trouver des idées", k:"oral questions revision ideation brainstorming brainwriting crazy 8 vote",
+   lead:"Réponds à voix haute, puis ouvre la réponse.",
+   qa:[["Quelles sont les deux phases de l'idéation ?","La **divergence** (un maximum d'idées, sans juger) puis la **convergence** (trier, regrouper, choisir)."],["Cite trois règles d'un brainstorming.","Limiter le temps (45 min max), 8 à 10 participant·es varié·es, commencer par un icebreaker, encourager les idées folles, **interdire toute critique** pendant la divergence (au choix)."],["Que veut dire 6-3-5 ?","**6** personnes écrivent **3** idées en **5** minutes, puis passent leur feuille pour rebondir sur les idées des autres."],["Qu'est-ce que le Crazy 8 ?","**8 idées en 8 minutes** sur une feuille pliée en 8, une minute par case."],["Comment converger ?","Regrouper les idées proches, puis **voter avec des gommettes**, ou classer avec la **méthode des 4 catégories** (rationnelle, populaire, préférée, audacieuse)."]]}
+ ]}
+]},
+{g:"Prototyper et tester", col:"green", sections:[
+ {id:"proto", ic:"tool", t:"Étapes 4 et 5", cards:[
+  {id:"prototype", t:"Le prototype : commencer en basse fidélité", k:"prototype prototypage basse fidelite croquis papier maquette grossiere iterations",
+   lead:"Une fois une idée choisie, on en construit un **prototype** : une version simplifiée de la solution. On commence volontairement en **basse fidélité** (un croquis papier, une maquette grossière).",
+   why:"Un prototype basse fidélité se construit **vite** et coûte **peu** : on peut le tester tôt et le jeter sans regret s'il ne convient pas. Il garde l'attention sur le fonctionnement plutôt que sur les détails ; la fidélité augmente au fil des itérations.",
+   tip:"Pour un projet data, une maquette de tableau de bord dessinée à la main (quels graphiques, quels filtres) est un prototype basse fidélité. Cet exemple est un complément."},
+  {id:"test", t:"Le test : confronter le prototype aux utilisateur·rices", k:"test scenarios penser a voix haute public cible friction retours experience globale boucle amelioration",
+   tab:[["Étape du test","Pourquoi"],["Vérifier que la personne fait partie du **public cible**","ses retours doivent compter"],["Définir **un ou deux scénarios précis**","un prototype n'a jamais toutes les fonctionnalités"],["Lui demander de **penser à voix haute**","repérer les points de friction au moment où ils arrivent"],["Finir par l'**expérience globale**","ce qu'elle a aimé, pas aimé"]],
+   why:"Les retours servent à corriger, puis on **revient aux étapes précédentes** (définition, idéation, prototypage) pour améliorer la solution : c'est la boucle d'amélioration continue. La démarche ressemble à celle de l'empathie, avec un prototype en plus."},
+  {id:"oral-proto", t:"Questions d'oral : prototyper et tester", k:"oral questions revision prototype basse fidelite test voix haute",
+   lead:"Réponds à voix haute, puis ouvre la réponse.",
+   qa:[["Pourquoi commencer par un prototype basse fidélité ?","Il se construit **vite et pour pas cher** : on le teste tôt et on peut le jeter sans regret."],["Que demande-t-on à la personne pendant un test ?","De **penser à voix haute** en utilisant le prototype, sur un ou deux scénarios précis."],["Que fait-on des retours de test ?","On corrige et on **revient aux étapes précédentes** : c'est la boucle d'amélioration continue."]]}
+ ]}
+]},
+{g:"L'atelier en binôme", col:"amberl", sections:[
+ {id:"atelier", ic:"users", t:"L'atelier du projet Wild Data Hub", cards:[
+  {id:"atelier-deroule", t:"Le déroulé : un sujet le matin, l'autre l'après-midi", k:"atelier binome projet wild data hub matin apres midi roles facilitateur regard exterieur",
+   lead:"Chacun·e mène son propre projet, sur son propre sujet. L'atelier est le **seul moment à deux** : le matin sur le sujet de l'un·e, l'après-midi sur le sujet de l'autre. Les rôles s'inversent.",
+   tab:[["Rôle","Ce que la personne fait"],["**Celle ou celui dont c'est le projet**","anime l'atelier, en **facilitateur·rice** : présente le contexte, pose le cadre de chaque étape, relance, remplit le board"],["**L'autre**","est le **regard extérieur** : pose des questions pour faire préciser le besoin, propose des idées au brainstorming, participe au vote"]],
+   why:"Le regard extérieur voit ce que la personne qui porte le projet ne voit plus, à force d'avoir le nez dans son sujet. C'est aussi pour ça que l'atelier se fait à deux alors que le projet est individuel."},
+  {id:"atelier-board", t:"Le board : ce que chaque zone doit contenir", k:"board miro figjam stage empathie definition ideation persona parcours comment pourrions nous brainstormer voter gommettes top 3",
+   lead:"Un board partagé (Miro ou FigJam) **par projet**, en trois zones :",
+   tab:[["Zone","À produire"],["**Stage 1 : Empathie**","le **persona** (nom, infos démographiques, points de vue et craintes, besoins et objectifs) et son **parcours** face au problème (*persona's journey*)"],["**Stage 2 : Définition**","le **problème**, formulé en « Comment pourrions-nous… ? »"],["**Stage 3 : Idéation**","un **brainstorming** de solutions, puis un **vote** : 3 gommettes chacun·e (6 pour le binôme) pour un **top 3**. En cas d'égalité, la personne dont c'est le projet tranche"]],
+   s:[["Check-list du board, à cocher avant de partir", c`STAGE 1 : EMPATHIE
+[ ] persona : nom, âge, métier, infos démographiques
+[ ] persona : points de vue et craintes
+[ ] persona : besoins et objectifs
+[ ] parcours du persona face au problème (étapes, frictions)
+
+STAGE 2 : DÉFINITION
+[ ] « Comment pourrions-nous … pour … afin de … ? »
+[ ] (au besoin) une ou deux autres formulations
+
+STAGE 3 : IDÉATION
+[ ] brainstorming : beaucoup d'idées, sans juger
+[ ] vote : 3 gommettes chacun·e (6 pour le binôme)
+[ ] top 3 des idées retenues (égalité : le ou la porteur·se du projet tranche)`]],
+   why:"Chacun·e repart avec son board : il est le **point de départ de tout le projet**. Il dit pour qui tu travailles (le persona), quel problème tu traites (le « Comment pourrions-nous… ? ») et quelle piste de solution tu vas explorer avec tes données (le top 3).",
+   tip:"La check-list est un complément construit à partir des consignes du cours."},
+  {id:"dt-retenir", t:"Ce qu'il faut retenir", k:"retenir points cles recapitulatif design thinking",
+   tab:[["Les quatre points clés"],["Le design thinking part **toujours de l'utilisateur·rice**, jamais de la solution."],["C'est un processus **itératif** : les allers-retours entre étapes sont normaux."],["L'idéation alterne **divergence** (produire sans juger) et **convergence** (trier, choisir)."],["Un bon énoncé de problème **ne contient jamais la solution**."]],
+   tip:"Ces quatre phrases font une très bonne conclusion d'oral sur la méthode."}
+ ]}
+]}
+];
+
+
+/* ---------------- Outils ---------------- */
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt0 = (s) => esc(s).split(/(`[^`]+`)/).map((p) => p.startsWith("`") && p.endsWith("`") && p.length > 1 ? "<code>" + p.slice(1, -1) + "</code>" : p.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")).join("");
+const fmt = (s) => fmt0(s).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a class="xref" href="#$1" data-go="$1">$2</a>');
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function hl(src){
+  const re = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(from|import|as|def|return|if|else|and|or|not|in|lambda|True|False|None)\b|\b(\d+(?:\.\d+)?)\b|\b(pd|np|df)\b/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    out += '<span class="' + (m[1] ? "ts" : m[2] ? "tk" : m[3] ? "tn" : "tf") + '">' + esc(m[0]) + "</span>";
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const P = {file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 4v16"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',dots:'<circle cx="5" cy="16" r="1.8"/><circle cx="9" cy="13" r="1.8"/><circle cx="13" cy="15" r="1.8"/><circle cx="20" cy="5" r="2"/>',cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>',pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h1M14 12h1M9 16h1M14 16h1"/>',tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',group:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/>',check:'<path d="M4 12l5 5L20 6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',scale:'<path d="M12 3v18M5 21h14M4 8h16"/><path d="M4 8l-2 6a3 3 0 0 0 4 0zM20 8l-2 6a3 3 0 0 0 4 0z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/>',loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',venn:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',fx:'<path d="M14 4c-3 0-4 2-4 5v11M7 10h7M15 13l5 6M20 13l-5 6"/>',bolt:'<path d="M13 3L4 14h7l-1 7 9-11h-7z"/>',pkg:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',brush:'<path d="M4 20c3 0 5-1 5-4a3 3 0 0 1 3-3l8-8-2-2-8 8a3 3 0 0 1-3-3"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19l-3 1 1-3 7.5-7.5a4 4 0 0 1-3-3z"/><path d="M5 5l4 4"/>',braces:'<path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/>',terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',window:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',cloud:'<path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4.2 1.5 4.5 4"/>',refresh:'<path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',rocket:'<path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 13l2 2M14.5 4.5c3-1.5 5-1.5 5-1.5s0 2-1.5 5L12 14l-4-4z"/><circle cx="15" cy="9" r="1.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',split:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 15h18"/>',chart:'<path d="M4 20V4M4 20h16"/><circle cx="8" cy="15" r="1.3"/><circle cx="12" cy="11" r="1.3"/><circle cx="17" cy="8" r="1.3"/><path d="M6 17L19 6"/>',ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'};
+const icon = (k, s) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (P[k] || "") + "</svg>";
+const ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const ICON_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const ICON_TIP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+const ICON_TRAP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
+/*OUT*/const OUT = {};
+/*/OUT*/
+const SNIPS = [];
+const ICON_RUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+function result(key){
+  const r = OUT[key]; if (!r) return "";
+  let h = '<p class="rt">Résultat</p>';
+  if (r.ctx) h += '<div class="ctx"><span class="tag">Avec</span><pre>' + hl(r.ctx) + "</pre></div>";
+  r.out.forEach((o) => {
+    if (o[0] === "o" || o[0] === "v") h += "<pre>" + esc(o[1]) + "</pre>";
+    else if (o[0] === "t") h += '<div class="tw">' + o[1] + "</div>";
+    else if (o[0] === "img") h += '<img src="' + o[1] + '" alt="' + esc(o[2] || "Graphique du résultat") + '">';
+    else if (o[0] === "e") h += '<pre class="err">' + esc(o[1]) + "</pre>";
+    else if (o[0] === "a") h += '<div class="alt"><span class="tag">Puis</span><pre>' + hl(o[1]) + "</pre></div>";
+    else if (o[0] === "i") h += '<p class="info">' + fmt(o[1]) + "</p>";
+    else if (o[0] === "l") h += '<div class="lire"><span>Comment lire ce résultat</span><ul>' + o[1].split("\n").map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ul></div>";
+  });
+  return h;
+}
+let nRes = 0;
+function snip([lab, code], key){
+  SNIPS.push(code);
+  const id = "r" + (nRes++), has = !!OUT[key];
+  return '<div class="snip"><p class="lab">' + fmt(lab) + '</p><div class="cl"' + (has ? ' data-r="' + id + '"' : "") + '><pre><code>' + hl(code) + "</code></pre>"
+    + (has ? '<button class="run" type="button" aria-expanded="false" aria-controls="' + id + '" title="Voir le résultat" aria-label="Voir le résultat : ' + esc(lab) + '">' + ICON_RUN + "</button>" : "")
+    + '<button class="cp" type="button" data-i="' + (SNIPS.length - 1) + '" title="Copier" aria-label="Copier : ' + esc(lab) + '">' + ICON_COPY + "<span>Copié</span></button></div>"
+    + (has ? '<div class="res" id="' + id + '" hidden>' + result(key) + "</div>" : "") + "</div>";
+}
+function venn(kind){
+  const L = '<circle cx="17" cy="14" r="11"', R = '<circle cx="31" cy="14" r="11"', f = ' fill="var(--teal)" fill-opacity=".45"', o = ' fill="none" stroke="var(--teal)" stroke-width="1.6"/>';
+  const fill = kind === "left" ? L + f + "/>" : kind === "right" ? R + f + "/>" : kind === "inner" ? R + f + ' clip-path="url(#cpL)"/>' : L + f + "/>" + R + f + "/>";
+  return '<svg width="48" height="28" viewBox="0 0 48 28" aria-label="' + kind + '">' + fill + L + o + R + o + "</svg>";
+}
+const cell = (v) => v.startsWith("@venn:") ? venn(v.slice(6)) : fmt(v);
+const table = (rows) => '<div class="tbl"><table><thead><tr>' + rows[0].map((h) => "<th>" + fmt(h) + "</th>").join("") + "</tr></thead><tbody>"
+  + rows.slice(1).map((r) => "<tr>" + r.map((v, j) => '<td data-l="' + esc(rows[0][j].replace(/`/g, "")) + '">' + cell(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+
+/* Schémas du mémo : SVG en ligne, couleurs du thème (clair / sombre). */
+const SV = (vb, body, cap, cls) => '<figure class="mfw' + (cls ? " " + cls : "") + '"><svg class="mf" viewBox="' + vb + '" role="img" aria-label="' + cap.replace(/<[^>]+>/g, "").replace(/"/g, "") + '">' + body + '</svg><figcaption class="figcap">' + cap + "</figcaption></figure>";
+const TX = (x, y, s, cls, anc) => '<text x="' + x + '" y="' + y + '"' + (cls ? ' class="' + cls + '"' : "") + (anc ? ' text-anchor="' + anc + '"' : "") + ">" + s + "</text>";
+const BOX = (x, y, w, h, cls, r) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 10 : r) + '" class="' + cls + '"/>';
+const AR = (x1, y1, x2, y2, cls) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + (cls || "ar") + '" marker-end="url(#mfa)"/>';
+const DEFS = '<defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>';
+const DOT = (x, y, cls, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 6) + '" class="' + cls + '"/>';
+const SQ = (x, y, cls) => '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="12" rx="2" class="' + cls + '"/>';
+const TRI = (x, y, cls) => '<path d="M' + x + " " + (y - 7) + "L" + (x + 7) + " " + (y + 6) + "L" + (x - 7) + " " + (y + 6) + 'z" class="' + cls + '"/>';
+
+const FIGS = {
+  /* Les cinq étapes, avec le retour en arrière */
+  cinq: () => {
+    const E = [["Empathie", "comprendre"], ["Définition", "formuler"], ["Idéation", "imaginer"], ["Prototypage", "construire"], ["Test", "confronter"]];
+    let h = DEFS;
+    E.forEach(([t, s], i) => {
+      const x = 6 + i * 119, atel = i < 3;
+      h += BOX(x, 46, 104, 60, atel ? "fv o3 sv" : "fv o1 sv", 10) + TX(x + 52, 70, (i + 1) + ". " + t, "xs b", "middle") + TX(x + 52, 90, s, "xs m", "middle");
+      if (i < 4) h += AR(x + 105, 76, x + 117, 76);
+    });
+    h += TX(178, 30, "les trois étapes de ton atelier", "xs b acc", "middle") + '<path d="M8 38 H352" class="nf sv w2"/>';
+    h += '<path d="M538 110 C520 186 80 186 60 112" class="ar sv" marker-end="url(#mfa)"/>' + TX(300, 176, "on peut revenir en arrière à tout moment", "xs m", "middle");
+    return SV("0 0 600 190", h, "Cinq étapes, mais un processus itératif : un test peut renvoyer à la définition, une idée qui ne tient pas à l'idéation.");
+  },
+
+  /* Le double diamant */
+  diamant: () => SV("0 0 600 200",
+    '<path d="M20 100 L150 30 L280 100 L150 170 Z" class="fb o2 sb"/>' + TX(150, 105, "PROBLÈME", "b", "middle")
+    + '<path d="M320 100 L450 30 L580 100 L450 170 Z" class="fa o2 sa"/>' + TX(450, 105, "SOLUTION", "b", "middle")
+    + TX(85, 20, "diverger", "xs b fg", "middle") + TX(215, 20, "converger", "xs b fr", "middle") + TX(385, 20, "diverger", "xs b fg", "middle") + TX(515, 20, "converger", "xs b fr", "middle")
+    + TX(70, 192, "empathie (on explore)", "xs m", "middle") + TX(230, 192, "définition (on cible)", "xs m", "middle") + TX(380, 192, "idéation (on explore)", "xs m", "middle") + TX(525, 192, "proto + test (on cible)", "xs m", "middle"),
+    "On ouvre puis on referme, deux fois : sur le problème, puis sur la solution."),
+
+  /* La carte d'empathie */
+  carte: () => SV("0 0 600 260",
+    BOX(10, 10, 284, 116, "fb o1 sb", 12) + TX(152, 38, "SAYS · dit", "b", "middle") + TX(152, 72, "« je ne trouve jamais un bon", "xs m", "middle") + TX(152, 90, "site pour mes vacances »", "xs m", "middle")
+    + BOX(306, 10, 284, 116, "fa o1 sa", 12) + TX(448, 38, "THINKS · pense", "b", "middle") + TX(448, 72, "« c'est pénible,", "xs m", "middle") + TX(448, 90, "je perds mon temps »", "xs m", "middle")
+    + BOX(10, 134, 284, 116, "fg o1 sg", 12) + TX(152, 186, "DOES · fait", "b", "middle") + TX(152, 214, "ouvre plusieurs onglets", "xs m", "middle") + TX(152, 232, "pour comparer les prix", "xs m", "middle")
+    + BOX(306, 134, 284, 116, "fp o1 sp", 12) + TX(448, 186, "FEELS · ressent", "b", "middle") + TX(448, 214, "perdue, agacée,", "xs m", "middle") + TX(448, 232, "mais curieuse", "xs m", "middle")
+    + '<ellipse cx="300" cy="130" rx="62" ry="34" class="fa o3 sa"/>' + TX(300, 135, "PERSONA", "b s", "middle"),
+    "Quatre cases autour du persona. Les écarts entre ce qu'il dit et ce qu'il fait sont souvent les plus parlants."),
+
+  /* Les 5 pourquoi */
+  pourquoi: () => {
+    const L = ["Les utilisateur·rices abandonnent leur panier", "Le paiement échoue souvent", "La page met trop de temps à charger", "Les images sont trop lourdes", "Elles ne sont pas compressées", "Aucune étape de compression n'est prévue"];
+    let h = DEFS;
+    L.forEach((t, i) => {
+      const y = 6 + i * 50, last = i === 5, first = i === 0;
+      h += BOX(80, y, 440, 36, first ? "fb o3 sb" : last ? "fg o3 sg" : "fb o1 sb", 8)
+        + TX(300, y + 23, (first ? "PROBLÈME : " : last ? "CAUSE RACINE : " : "Pourquoi ? ") + t, first || last ? "xs b" : "xs", "middle");
+      if (i < 5) h += AR(300, y + 37, 300, y + 48);
+    });
+    return SV("0 0 600 304", h, "On ne s'arrête pas au symptôme : la vraie action à mener est d'ajouter une étape de compression des images.");
+  }
+};
+
+
+/* ---------------- Rendu ---------------- */
+const main = document.getElementById("main"), tocEl = document.getElementById("toc");
+document.getElementById("goldsnips").innerHTML = GOLD.map((p, i) => snip(p, "gold#" + i)).join("");
+let html = "", toc = "";
+const ALL = [];
+GROUPS.forEach((G, gi) => {
+  const gc = "--gc:var(--" + G.col + ")";
+  const isSteps = G.sections.some((s) => s.step);
+  const pdf = "pdf/memo-projet-" + (gi + 1) + "-" + norm(G.g).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
+  (window.PDFP = window.PDFP || []).push([G.g, pdf, G.col]);
+  html += '<p class="grp" data-g="' + gi + '" style="' + gc + '">' + esc(G.g) + "</p>";
+  toc += '<div class="tg" style="' + gc + '"><h4>' + esc(G.g) + "</h4>" + (G.note ? '<p class="gnote">' + esc(G.note) + "</p>" : "") + '<ol class="' + (isSteps ? "steps" : "") + '">';
+  G.sections.forEach((s) => {
+    s.g = gi;
+    const badge = s.step ? "<b>" + s.step + "</b>" : icon(s.ic, 20);
+    html += '<section class="sec" id="' + s.id + '" style="' + gc + '"><div class="sh"><span class="ic">' + badge + "</span><h2>" + esc(s.t) + "</h2>" + "" + "</div>";
+    s.cards.forEach((cd) => {
+      cd.hay = norm([cd.t, cd.k, cd.lead || "", cd.ana || "", cd.but || "", (cd.s || []).map((x) => x.join(" ")).join(" "), cd.why || "", cd.tip || "", cd.trap || "", (cd.qa || []).map((x) => x.join(" ")).join(" "), (cd.tab || []).map((x) => x.join(" ")).join(" "), s.t].join(" "));
+      html += '<article class="card' + (cd.u ? " learn" : "") + '" id="' + cd.id + '">' + (cd.u ? '<span class="lrn">' + icon("book", 14) + "Comprendre</span>" : "") + '<h3><a href="#' + cd.id + '">' + esc(cd.t) + "</a>" + (cd.comp ? '<span class="comp">Complément</span>' : "") + "</h3>"
+        + (cd.lead ? '<p class="lead">' + fmt(cd.lead) + "</p>" : "")
+        + (cd.ana ? '<div class="ana"><span>L’image</span>' + fmt(cd.ana) + "</div>" : "")
+        + (cd.fig ? FIGS[cd.fig]() : "")
+        + (cd.u && cd.tab ? table(cd.tab) : "")
+        + (cd.but ? '<div class="but"><span>' + icon("target", 14) + "Ce qu’on cherche</span>" + fmt(cd.but) + "</div>" : "")
+        + (cd.dep ? '<details class="dep"><summary>' + icon("rocket", 14) + "<b>Point de départ</b> · " + fmt(cd.dep.lab) + "</summary>" + snip(["Le code à lancer avant cette fiche", cd.dep.code], cd.id + "#dep") + "</details>" : "")
+        + (cd.s || []).map((p, i) => snip(p, cd.id + "#" + i)).join("")
+        + (!cd.u && cd.tab ? table(cd.tab) : "")
+        + (cd.qa ? '<div class="qa">' + cd.qa.map((p, i) => '<details><summary><b>' + (i + 1) + ".</b> " + fmt(p[0]) + "</summary><div>" + fmt(p[1]) + "</div></details>").join("") + "</div>" : "")
+        + ((cd.why || cd.tip || cd.trap) ? '<div class="notes">'
+          + (cd.tip ? '<div class="note tip">' + ICON_TIP + "<div><strong>Astuce.</strong> " + fmt(cd.tip) + "</div></div>" : "")
+          + (cd.trap ? '<div class="note trap">' + ICON_TRAP + "<div><strong>Piège.</strong> " + fmt(cd.trap) + "</div></div>" : "")
+          + (cd.why ? '<details class="why"' + (cd.u ? " open" : "") + '><summary>Pourquoi ?</summary><div>' + fmt(cd.why) + "</div></details>" : "")
+          + "</div>" : "")
+        + "</article>";
+    });
+    html += "</section>";
+    toc += '<li data-s="' + s.id + '"><a href="#' + s.id + '"><span class="ic">' + (s.step ? s.step : icon(s.ic, 15)) + "</span><span>" + esc(s.t) + "</span></a></li>";
+    ALL.push(s);
+  });
+  toc += "</ol></div>";
+});
+main.insertAdjacentHTML("beforeend", html);
+tocEl.innerHTML = toc;
+
+/* ---------------- Copier ---------------- */
+function fallbackCopy(txt){
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); return ok;
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".cp"); if (!b) return;
+  const txt = SNIPS[+b.dataset.i];
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (err) { ok = fallbackCopy(txt); }
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+  b.innerHTML = ICON_OK + "<span>Copié</span>"; b.classList.add("ok");
+  setTimeout(() => { b.innerHTML = ICON_COPY + "<span>Copié</span>"; b.classList.remove("ok"); }, 1400);
+});
+
+/* ---------------- Menu PDF ---------------- */
+const pdfm = document.querySelector(".pdfm");
+document.addEventListener("click", (e) => { if (pdfm.open && !pdfm.contains(e.target)) pdfm.open = false; });
+pdfm.addEventListener("click", (e) => { if (e.target.closest("a")) pdfm.open = false; });
+
+/* ---------------- Résultats : un clic sur le code ---------------- */
+function toggleRes(cl, on){
+  const res = document.getElementById(cl.dataset.r), b = cl.querySelector(".run");
+  if (on === undefined) on = res.hidden;
+  res.hidden = !on; b.setAttribute("aria-expanded", on); cl.parentElement.classList.toggle("open", on);
+}
+document.addEventListener("click", (e) => {
+  const cl = e.target.closest(".cl[data-r]"); if (!cl || e.target.closest(".cp")) return;
+  if (!e.target.closest(".run") && String(getSelection()).trim()) return;
+  toggleRes(cl);
+});
+const resBtn = document.getElementById("resall");
+resBtn.addEventListener("click", () => {
+  const on = resBtn.getAttribute("aria-pressed") !== "true";
+  resBtn.setAttribute("aria-pressed", on);
+  document.querySelectorAll(".cl[data-r]").forEach((cl) => toggleRes(cl, on));
+});
+
+/* ---------------- Surligner les mots cherchés (comme Ctrl + F) ---------------- */
+const fold1 = (ch) => ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function clearMarks(){
+  document.querySelectorAll("mark.hl").forEach((m) => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+  document.querySelectorAll("details.why[data-auto]").forEach((d) => { d.open = false; d.removeAttribute("data-auto"); });
+}
+function markIn(root, words){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: (n) => n.parentElement.closest("button, .res[hidden], .comp") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  let found = 0;
+  nodes.forEach((node) => {
+    const t = node.nodeValue; let f = ""; const map = [];
+    for (let i = 0; i < t.length; i++) { const c = fold1(t[i]); for (let k = 0; k < c.length; k++) { f += c[k]; map.push(i); } }
+    let r = [];
+    words.forEach((w) => { let i = f.indexOf(w); while (i !== -1) { r.push([map[i], map[i + w.length - 1] + 1]); i = f.indexOf(w, i + w.length); } });
+    if (!r.length) return;
+    r.sort((a, b) => a[0] - b[0]);
+    const merged = [r[0]]; r.slice(1).forEach((x) => { const l = merged[merged.length - 1]; if (x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else merged.push(x); });
+    const frag = document.createDocumentFragment(); let last = 0;
+    merged.forEach(([a, b]) => { frag.append(t.slice(last, a)); const m = document.createElement("mark"); m.className = "hl"; m.textContent = t.slice(a, b); frag.append(m); last = b; });
+    frag.append(t.slice(last)); node.replaceWith(frag); found += merged.length;
+  });
+  return found;
+}
+function highlight(words){
+  clearMarks();
+  words = words.filter((w) => w.length >= 2);
+  if (!words.length) return;
+  document.querySelectorAll(".card:not(.hide)").forEach((cd) => {
+    markIn(cd, words);
+    cd.querySelectorAll("details.why:not([open])").forEach((d) => { if (d.querySelector("mark.hl")) { d.open = true; d.setAttribute("data-auto", ""); } });
+  });
+}
+
+/* ---------------- Recherche ---------------- */
+const q = document.getElementById("q"), emptyEl = document.getElementById("empty");
+const gold = document.querySelector(".gold");
+function search(){
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  let shown = 0; const gCount = {};
+  ALL.forEach((s) => {
+    let inSec = 0;
+    s.cards.forEach((cd) => {
+      const ok = words.every((w) => cd.hay.includes(w));
+      document.getElementById(cd.id).classList.toggle("hide", !ok);
+      if (ok) inSec++;
+    });
+    document.getElementById(s.id).classList.toggle("hide", !inSec);
+    tocEl.querySelector('li[data-s="' + s.id + '"]').classList.toggle("hide", !inSec);
+    gCount[s.g] = (gCount[s.g] || 0) + inSec;
+    shown += inSec;
+  });
+  document.querySelectorAll(".grp").forEach((el) => el.classList.toggle("hide", !gCount[el.dataset.g]));
+  gold.style.display = words.length ? "none" : "";
+  emptyEl.classList.toggle("show", shown === 0);
+  highlight(words);
+}
+let wasSearching = false;
+q.addEventListener("input", () => {
+  search();
+  const s = q.value.trim() !== "";
+  if (s && !wasSearching) window.scrollTo({top: document.querySelector(".bar").offsetTop});
+  wasSearching = s;
+});
+q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; search(); wasSearching = false; } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === "Escape") document.body.classList.remove("tocopen");
+});
+
+/* ---------------- Tous les pourquoi ---------------- */
+const whyBtn = document.getElementById("whyall");
+whyBtn.addEventListener("click", () => {
+  const on = whyBtn.getAttribute("aria-pressed") !== "true";
+  whyBtn.setAttribute("aria-pressed", on);
+  document.querySelectorAll("details.why").forEach((d) => { d.open = on; });
+});
+
+/* ---------------- Sommaire : tiroir sur téléphone, section active ---------------- */
+document.getElementById("menu").addEventListener("click", () => document.body.classList.add("tocopen"));
+document.getElementById("scrim").addEventListener("click", () => document.body.classList.remove("tocopen"));
+tocEl.addEventListener("click", (e) => { if (e.target.closest("a")) document.body.classList.remove("tocopen"); });
+const secObserver = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) tocEl.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, {rootMargin: "-90px 0px -65% 0px"});
+document.querySelectorAll("section.sec").forEach((s) => secObserver.observe(s));
+
+/* ---------------- Thème ---------------- */
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+try { const t = localStorage.getItem("memo-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+themeBtn.addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("memo-theme", root.dataset.theme); } catch (e) {}
+});
+
+/* ---------------- PDF dans la version Claude ----------------
+   Sur GitHub Pages, les liens « download » marchent tout seuls.
+   Dans la version Claude, la page passe par la fenêtre de confirmation de téléchargement. */
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then((dl) => {
+    if (!dl) return;
+    document.addEventListener("click", async (e) => {
+      const a = e.target.closest("a[download]"); if (!a) return;
+      e.preventDefault();
+      try {
+        const blob = await (await fetch(a.href)).blob();
+        await dl.save({filename: a.getAttribute("href").split("/").pop(), data: blob});
+      } catch (err) { /* refusé ou indisponible : rien à faire */ }
+    });
+  }).catch(() => {});
+}
+/*UXJS*/
+(function(){
+/* ---------- Favoris (communs à tous les mémos) ---------- */
+const KEY = "memos-favoris";
+let mem = {};
+function loadF(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }
+function saveF(f){ mem = f; try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
+const memoA = document.querySelector('.pdfm a[href*="pdf/memo-"]');
+const MEMO = memoA ? memoA.getAttribute("href").match(/memo-([a-z]+)/)[1] : "memo";
+const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html"}[MEMO] || location.pathname.split("/").pop();
+const TITLE = document.querySelector(".top h1") ? document.querySelector(".top h1").textContent.trim() : document.title;
+const STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+const k = (id) => PAGE + "#" + id;
+const secOf = {};
+ALL.forEach((s) => s.cards.forEach((cd) => { secOf[cd.id] = s; }));
+document.querySelectorAll(".card").forEach((cd) => {
+  const h = cd.querySelector("h3"); if (!h || h.querySelector(".fav")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "fav"; b.innerHTML = STAR;
+  h.appendChild(b);
+});
+document.querySelectorAll(".comp").forEach((c) => { c.title = "Ne vient pas de mes cours : ajout utile"; });
+let favMode = false, favSel = "f";
+function paint(){
+  const f = loadF(); let n = 0;
+  document.querySelectorAll(".card").forEach((cd) => {
+    const on = !!f[k(cd.id)]; if (on) n++;
+    const b = cd.querySelector(".fav"); if (!b) return;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    b.title = on ? "Retirer des favoris" : "Ajouter aux favoris";
+  });
+  const fc = document.getElementById("favcount"); if (fc) fc.textContent = n || "";
+  return f;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".fav"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const cd = b.closest(".card"), f = loadF(), key = k(cd.id);
+  if (f[key]) delete f[key];
+  else { const s = secOf[cd.id]; f[key] = {page: PAGE, memo: TITLE, id: cd.id, t: cd.querySelector("h3 a").textContent, sec: s ? s.t : "", at: Date.now()}; }
+  saveF(f); paint();
+  b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 180);
+  if (favMode) search();
+}, true);
+
+/* ---------- Filtre « Favoris » branché sur la recherche ---------- */
+const emptyP = document.getElementById("empty"), emptyTxt = emptyP ? emptyP.innerHTML : "";
+const baseSearch = search;
+search = function(){
+  baseSearch();
+  if (favMode) {
+    const f = loadF(), EM = loadE(), gCount = {}; let shown = 0;
+    ALL.forEach((s) => {
+      let inSec = 0;
+      s.cards.forEach((cd) => {
+        const el = document.getElementById(cd.id);
+        if (favSel === "f" ? !f[k(cd.id)] : (EM[k(cd.id)] !== favSel)) el.classList.add("hide");
+        if (!el.classList.contains("hide")) inSec++;
+      });
+      document.getElementById(s.id).classList.toggle("hide", !inSec);
+      const li = tocEl.querySelector('li[data-s="' + s.id + '"]'); if (li) li.classList.toggle("hide", !inSec);
+      gCount[s.g] = (gCount[s.g] || 0) + inSec; shown += inSec;
+    });
+    document.querySelectorAll(".grp").forEach((el) => el.classList.toggle("hide", !gCount[el.dataset.g]));
+    gold.style.display = "none";
+    if (emptyP) {
+      emptyP.innerHTML = favSel !== "f" ? "Aucune fiche de cette couleur dans ce mémo" + (q.value.trim() ? " pour ta recherche." : " : clique sur le petit rond d'une fiche pour lui donner une couleur.") : Object.keys(f).some((x) => x.indexOf(PAGE + "#") === 0) ? "Aucun favori ne correspond à ta recherche." : "Pas encore de favori dans ce mémo : clique sur l'étoile en haut à droite d'une fiche.";
+      emptyP.classList.toggle("show", shown === 0);
+    }
+  } else if (emptyP) emptyP.innerHTML = emptyTxt;
+  applyPart();
+  layout();
+  if (typeof openG !== "undefined") { openG = null; if (typeof spy === "function") spy(); }
+  tocEl.querySelectorAll(".tg").forEach((g) => g.classList.toggle("empty", !g.querySelector("li[data-s]:not(.hide)")));
+  favBar();
+};
+const favBtn = document.getElementById("favall");
+/* Le bouton Favoris ouvre la page qui regroupe tout (★ et couleurs, tous mémos) */
+if (favBtn) {
+  const a = document.createElement("a");
+  a.id = favBtn.id; a.className = favBtn.className; a.innerHTML = favBtn.innerHTML;
+  a.href = "favoris.html?memo=" + PAGE; a.title = "Mes favoris ★ et mes fiches de couleur, tous mémos";
+  a.addEventListener("click", () => { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} });
+  favBtn.replaceWith(a);
+}
+
+/* ---------- Mode Favoris : bandeau avec le PDF de ce mémo ---------- */
+function favBar(){
+  let bar = document.getElementById("favbar");
+  if (!favMode) { if (bar) bar.remove(); return; }
+  const f = loadF(), n = Object.keys(f).filter((x) => x.indexOf(PAGE + "#") === 0).length;
+  if (!bar) { bar = document.createElement("div"); bar.id = "favbar"; bar.className = "favbar"; main.insertBefore(bar, main.firstChild); }
+  const EM = loadE(), nc = {v: 0, o: 0, r: 0}; Object.keys(EM).forEach((x) => { if (x.indexOf(PAGE + "#") === 0 && nc[EM[x]] !== undefined) nc[EM[x]]++; });
+  const NOMS = {f: ["fiche favorite", "fiches favorites"], r: ["fiche rouge", "fiches rouges"], o: ["fiche orange", "fiches orange"], v: ["fiche verte", "fiches vertes"]};
+  const cur = favSel === "f" ? n : nc[favSel];
+  bar.innerHTML = '<span class="fsel">' + ["f", "r", "o", "v"].map((x) => '<button type="button" data-fsel="' + x + '" class="' + x + (x === favSel ? " on" : "") + '"' + (x !== "f" && !nc[x] && x !== favSel ? " data-z" : "") + '>' + (x === "f" ? "★ " + n : "<i></i>" + nc[x]) + "</button>").join("") + "</span>"
+    + "<b>" + cur + " " + NOMS[favSel][cur > 1 ? 1 : 0] + "</b><span>dans ce mémo</span>" + (favSel === "f" && n ? '<a href="favoris.html?memo=' + PAGE + '" data-favpdf="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Ces favoris en PDF</a>' : "");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fsel]"); if (!b) return;
+  favSel = b.dataset.fsel; search();
+});
+function voirCouleur(c){
+  favSel = c; if (!favMode) { favMode = true; if (favBtn) favBtn.setAttribute("aria-pressed", true); }
+  search(); document.body.classList.remove("tocopen"); window.scrollTo({top: document.querySelector(".bar").offsetTop});
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-favpdf]")) { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
+
+/* ---------- Fiches en colonnes sans trous ---------- */
+const mq = matchMedia("(min-width:1400px)");
+function layout(){
+  const two = mq.matches;
+  document.querySelectorAll("section.sec").forEach((sec) => {
+    if (!sec._cards) sec._cards = Array.from(sec.querySelectorAll(".card"));
+    const old = sec.querySelector(".mcols");
+    if (!two || sec._cards.length < 2) {
+      if (old) { sec._cards.forEach((c) => sec.appendChild(c)); old.remove(); }
+      return;
+    }
+    const box = document.createElement("div"); box.className = "mcols";
+    const cols = [document.createElement("div"), document.createElement("div")];
+    cols.forEach((c) => { c.className = "mcol"; box.appendChild(c); });
+    if (old) old.replaceWith(box); else sec.appendChild(box);
+    sec._cards.forEach((c) => {
+      const t = c.classList.contains("hide") ? cols[0] : (cols[1].offsetHeight < cols[0].offsetHeight ? cols[1] : cols[0]);
+      t.appendChild(c);
+    });
+  });
+}
+let rt; let lastW = innerWidth;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40 || mq.matches !== (lastW >= 1400)) { lastW = innerWidth; layout(); } }, 200); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+/* ---------- PDF : en bas du sommaire et en bas de page ---------- */
+const parts = window.PDFP || [];
+const whole = document.querySelector('.pdfm a[href$="-court.pdf"]') ? document.querySelector('.pdfm a[href$="-court.pdf"]').getAttribute("href").replace("-court.pdf", ".pdf") : null;
+const DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const row = (name, pdf, col, all) => '<div class="prow' + (all ? " all" : "") + '" style="--gc:var(--' + col + ')"><span class="pn">' + name + '</span><a href="' + pdf.replace(".pdf", "-court.pdf") + '" download title="Version courte">court</a><a href="' + pdf + '" download title="Version complète, avec les « Pourquoi ? »">complet</a></div>';
+const rows = (whole ? row("Tout le mémo", whole, "blue", true) : "") + parts.map((p) => row(esc(p[0]), p[1], p[2])).join("");
+if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend", '<details class="tpdf"><summary>' + DL + "Télécharger en PDF</summary><div class=\"tpb\">" + rows + "</div></details>");
+
+
+/* ---------- Voir aussi ---------- */
+const SEE = window.SEE || {};
+const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f"};
+const LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+Object.keys(SEE).forEach((id) => {
+  const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
+  cd.insertAdjacentHTML("beforeend", '<div class="see"><span>' + LINK + "Voir aussi</span>" + SEE[id].map((l) => '<a href="' + (l[0] === PAGE ? "#" + l[1] : l[0]) + '" data-page="' + l[0] + '" data-go="' + l[1] + '" style="--mc:' + (MC[l[0]] || "var(--blue)") + '">' + (l[0] === PAGE ? "" : "<b>" + esc(l[3]) + "</b>") + esc(l[2]) + "</a>").join("") + "</div>");
+});
+function flashTo(el){
+  reveal(el);
+  const go = (how) => { const bar = document.querySelector(".bar"); window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 14), behavior: how}); };
+  requestAnimationFrame(() => { go("smooth"); setTimeout(() => go("instant"), 900); setTimeout(() => go("instant"), 1150); });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700);
+}
+window.flashTo = flashTo; window.showBack = (...a) => showBack(...a);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".see a"); if (!a) return;
+  if (a.dataset.page === PAGE) {
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.go);
+    if (el && el.classList.contains("hide")) { q.value = ""; if (favMode) favBtn.click(); else search(); }
+    if (el) flashTo(el);
+  } else { try { sessionStorage.setItem("memos-goto", a.dataset.go); } catch (x) {} }
+  const from = a.closest("article.card"), h = from && from.querySelector("h3");
+  if (from) { try { sessionStorage.setItem("memos-from", JSON.stringify({p: PAGE, id: from.id, t: h ? h.textContent.trim() : ""})); } catch (x) {} }
+  if (a.dataset.page === PAGE) showBack();
+});
+/* ---------- Retour à la fiche d'où l'on vient (après un « Voir aussi ») ---------- */
+function showBack(){
+  let o = null; try { o = JSON.parse(sessionStorage.getItem("memos-from") || "null"); } catch (x) {}
+  const old = document.getElementById("backcard"); if (old) old.remove();
+  if (!o || !o.id) return;
+  const t = o.t.length > 42 ? o.t.slice(0, 40) + "…" : o.t;
+  document.body.insertAdjacentHTML("beforeend", '<div class="backcard" id="backcard"><a href="' + (o.p === PAGE ? "#" + o.id : o.p) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Retour à « ' + esc(t) + ' »</span></a><button type="button" aria-label="Fermer" title="Fermer">✕</button></div>');
+  const bc = document.getElementById("backcard");
+  const clear = () => { try { sessionStorage.removeItem("memos-from"); } catch (x) {} bc.remove(); };
+  bc.querySelector("button").addEventListener("click", clear);
+  bc.querySelector("a").addEventListener("click", (e) => {
+    if (o.p === PAGE) { e.preventDefault(); const el = document.getElementById(o.id); clear(); if (el) flashTo(el); }
+    else { try { sessionStorage.setItem("memos-goto", o.id); sessionStorage.removeItem("memos-from"); } catch (x) {} }
+  });
+}
+showBack();
+
+/* ---------- Dernière fiche vue + bouton haut de page ---------- */
+const topBtn = document.createElement("button");
+topBtn.className = "totop"; topBtn.type = "button"; topBtn.title = "Haut de page"; topBtn.setAttribute("aria-label", "Revenir en haut de la page");
+topBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+topBtn.addEventListener("click", () => { pinned = null; window.scrollTo({top: 0, behavior: "instant"}); });
+document.body.appendChild(topBtn);
+let st = null;
+function saveLast(){
+  let best = null, bt = 1e9;
+  document.querySelectorAll(".card:not(.hide)").forEach((cd) => {
+    const r = cd.getBoundingClientRect();
+    if (r.bottom > 120 && r.top < innerHeight * 0.6 && r.top < bt) { bt = r.top; best = cd; }
+  });
+  if (!best) return;
+  const s = secOf[best.id];
+  try { localStorage.setItem("memos-derniere", JSON.stringify({page: PAGE, memo: TITLE, id: best.id, t: best.querySelector("h3 a").textContent, sec: s ? s.t : "", at: Date.now()})); } catch (x) {}
+}
+addEventListener("scroll", () => {
+  topBtn.classList.toggle("show", scrollY > 250);
+  clearTimeout(st); st = setTimeout(() => { if (scrollY > 300) saveLast(); }, 700);
+}, {passive: true});
+
+/* ---------- Pastille de suivi sur chaque fiche (vert / orange / rouge) ---------- */
+const EKEY = "memos-etat", LKEY = "memos-repere";
+const LAB = {v: "Vert", o: "Orange", r: "Rouge"};
+function loadE(){ try { return JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (x) { return {}; } }
+function saveE(o){ try { localStorage.setItem(EKEY, JSON.stringify(o)); } catch (x) {} }
+const ORDERIDS = ALL.flatMap((s) => s.cards.map((c) => c.id));
+function paintPas(){
+  const E = loadE();
+  document.querySelectorAll(".card .pas").forEach((b) => {
+    const v = E[k(b.closest(".card").id)];
+    if (v) b.dataset.e = v; else delete b.dataset.e;
+    b.title = v ? "Pastille " + LAB[v].toLowerCase() + " (cliquer pour changer)" : "Mettre une pastille de couleur";
+    const M = loadL()[PAGE]; if (M && M.id === b.closest(".card").id) { b.dataset.m = "1"; b.title += " · je me suis arrêté ici"; } else delete b.dataset.m;
+  });
+  regl();
+}
+document.querySelectorAll(".card").forEach((cd) => {
+  const h = cd.querySelector("h3"); if (!h || h.querySelector(".pas")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "pas"; b.innerHTML = "<i></i>"; b.setAttribute("aria-label", "Pastille de suivi");
+  const f = h.querySelector(".fav"); h.insertBefore(b, f);
+});
+function closePas(){ document.querySelectorAll(".pasm").forEach((m) => m.remove()); }
+document.addEventListener("click", (e) => {
+  const opt = e.target.closest(".pasm button");
+  if (opt) {
+    const cd = opt.closest(".card");
+    if (opt.classList.contains("mk")) {
+      const all = loadL(); if (all[PAGE] && all[PAGE].id === cd.id) delete all[PAGE];
+      else { const sec = ALL.find((x) => x.cards.some((c) => c.id === cd.id)); all[PAGE] = {id: cd.id, t: cd.querySelector("h3 a").textContent, sec: sec ? sec.t : "", at: Date.now()}; }
+      try { localStorage.setItem(LKEY, JSON.stringify(all)); } catch (x) {}
+      closePas(); paintPas(); return;
+    }
+    const E = loadE(), key = k(cd.id);
+    if (opt.dataset.v) E[key] = opt.dataset.v; else delete E[key];
+    saveE(E); closePas(); paintPas(); if (favMode) search(); return;
+  }
+  const b = e.target.closest(".pas");
+  if (b) {
+    const open = b.querySelector(".pasm"); closePas(); if (open) return;
+    const cur = loadE()[k(b.closest(".card").id)];
+    const m = document.createElement("div"); m.className = "pasm";
+    m.innerHTML = ["v", "o", "r"].map((v) => '<button type="button" class="' + v + (cur === v ? " on" : "") + '" data-v="' + v + '" title="' + LAB[v] + '" aria-label="' + LAB[v] + '"><i></i></button>').join("")
+      + (cur ? '<button type="button" class="x" data-v="" title="Retirer" aria-label="Retirer la pastille">✕</button>' : "")
+      + (function(){ const on = (loadL()[PAGE] || {}).id === b.closest(".card").id; return '<button type="button" class="mk' + (on ? " on" : "") + '" title="' + (on ? "Retirer le repère" : "Je m\'arrête ici") + '" aria-label="' + (on ? "Retirer le repère" : "Je m\'arrête ici") + '">⚑</button>'; })();
+    b.appendChild(m); e.stopPropagation(); return;
+  }
+  if (!e.target.closest(".pasm")) closePas();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePas(); });
+
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-coul]"); if (a) { try { sessionStorage.setItem("memos-favvue", a.dataset.coul); sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
+/* ---------- Réglette : où j'en suis dans ce mémo ---------- */
+function loadL(){ try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch (x) { return {}; } }
+function regl(){
+  const toc = document.getElementById("toc"); if (!toc) return;
+  let box = document.getElementById("regl");
+  if (!box) { box = document.createElement("div"); box.id = "regl"; box.className = "regl"; toc.insertBefore(box, toc.firstChild); }
+  const L = loadL()[PAGE], E = loadE(), n = ORDERIDS.length;
+  const pos = L ? ORDERIDS.indexOf(L.id) : -1;
+  const pct = (i) => (n ? (i / n) * 100 : 0).toFixed(3) + "%", mid = (i) => (n ? ((i + 0.5) / n) * 100 : 0).toFixed(3) + "%", w = "calc(" + (n ? 100 / n : 0).toFixed(3) + "% + 0.5px)";
+  const cnt = {v: 0, o: 0, r: 0}, ticks = [];
+  ORDERIDS.forEach((id, i) => { const v = E[k(id)]; if (v) { cnt[v]++; ticks.push('<span class="rt ' + v + '" style="left:' + pct(i) + ';width:' + w + '"></span>'); } });
+  box.innerHTML = '<div class="rh"><b>Où j\'en suis</b><span>' + (pos >= 0 ? "fiche " + (pos + 1) + " / " + n : n + " fiches") + "</span></div>"
+    + '<div class="rbar" title="' + (pos >= 0 ? "Aller à mon repère" : "Pas de repère : clique sur le rond d\'une fiche, puis sur ⚑") + '">' + ticks.join("") + (pos >= 0 ? '<span class="rm" style="left:' + mid(pos) + '"></span>' : "") + "</div>"
+    + (pos >= 0 ? '<a class="rgo" href="#' + L.id + '" title="' + esc(L.t) + '">↳ ' + esc(L.t) + "</a>" : "")
+    + (cnt.v + cnt.o + cnt.r ? '<div class="rc">' + ["r", "o", "v"].filter((v) => cnt[v]).map((v) => '<a href="favoris.html?vue=' + v + '&memo=' + PAGE + '" data-coul="' + v + '" title="Voir mes fiches de cette couleur"><i class="' + v + '"></i>' + cnt[v] + "</a>").join("") + "</div>" : "");
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#regl .rbar, #regl .rgo")) return;
+  e.preventDefault();
+  const L = loadL()[PAGE], el = L && document.getElementById(L.id); if (!el) return;
+  if (el.classList.contains("hide")) { try { q.value = ""; search(); } catch (x) {} }
+  reveal(el); layout();
+  setTimeout(() => { el.scrollIntoView({block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 60);
+  document.body.classList.remove("tocopen");
+});
+addEventListener("storage", (e) => { if (e.key === EKEY || e.key === LKEY) paintPas(); });
+paintPas();
+
+/* ---------- Étiquette du langage sur chaque bloc de code ---------- */
+const SHELL = /^(git|pip|cd|python|py|ls|mkdir|uv|echo|rm|rmdir|grep|pwd|touch|cat|mv|cp|code|source|explorer|history|head|tail|find|clear|bash|deactivate|which|where|chmod|flake8|black|jupyter|Username:)(\s|$)/;
+function langOf(code){
+  const t = code.trimStart();
+  if (/^[!%]pip\b/.test(t)) return ["Notebook", "lnb"];
+  if (/^\.venv\\Scripts\\/.test(t)) return ["PowerShell", "lsh"];
+  if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
+  if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
+  if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
+  if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
+  if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
+  if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
+  if (/[└├]/.test(t)) return ["Schéma", "lfi"];
+  if (/^[\w.\[\]-]+@[\w.\[\]-]+\.com$/.test(t.trim())) return ["Identifiant", "lfi"];
+  if (SHELL.test(t)) return ["Git Bash", "lsh"];
+  if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|SHOW|USE|DESCRIBE|START|SET|TRUNCATE)\b/.test(t)) return ["SQL", "lsq"];
+  return ["Python", "lpy"];
+}
+document.querySelectorAll(".snip").forEach((sn) => {
+  const lab = sn.querySelector(".lab"), code = sn.querySelector("pre code");
+  if (!lab || !code || lab.querySelector(".lang")) return;
+  const [name, cls] = langOf(code.textContent);
+  lab.insertAdjacentHTML("beforeend", '<span class="lang ' + cls + '">' + name + "</span>");
+});
+
+/* ---------- Sommaire : parties repliables ---------- */
+const groupsT = Array.from(tocEl.querySelectorAll(".tg"));
+groupsT.forEach((g) => {
+  const h = g.querySelector("h4"), n = g.querySelectorAll("li[data-s]").length;
+  if (h && !h.querySelector(".tgn")) h.insertAdjacentHTML("beforeend", '<span class="tgn">' + n + "</span>");
+  if (h) h.addEventListener("click", () => { if (filtering()) g.classList.toggle("shut"); else toggleGroup(groupsT.indexOf(g)); });
+});
+if (!tocEl.querySelector(".tgall")) {
+  const UNF = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>';
+  const FLD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>';
+  tocEl.insertAdjacentHTML("afterbegin", '<div class="tgall"><button type="button" data-all="1" title="Ouvrir toutes les parties">' + UNF + 'Tout déplier</button><button type="button" data-all="0" title="Replier toutes les parties">' + FLD + 'Tout replier</button></div>');
+  tocEl.querySelector(".tgall").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-all]"); if (!b) return;
+    const on = b.dataset.all === "1";
+    if (filtering()) { groupsT.forEach((g) => g.classList.toggle("shut", !on)); return; }
+    openSet = on ? new Set(GROUPS.map((_, i) => i)) : new Set();
+    saveOpen(); applyPart(); layout(); spy();
+  });
+}
+var openG = null;
+function accordion(){ if (typeof syncToc === "function" && typeof openSet !== "undefined") syncToc(); }
+
+/* ---------- Sommaire : surligner la bonne section ---------- */
+if (typeof secObserver !== "undefined") secObserver.disconnect();
+const tocLinks = Array.from(tocEl.querySelectorAll("li[data-s] a"));
+let pinned = null, spyRaf = 0;
+function setActive(id){
+  accordion(id);
+  tocLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+  const a = tocLinks.find((x) => x.getAttribute("href") === "#" + id);
+  if (a && tocEl.scrollHeight > tocEl.clientHeight) {
+    const r = a.getBoundingClientRect(), t = tocEl.getBoundingClientRect();
+    if (r.top < t.top + 10 || r.bottom > t.bottom - 10) tocEl.scrollTop += r.top - t.top - t.height / 3;
+  }
+}
+function spy(){
+  spyRaf = 0;
+  if (pinned) { setActive(pinned); return; }
+  const off = document.querySelector(".bar").offsetHeight + 40;
+  let cur = null;
+  document.querySelectorAll("section.sec:not(.hide):not(.partoff)").forEach((s) => { if (s.getBoundingClientRect().top <= off) cur = s; });
+  if (!cur) cur = document.querySelector("section.sec:not(.hide):not(.partoff)");
+  if (cur) setActive(cur.id);
+}
+addEventListener("scroll", () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, {passive: true});
+tocEl.addEventListener("click", (e) => { const a = e.target.closest("li[data-s] a"); if (a) { pinned = a.getAttribute("href").slice(1); setActive(pinned); } });
+["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (ev === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return; pinned = null; }, {passive: true}));
+spy();
+
+/* ---------- Parties ouvertes dans le sommaire = parties affichées ---------- */
+var openSet = new Set([0]);
+const PKEY = "memos-parties-" + PAGE, NG = GROUPS.length;
+document.querySelectorAll("main section.sec").forEach((sec) => { const x = ALL.find((y) => y.id === sec.id); if (x) sec.dataset.g = x.g; });
+GROUPS.forEach((G, gi) => {
+  const secs = ALL.filter((x) => x.g === gi); if (!secs.length || document.getElementById("pnav" + gi)) return;
+  const btn = (to, cls, txt) => '<button type="button" class="' + cls + '" data-to="' + to + '" style="--gc:var(--' + GROUPS[to].col + ')"><small>' + (cls === "pv" ? "Partie précédente" : "Partie suivante") + "</small>" + txt + "</button>";
+  document.getElementById(secs[secs.length - 1].id).insertAdjacentHTML("afterend", '<nav class="pnav" id="pnav' + gi + '" data-g="' + gi + '">'
+    + (gi > 0 ? btn(gi - 1, "pv", "← " + esc(GROUPS[gi - 1].g)) : "<span></span>")
+    + '<span class="pc">Partie ' + (gi + 1) + " sur " + NG + "</span>"
+    + (gi < NG - 1 ? btn(gi + 1, "nx", esc(GROUPS[gi + 1].g) + " →") : "<span></span>") + "</nav>");
+});
+if (!document.getElementById("nopart")) main.insertAdjacentHTML("beforeend", '<p class="nopart" id="nopart">Toutes les parties sont repliées. Ouvre une partie dans le sommaire, à gauche, pour l\'afficher ici.</p>');
+main.addEventListener("click", (e) => { const b = e.target.closest(".pnav button[data-to]"); if (b) showGroup(+b.dataset.to); });
+function filtering(){ return !!q.value.trim() || favMode; }
+function saveOpen(){ try { localStorage.setItem(PKEY, JSON.stringify(Array.from(openSet))); } catch (x) {} }
+function syncToc(){
+  if (filtering()) { groupsT.forEach((g) => g.classList.remove("shut")); return; }
+  groupsT.forEach((g, i) => g.classList.toggle("shut", !openSet.has(i)));
+}
+function applyPart(){
+  const f = filtering();
+  main.querySelectorAll("[data-g]").forEach((el) => {
+    const g = +el.dataset.g;
+    el.classList.toggle("partoff", el.classList.contains("pnav") ? (f || openSet.size !== 1 || !openSet.has(g)) : (!f && !openSet.has(g)));
+  });
+  document.getElementById("nopart").classList.toggle("show", !f && openSet.size === 0);
+  if (!f) gold.style.display = openSet.has(0) ? "" : "none";
+  const firstG = f ? -1 : Math.min(...openSet);
+  main.querySelectorAll(".grp").forEach((el) => el.classList.toggle("gfirst", !f && !openSet.has(0) && +el.dataset.g === firstG));
+  syncToc();
+}
+function toggleGroup(i){
+  if (openSet.has(i)) openSet.delete(i); else openSet.add(i);
+  saveOpen(); applyPart(); layout(); spy();
+}
+function showGroup(g, noScroll){
+  openSet = new Set([Math.max(0, Math.min(NG - 1, g))]); saveOpen();
+  applyPart(); layout();
+  const first = ALL.find((x) => openSet.has(x.g));
+  if (first) { pinned = first.id; setActive(first.id); }
+  if (!noScroll) window.scrollTo({top: Math.max(0, main.getBoundingClientRect().top + scrollY - document.querySelector(".bar").offsetHeight - 14), behavior: "instant"});
+}
+function reveal(el){
+  const sec = el && el.closest("section.sec");
+  if (sec && sec.classList.contains("partoff")) { openSet.add(+sec.dataset.g); saveOpen(); applyPart(); layout(); }
+}
+try { const v = JSON.parse(localStorage.getItem(PKEY) || "null"); if (Array.isArray(v)) openSet = new Set(v.filter((x) => x >= 0 && x < NG)); } catch (x) {}
+applyPart(); spy();
+
+/* ---------- Thème : soleil en mode sombre, lune en mode clair ---------- */
+const SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>';
+const MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+function themeIcon(){ const d = isDark(); themeBtn.innerHTML = d ? SUN : MOON; themeBtn.title = d ? "Passer en mode clair" : "Passer en mode sombre"; themeBtn.setAttribute("aria-label", themeBtn.title); }
+themeBtn.addEventListener("click", themeIcon);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeIcon);
+themeIcon();
+
+/* ---------- Venu de la révision : retour à la question ---------- */
+let fromQuiz = false; try { fromQuiz = !!sessionStorage.getItem("memos-quiz"); } catch (x) {}
+if (fromQuiz && !document.getElementById("backquiz")) {
+  document.body.insertAdjacentHTML("beforeend", '<a class="backquiz" id="backquiz" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour à ma question</a>');
+  document.getElementById("backquiz").addEventListener("click", () => { try { sessionStorage.setItem("memos-retour-quiz", "1"); sessionStorage.removeItem("memos-quiz"); } catch (x) {} });
+}
+document.addEventListener("click", (e) => { if (e.target.closest(".tb.home")) { try { sessionStorage.removeItem("memos-quiz"); } catch (x) {} } });
+
+/* ---------- Arrivée depuis l'accueil (favoris, recherche, reprendre) ---------- */
+paint(); layout();
+let go = null; try { go = sessionStorage.getItem("memos-goto"); sessionStorage.removeItem("memos-goto"); } catch (e) {}
+const target = go || (location.hash ? location.hash.slice(1) : "");
+const el = target && document.getElementById(target);
+if (el) { reveal(el); layout(); }
+if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
+})();
+/*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
+}
+</script>
+<script>/*MLZOOM*/
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a.xref"); if (!a) return;
+  const el = document.getElementById(a.dataset.go); if (!el) return;
+  e.preventDefault();
+  if (el.classList.contains("hide") && typeof search === "function") { try { q.value = ""; search(); } catch (x) {} }
+  const from = a.closest("article.card"), h3 = from && from.querySelector("h3");
+  if (from) { try { sessionStorage.setItem("memos-from", JSON.stringify({p: PAGE, id: from.id, t: h3 ? h3.textContent.trim() : ""})); } catch (x) {} }
+  if (typeof flashTo === "function") flashTo(el); else el.scrollIntoView({block: "center"});
+  if (typeof showBack === "function") showBack();
+});
+document.addEventListener("click", (e) => {
+  const f = e.target.closest("figure.mfw"); if (!f || e.target.closest(".mfz")) return;
+  const z = document.createElement("div"); z.className = "mfz"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Schéma agrandi");
+  z.innerHTML = '<button class="x" type="button">Fermer ✕</button>' + '<p class="mfh">Fais glisser pour voir tout le schéma</p>' + f.querySelector("svg").outerHTML + '<p>' + f.querySelector("figcaption").innerHTML + "</p>";
+  const close = () => { z.remove(); document.removeEventListener("keydown", esc); };
+  const esc = (ev) => { if (ev.key === "Escape") close(); };
+  z.addEventListener("click", close); document.addEventListener("keydown", esc);
+  document.body.appendChild(z);
+});
+</script>
+<script>/*SON*/
+(function(){
+  const KEY = "memos-son", btn = document.getElementById("son"); if (!btn) return;
+  let on = false; try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  let ctx = null;
+  function audio(){ if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); } if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  function note(f, t0, dur, type, vol, f2){
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function burst(t0, freq, vol){
+    const a = audio(); if (!a) return;
+    const n = Math.floor(a.sampleRate * 0.01), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
+    src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start(a.currentTime + t0);
+  }
+  const S = {
+    bois: () => { note(1350, 0, 0.045, "sine", 0.16, 700); note(2700, 0, 0.02, "triangle", 0.04); },
+    bulle: () => note(380, 0, 0.06, "sine", 0.13, 1100),
+    clavier: () => { burst(0, 1900, 0.16); burst(0.028, 1300, 0.1); },
+    tick: () => {
+      const a = audio(); if (!a) return;
+      const n = Math.floor(a.sampleRate * 0.012), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = 1.2; g.gain.value = 0.18;
+      src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start();
+    },
+    ok: () => { note(1046.5, 0, 0.18, "triangle", 0.1); note(1318.5, 0.09, 0.3, "triangle", 0.1); },
+    ko: () => { note(392, 0, 0.2, "triangle", 0.1); note(311.1, 0.1, 0.32, "triangle", 0.1); },
+    act: () => note(880, 0, 0.1, "sine", 0.06),
+    favOn: () => { note(700, 0, 0.12, "sine", 0.11, 1400); note(1760, 0.08, 0.18, "sine", 0.05); },
+    favOff: () => note(520, 0, 0.16, "sine", 0.08, 300),
+    copy: () => { note(1500, 0, 0.05, "square", 0.025); note(2200, 0.045, 0.06, "square", 0.02); },
+    run: () => note(620, 0, 0.09, "triangle", 0.07, 880)
+  };
+  function joue(k){ if (on && S[k]) try { S[k](); } catch (e) {} }
+  function peint(){ btn.innerHTML = on ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>'; btn.title = on ? "Couper les sons" : "Activer les sons (essai)"; btn.setAttribute("aria-label", btn.title); btn.setAttribute("aria-pressed", on); }
+  btn.addEventListener("click", () => { on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} peint(); if (on) { audio(); note(659.25, 0, 0.2); note(987.77, 0.1, 0.35, "sine", 0.08); } });
+  peint();
+  // accueil : survol des cartes et révision
+  const grid = document.getElementById("grid");
+  if (grid && document.querySelector(".mc")) {
+    let dernier = null;
+    grid.addEventListener("mouseover", (e) => { const c = e.target.closest(".mc"); if (!c || c === dernier) return; dernier = c; const a = c.querySelector("h2 a"), k = a && a.getAttribute("href"); joue("bulle"); });
+    grid.addEventListener("mouseleave", () => { dernier = null; });
+  }
+  const has = document.getElementById("hasard");
+  if (has) has.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-r]"); if (r) { joue(r.dataset.r); return; }
+    if (e.target.closest("[data-act=voir],[data-act=passer],[data-memo]")) joue("act");
+  }, true);
+  // mémos : étoile, copier, résultat (écoute avant les autres gestionnaires)
+  window.addEventListener("click", (e) => {
+    const f = e.target.closest(".fav"); if (f) { joue(f.classList.contains("on") ? "favOff" : "favOn"); return; }
+    if (e.target.closest(".cp")) { joue("copy"); return; }
+    const cl = e.target.closest(".cl[data-r]");
+    if (cl && !e.target.closest(".cp")) { const res = document.getElementById(cl.dataset.r); if (res && res.hidden) joue("run"); }
+  }, true);
+})();
+/*/SON*/</script>
+<script>/*PWA*/
+if ("serviceWorker" in navigator && /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+  addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+/*/PWA*/</script>
+</body>
+</html>
