@@ -243,7 +243,8 @@ mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-sha
 .mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
 .mcol>.card{margin-bottom:0}
 .card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.card h3>a{flex:0 1 auto}
+.card h3>a{flex:1 1 calc(100% - 80px);min-width:0}
+.card h3>.comp{order:10}
 .fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
 .card:hover .fav,.fav:focus-visible{opacity:1}
 .fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
@@ -564,266 +565,246 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"oltp-olap-cloud": [["sql.html", "oltp-olap", "OLTP pour enregistrer, OLAP pour analyser", "SQL"]], "etl-elt-cloud": [["sql.html", "etl-elt", "ETL ou ELT : l'ordre change tout", "SQL"]], "etoile-gold": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"]], "gcs-cle": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "gcs-challenge": [["pandas-nettoyage.html", "remplir-choisir", "Choisir comment remplir", "Pandas"], ["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"]], "gcs-echo": [["git.html", "anatomie", "Lire une commande : programme, option, argument", "Git & VS Code"]], "gcs-python": [["python.html", "f-string", "Construire une phrase : la f-string", "Python"]], "rgpd-region": [["cloud.html", "gcs-bucket", "Créer un bucket et y déposer un fichier (console)", "Cloud & data"]], "gcs-bucket": [["cloud.html", "rgpd-region", "RGPD : le choix de la région", "Cloud & data"]], "pipe-vue": [["projet.html", "atelier-board", "Le board : ce que chaque zone doit contenir", "Gestion de projet"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"oltp-olap-cloud": [["sql.html", "oltp-olap", "OLTP pour enregistrer, OLAP pour analyser", "SQL"]], "etl-elt-cloud": [["sql.html", "etl-elt", "ETL ou ELT : l'ordre change tout", "SQL"]], "etoile-gold": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"]], "gcs-cle": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "gcs-challenge": [["pandas-nettoyage.html", "remplir-choisir", "Choisir comment remplir", "Pandas"], ["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"]], "gcs-echo": [["git.html", "anatomie", "Lire une commande : programme, option, argument", "Git & VS Code"]], "gcs-python": [["python.html", "f-string", "Construire une phrase : la f-string", "Python"]], "rgpd-region": [["cloud.html", "gcs-bucket", "Créer un bucket et y déposer un fichier (console)", "Cloud & data"]], "gcs-bucket": [["cloud.html", "rgpd-region", "Le RGPD et le choix de la région", "Cloud & data"]], "pipe-vue": [["projet.html", "atelier-board", "Le board : ce que chaque zone doit contenir", "Gestion de projet"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
-const GOLD = [["1. Qui suis-je dans ce terminal ?", c`gcloud auth list`], ["2. Dans quel projet je travaille ?", c`gcloud config list project`], ["3. Envoyer un fichier dans le bucket", c`gcloud storage cp ventes_2024.csv gs://[NOM_DU_BUCKET]/`], ["4. Vérifier qu'il est arrivé", c`gcloud storage ls gs://[NOM_DU_BUCKET]/`]];
+const GOLD = [["1. Avec quel compte suis-je connecté ?", c`gcloud auth list`], ["2. Dans quel projet je travaille ?", c`gcloud config list project`], ["3. Envoyer un fichier dans le bucket", c`gcloud storage cp ventes_2024.csv gs://[NOM_DU_BUCKET]/`], ["4. Vérifier qu'il est bien arrivé", c`gcloud storage ls gs://[NOM_DU_BUCKET]/`]];
 const GROUPS = [
 {g:"Comprendre le cloud", col:"blue", sections:[
  {id:"louer", ic:"cloud", t:"Louer au lieu d'acheter", cards:[
   {id:"cloud-idee", u:1, t:"Le cloud : louer la puissance, payer ce qu'on consomme", k:"cloud computing definition louer acheter pay as you go paiement usage serveur distant internet demande aws gcp azure",
-   ana:"Comme l'électricité : personne ne construit sa centrale. On branche, on consomme, on paie au compteur.",
-   lead:"Le cloud, c'est utiliser **à distance, par Internet et à la demande** la puissance de calcul, le stockage ou les bases de données d'un fournisseur (Google Cloud, AWS, Azure), au lieu d'acheter ses propres serveurs.",
-   tab:[["","Avant le cloud","Avec le cloud"],["Le matériel","on l'achète d'avance","on le loue quand on en a besoin"],["Le jour des soldes","le serveur sature, le site plante","on ajoute des machines pour la journée"],["Le reste de l'année","le serveur tourne à moitié vide","on rend les machines, on ne paie plus"],["La facture","une grosse somme au départ","**pay-as-you-go** : à la seconde de calcul, au Go stocké, à la requête"]],
-   why:"Le problème de départ est un problème de dimensionnement : un serveur acheté est soit trop petit les jours de pointe, soit trop gros le reste du temps. Le cloud règle les deux d'un coup, parce qu'on ne possède plus la machine : on la loue pile au moment où on en a besoin. Pour un data analyst, ça veut dire pouvoir analyser dix ans de ventes en louant la puissance de Google dix minutes, pour quelques centimes, au lieu d'acheter un serveur à 5 000 €.",
-   tip:"À l'oral, la phrase qui résume tout : « on ne possède plus le matériel, on le loue à la demande et on paie à l'usage »."},
-  {id:"cloud-virtualisation", u:1, t:"La virtualisation : plusieurs machines dans une seule", k:"virtualisation machine virtuelle vm hyperviseur conteneur docker os systeme exploitation cpu ram disque isolation",
-   ana:"Un immeuble découpé en appartements : un seul bâtiment (le serveur physique), plusieurs logements isolés (les VM), et un gestionnaire (l'hyperviseur) qui répartit l'eau et l'électricité.",
-   lead:"C'est la technologie qui rend le cloud possible : un fournisseur découpe chaque gros serveur physique en **machines virtuelles** isolées, qu'il loue à des clients différents.",
-   tab:[["Mot","Ce que c'est"],["**Machine virtuelle (VM)**","un ordinateur « logiciel », avec **son propre système d'exploitation**, qui tourne sur un serveur physique partagé"],["**Hyperviseur**","le logiciel qui crée les VM et leur répartit le processeur (CPU), la mémoire (RAM) et le disque"],["**Conteneur** (Docker)","une isolation plus légère : il **partage le système de la machine hôte** et n'emporte que l'application et ce dont elle a besoin"],["Ce qu'on virtualise","le **calcul** (serveurs), le **stockage** et le **réseau**"]],
-   why:"Sans virtualisation, louer une machine voudrait dire louer un serveur physique entier, installé pour un seul client. Avec elle, le fournisseur peut allumer une VM pour dix minutes, l'éteindre, et facturer ces dix minutes seulement : c'est ce qui permet le paiement à l'usage.",
-   trap:"VM et conteneur ne sont pas l'inverse l'un de l'autre : la **VM a son propre système complet**, le **conteneur partage celui de l'hôte**. C'est pour ça qu'un conteneur démarre plus vite et pèse moins lourd."}
+   ana:"L'électricité : personne n'a sa propre centrale. On branche, on consomme, et on paie ce que le compteur indique.",
+   lead:"Le cloud, ce sont **les ordinateurs de quelqu'un d'autre**, loués par Internet. Au lieu d'acheter des serveurs, on loue chez Google, Amazon ou Microsoft la puissance de calcul et l'espace de stockage dont on a besoin, quand on en a besoin.",
+   tab:[["","Acheter ses serveurs","Louer dans le cloud"],["Quand on paie","tout, d'avance","au fur et à mesure"],["Un jour de forte affluence","le serveur sature, le site plante","on loue des machines en plus pour la journée"],["Un jour calme","le serveur tourne pour rien","on rend les machines, la facture baisse"],["Comment on est facturé","le prix du matériel","**à l'usage** (*pay-as-you-go*) : au temps de calcul, au volume stocké"]],
+   why:"Un serveur acheté est toujours mal dimensionné : trop petit les jours de pointe, trop gros le reste de l'année. En louant, on a toujours la bonne taille. Pour un data analyst, c'est concret : analyser dix ans de ventes avec la puissance de Google pendant dix minutes coûte quelques centimes, là où il aurait fallu acheter une machine à plusieurs milliers d'euros.",
+   tip:"Si tu ne retiens qu'une phrase : « on ne possède plus le matériel, on le loue et on paie ce qu'on utilise »."},
+  {id:"cloud-virtualisation", u:1, t:"La virtualisation : découper une machine en plusieurs", k:"virtualisation machine virtuelle vm hyperviseur conteneur docker os systeme exploitation cpu ram disque isolation",
+   ana:"Un immeuble découpé en appartements : un seul bâtiment, plusieurs logements fermés à clé, et un gardien qui répartit l'eau et l'électricité.",
+   lead:"Comment Google peut-il louer « un bout » de serveur ? Grâce à la **virtualisation** : un gros serveur physique est découpé en plusieurs ordinateurs virtuels, isolés les uns des autres, loués à des clients différents.",
+   tab:[["Mot","En clair"],["**Machine virtuelle (VM)**","un ordinateur simulé par un logiciel, avec son propre système (Windows, Linux…), qui tourne sur un serveur partagé"],["**Hyperviseur**","le « gardien » : le logiciel qui crée les VM et leur partage le processeur, la mémoire et le disque"],["**Conteneur** (Docker)","une boîte plus légère qu'une VM : elle n'emporte que l'application et ce dont elle a besoin, et utilise le système de la machine qui l'héberge"]],
+   why:"C'est ce découpage qui rend la location à la minute possible : allumer une VM, la laisser tourner dix minutes, l'éteindre, et ne payer que ces dix minutes. Sans lui, louer voudrait dire louer un serveur entier.",
+   trap:"La différence VM / conteneur tombe souvent : la **VM a son propre système complet**, le **conteneur partage celui de la machine**. Le conteneur démarre donc plus vite et pèse moins lourd."}
  ]},
  {id:"services", ic:"layers", t:"IaaS, PaaS, SaaS : ce qu'on loue", cards:[
-  {id:"iaas-paas-saas", u:1, fig:"quigere", t:"IaaS, PaaS, SaaS : qui gère quoi", k:"iaas paas saas infrastructure platform software service modele compute engine cloud storage bigquery cloud run dataflow workspace looker studio gmail",
-   ana:"Un appartement **vide** (IaaS : on apporte tout), un appartement **meublé** (PaaS : on pose ses valises, ses données), un **hôtel** (SaaS : on ne gère rien).",
-   tab:[["Modèle","Ce que tu gères","Ce que gère le fournisseur","Exemples Google Cloud"],["**IaaS** (Infrastructure)","le système, les applications, les données","les serveurs, le réseau, le stockage physique","Compute Engine, Cloud Storage"],["**PaaS** (Platform)","ton code et tes données","la plateforme, le système, la base de données","**BigQuery**, Cloud Run, Dataflow"],["**SaaS** (Software)","rien : tu t'en sers","tout","Google Workspace, Looker Studio, Gmail"]],
-   why:"Les trois se distinguent par une seule question : **qu'est-ce qui reste à ta charge ?** Plus on va vers le SaaS, plus le fournisseur prend de couches en charge, et moins on a de liberté. Un data analyst vit surtout en **PaaS** : dans BigQuery, il écrit du SQL et apporte ses données, sans jamais installer ni mettre à jour un serveur de base de données. Il touche à l'IaaS quand il dépose des fichiers dans Cloud Storage.",
-   tip:"BigQuery est un **PaaS** : la plateforme est gérée, tu fournis le code (SQL) et les données. Et en IaaS, c'est **toi** qui gères le système d'exploitation."}
+  {id:"iaas-paas-saas", u:1, fig:"quigere", t:"IaaS, PaaS, SaaS : qui s'occupe de quoi", k:"iaas paas saas infrastructure platform software service modele compute engine cloud storage bigquery cloud run dataflow workspace looker studio gmail",
+   ana:"Pour se loger : un appartement **vide** (IaaS, tu apportes tout), un appartement **meublé** (PaaS, tu poses tes valises), une chambre d'**hôtel** (SaaS, tu n'as rien à gérer).",
+   tab:[["Formule","Ce qui reste pour toi","Exemples Google Cloud"],["**IaaS** (on loue l'infrastructure)","presque tout : le système, les logiciels, les données","Compute Engine (des VM), Cloud Storage"],["**PaaS** (on loue une plateforme)","ton code et tes données, rien d'autre","**BigQuery**, Cloud Run, Dataflow"],["**SaaS** (on loue un logiciel prêt)","rien : tu t'en sers, c'est tout","Gmail, Google Workspace, Looker Studio"]],
+   why:"Les trois formules répondent à une seule question : **jusqu'où le fournisseur s'occupe de tout ?** Plus on va vers le SaaS, moins on a de travail, mais moins on a de liberté. Un data analyst travaille surtout en **PaaS** : dans BigQuery, il écrit du SQL et charge ses données, sans jamais installer ni entretenir de serveur.",
+   tip:"BigQuery = **PaaS**. Tu apportes le SQL et les données, Google fait tourner le reste."}
  ]},
  {id:"deploiement", ic:"window", t:"Où héberger", cards:[
-  {id:"cloud-deploiement", t:"Public, privé, hybride, multi-cloud", k:"modele deploiement cloud public prive hybride multi cloud on premise heberger banque sensible",
-   lead:"Deuxième question, après « quel service ? » : **où et pour qui** l'infrastructure est-elle hébergée ?",
-   tab:[["Modèle","Principe","Atout","Cas typique"],["**Public**","ressources partagées chez un grand fournisseur, payées à l'usage","pas cher, se met à l'échelle, rien à entretenir","projets web, data analytics, startups, **ton projet** (Google Cloud)"],["**Privé**","infrastructure réservée à une seule organisation","contrôle et sécurité maximum","banques, défense, santé"],["**Hybride**","le sensible en privé, le reste en public","souplesse et sécurité","données clients en interne, gros calculs dans le cloud"],["**Multi-cloud**","plusieurs fournisseurs à la fois (AWS + GCP + Azure)","ne pas dépendre d'un seul","grandes entreprises"],["**On-premise**","tout dans ses propres murs, sans cloud","on maîtrise tout","l'informatique d'avant le cloud"]],
-   tip:"Deux réflexes pour les cas pratiques : une banque qui garde tout sur **ses propres serveurs** → **privé**. Un site qui garde ses données clients en interne mais **loue AWS pour les pics de calcul** → **hybride**."},
-  {id:"cloud-fournisseurs", t:"Les fournisseurs : trois géants et des acteurs français", k:"fournisseur aws amazon azure microsoft google cloud gcp ovhcloud ovh scaleway iliad souverainete europe",
-   tab:[["Fournisseur","Ce qu'on en retient"],["**AWS** (Amazon)","le leader mondial, le plus complet"],["**Azure** (Microsoft)","très présent en entreprise, avec Office et Teams"],["**Google Cloud** (GCP)","fort en data et en IA ; c'est celui de la formation, avec BigQuery"],["**OVHcloud**","le principal acteur français"],["**Scaleway**","groupe Iliad, français aussi"]],
-   why:"Pourquoi citer les acteurs français ? Pour la **souveraineté** : garder ses données sous droit européen. Une donnée hébergée chez un fournisseur américain peut, dans certains cas, être soumise au droit américain ; c'est un argument que les entreprises et les administrations pèsent.",
-   trap:"Oracle Database n'est **pas** un fournisseur de cloud : c'est un système de gestion de base de données. Piège classique des QCM."}
+  {id:"cloud-deploiement", t:"Cloud public, privé, hybride, multi-cloud", k:"modele deploiement cloud public prive hybride multi cloud on premise heberger banque sensible",
+   lead:"Après « qu'est-ce qu'on loue ? », la question devient : **chez qui, et partagé avec qui ?**",
+   tab:[["Modèle","En clair","Pour qui"],["**Public**","on loue chez un grand fournisseur, sur des machines partagées avec d'autres clients","la plupart des projets, dont le tien sur Google Cloud"],["**Privé**","une infrastructure réservée à une seule entreprise","banques, santé, défense : là où le contrôle compte plus que le prix"],["**Hybride**","le sensible reste à la maison, le reste part dans le cloud public","une entreprise qui garde ses fichiers clients chez elle mais loue de la puissance pour ses gros calculs"],["**Multi-cloud**","plusieurs fournisseurs en même temps","les grandes entreprises qui ne veulent pas dépendre d'un seul"],["**On-premise** (sur site)","tout chez soi, sans cloud","l'informatique « d'avant »"]],
+   tip:"Pour reconnaître l'hybride : un mélange **« chez moi » + « chez un fournisseur »**. Le multi-cloud, c'est **plusieurs fournisseurs**."},
+  {id:"cloud-fournisseurs", t:"Les fournisseurs à connaître", k:"fournisseur aws amazon azure microsoft google cloud gcp ovhcloud ovh scaleway iliad souverainete europe",
+   tab:[["Fournisseur","À retenir"],["**AWS** (Amazon)","le numéro un mondial"],["**Azure** (Microsoft)","très présent en entreprise, avec Office et Teams"],["**Google Cloud** (GCP)","réputé pour la data et l'IA ; c'est celui de ta formation, avec BigQuery"],["**OVHcloud**, **Scaleway**","les acteurs français"]],
+   why:"Pourquoi les acteurs français comptent : pour la **souveraineté**. Des données hébergées chez une entreprise américaine peuvent, dans certains cas, être réclamées par la justice américaine. Des administrations et des entreprises préfèrent donc un hébergeur européen.",
+   trap:"Oracle Database n'est **pas** un fournisseur de cloud : c'est un logiciel de base de données. Piège classique des QCM."}
  ]},
  {id:"bilan", ic:"scale", t:"Avantages et risques", cards:[
-  {id:"cloud-avantages", t:"Pourquoi le cloud s'est imposé", k:"avantages cloud scalabilite paiement usage haute disponibilite sla collaboration maintenance externalisee",
-   tab:[["Avantage","Ce que ça change"],["**Scalabilité à la demande**","plus ou moins de puissance en quelques secondes, sans acheter de matériel"],["**Paiement à l'usage**","aucun investissement de départ, aucune machine qui dort"],["**Haute disponibilité**","le fournisseur s'engage sur un taux (par exemple 99,9 %) dans un **SLA**"],["**Collaboration**","les données sont accessibles et partageables partout, en temps réel"],["**Maintenance externalisée**","mises à jour, sécurité physique, copies de secours : gérées par le fournisseur"]],
-   why:"Le **SLA** (*Service Level Agreement*, contrat de niveau de service) est l'engagement écrit du fournisseur : le niveau de disponibilité garanti et ce qu'il promet s'il ne le tient pas. C'est ce qui transforme « ça marche presque toujours » en promesse contractuelle."},
-  {id:"cloud-risques", t:"Les risques, et comment les limiter", k:"risques desavantages vendor lock in couts incontroles rgpd conformite dependance reseau securite partagee mitigation alerte budget iam",
-   lead:"Le cloud ne supprime pas les problèmes : il en déplace certains et en crée de nouveaux. Pour chacun, une parade.",
-   tab:[["Risque","Le problème","La parade"],["**Vendor lock-in**","difficile de changer de fournisseur si on dépend de ses services maison","rester sur des standards ouverts : SQL standard, fichiers CSV ou Parquet"],["**Coûts incontrôlés**","un service oublié allumé peut coûter cher","une **alerte budget** dès le premier jour (voir [[gcp-budget|l'alerte budget]])"],["**Conformité RGPD**","où sont stockées les données personnelles ?","choisir une région UE, vérifier les certifications"],["**Dépendance au réseau**","sans Internet, plus rien ne marche","prévoir la tolérance aux pannes dans l'architecture"],["**Sécurité partagée**","le fournisseur protège l'infrastructure, pas tes accès","IAM strict, moindre privilège (voir [[gcp-moindre-privilege|le moindre privilège]])"]],
-   trap:"« Vendor lock-in » se dit aussi **enfermement propriétaire**. Stocker toutes ses données dans un format propre à un fournisseur l'aggrave ; des formats ouverts (CSV, Parquet) et du SQL standard le limitent."},
-  {id:"oral-cloud", t:"Questions d'oral : comprendre le cloud", k:"oral questions revision entrainement certification iaas paas saas virtualisation risques",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Quel est le modèle économique du cloud ?","Le **paiement à l'usage** (pay-as-you-go) : on loue des ressources à la demande et on paie ce qu'on consomme, au lieu d'acheter des serveurs d'avance."],["À quoi sert l'hyperviseur ?","Il crée les machines virtuelles et leur **répartit le processeur, la mémoire et le disque** d'un même serveur physique."],["Différence entre une VM et un conteneur ?","La VM a **son propre système d'exploitation complet** ; le conteneur **partage celui de la machine hôte** et n'emporte que l'application."],["IaaS, PaaS, SaaS : un exemple Google Cloud pour chacun ?","IaaS : Compute Engine ou Cloud Storage. PaaS : **BigQuery**. SaaS : Google Workspace ou Looker Studio. La différence : ce qui reste à ta charge, de presque tout (IaaS) à rien (SaaS)."],["Une entreprise garde ses données clients en interne mais loue AWS pour ses pics de calcul : quel modèle ?","Le **cloud hybride**."],["Cite deux risques du cloud et une parade pour chacun.","Coûts incontrôlés → alerte budget dès la création du projet. Vendor lock-in → formats ouverts (CSV, Parquet) et SQL standard. On peut aussi citer le RGPD → région UE."]]}
+  {id:"cloud-avantages", t:"Ce que le cloud apporte", k:"avantages cloud scalabilite paiement usage haute disponibilite sla collaboration maintenance externalisee",
+   tab:[["Avantage","Concrètement"],["**S'adapter à la demande**","plus ou moins de puissance en quelques secondes"],["**Payer à l'usage**","pas de gros achat au départ, pas de machine qui dort"],["**Être disponible presque tout le temps**","le fournisseur s'y engage par contrat (le **SLA**), par exemple 99,9 %"],["**Travailler ensemble**","les données sont accessibles de partout, pour toute l'équipe"],["**Ne plus gérer le matériel**","pannes, mises à jour et sauvegardes sont pour le fournisseur"]],
+   why:"Le **SLA** (*Service Level Agreement*) est la promesse écrite du fournisseur : le taux de disponibilité garanti, et ce qu'il doit si ce taux n'est pas tenu. 99,9 %, c'est moins de 9 heures de panne par an."},
+  {id:"cloud-risques", t:"Les risques, et la parade à chacun", k:"risques desavantages vendor lock in couts incontroles rgpd conformite dependance reseau securite partagee mitigation alerte budget iam",
+   tab:[["Risque","Le problème","La parade"],["**Dépendre d'un fournisseur** (*vendor lock-in*)","tout est construit avec ses outils maison : impossible de partir","garder des formats ouverts (CSV, Parquet) et du SQL standard"],["**Une facture qui s'envole**","un service oublié allumé continue de coûter","une **alerte budget** dès le premier jour (voir [[gcp-budget|l'alerte budget]])"],["**Le RGPD**","où sont physiquement les données personnelles ?","choisir une région en Europe"],["**Plus d'Internet, plus rien**","tout passe par le réseau","prévoir des solutions de secours dans l'architecture"],["**Croire que le fournisseur protège tout**","il protège ses machines, pas les accès que tu donnes","des droits limités au strict nécessaire (voir [[gcp-moindre-privilege|le moindre privilège]])"]],
+   trap:"*Vendor lock-in* se traduit par **enfermement propriétaire** : être coincé chez un fournisseur parce que tout dépend de ses outils."}
  ]}
 ]},
 {g:"La donnée au centre", col:"teal", sections:[
  {id:"datadriven", ic:"chart", t:"Décider avec les données", cards:[
   {id:"data-driven", u:1, t:"Une entreprise data-driven", k:"data driven decider donnees intuition netflix amazon recommandation",
-   ana:"« Je pense que ce produit se vend bien » devient « les chiffres montrent qu'il se vend bien ».",
-   lead:"Être **data-driven**, c'est prendre ses décisions à partir de l'analyse des données plutôt qu'à l'intuition ou à l'habitude.",
-   why:"C'est la raison d'être du métier de data analyst, et la raison pour laquelle les entreprises déplacent leurs données vers le cloud : quand Netflix recommande une série ou qu'Amazon analyse les achats, la décision repose sur des volumes qu'aucun serveur de bureau ne pourrait traiter. Le cloud apporte trois choses : **stocker** sans limite matérielle, **traiter** avec une puissance réglable, **collaborer** en temps réel sans s'envoyer de fichiers par e-mail."}
+   ana:"« Je crois que ce produit marche bien » devient « les ventes montrent qu'il marche bien ».",
+   lead:"Une entreprise **data-driven** prend ses décisions en regardant les chiffres, pas au feeling.",
+   why:"C'est la raison d'être de ton futur métier. Et c'est pour ça que les entreprises mettent leurs données dans le cloud : quand Netflix choisit quelle série te proposer, il s'appuie sur des volumes qu'aucun ordinateur de bureau ne pourrait traiter. Le cloud apporte trois choses : **stocker** sans limite, **calculer** avec la puissance qu'il faut, **partager** sans s'envoyer de fichiers par e-mail."}
  ]},
  {id:"bigdata", ic:"layers", t:"Le Big Data", cards:[
   {id:"cinq-v", u:1, t:"Les 5 V du Big Data", k:"big data 5 v volume velocite vitesse variete veracite valeur distribue plusieurs machines medium data",
-   lead:"On parle de Big Data quand les données deviennent **trop grosses, trop rapides ou trop variées** pour un seul ordinateur ou un tableur. Il faut alors plusieurs machines qui travaillent en parallèle.",
-   tab:[["V","Ce que ça veut dire","Exemple"],["**Volume**","une quantité énorme (téraoctets, pétaoctets)","dix ans de transactions bancaires, les journaux d'un serveur"],["**Vélocité** (vitesse)","les données arrivent vite et doivent être traitées vite","les clics d'un site en temps réel, des capteurs connectés"],["**Variété**","des formats très différents","un réseau social : textes, photos, vidéos, likes"],["**Véracité**","peut-on leur faire confiance ?","un capteur défectueux, des lignes en double"],["**Valeur**","ce qu'on en tire d'utile","prédire, recommander, alerter"]],
-   why:"Les trois premiers V (volume, vélocité, variété) sont ceux d'origine ; véracité et valeur ont été ajoutés ensuite. La règle pratique à retenir : **on parle de Big Data dès qu'une seule machine ne suffit plus** à stocker ou à traiter les données, pas à partir d'une taille de fichier précise.",
-   tip:"Dans la vraie vie, on travaille souvent sur du « medium data ». Mais les outils du cloud (stockage objet, entrepôt de données) sont conçus pour tenir la charge du Big Data : on n'a pas à changer d'outil quand le volume grossit."},
+   lead:"On parle de **Big Data** quand il y a trop de données pour un seul ordinateur : il faut en faire travailler plusieurs ensemble. On le décrit avec cinq mots en V.",
+   tab:[["V","La question","Exemple"],["**Volume**","combien ?","des milliards de lignes de transactions"],["**Vélocité**","à quelle vitesse elles arrivent ?","les clics d'un site, en direct"],["**Variété**","sous quelles formes ?","du texte, des photos, des vidéos, des tableaux"],["**Véracité**","peut-on s'y fier ?","un capteur en panne, des doublons"],["**Valeur**","qu'est-ce qu'on en tire ?","prédire, recommander, alerter"]],
+   why:"Il n'y a pas de taille à partir de laquelle on parle de Big Data. Le vrai critère : **une seule machine ne suffit plus**. Au quotidien, on travaille souvent sur des volumes plus modestes, mais les outils du cloud (Cloud Storage, BigQuery) sont faits pour tenir la charge si le volume explose, sans changer d'outil."},
   {id:"types-donnees", t:"Structurées, semi-structurées, non structurées", k:"donnees structurees semi structurees non structurees csv json xml yaml images texte logs sql schema",
-   tab:[["Type","Organisation","Du SQL dessus ?","Exemples"],["**Structuré**","un schéma fixe, des lignes et des colonnes","oui, directement","CSV, table SQL, Excel"],["**Semi-structuré**","souple et hiérarchique (des champs imbriqués)","après transformation","**JSON**, XML, YAML"],["**Non structuré**","aucune organisation prévue","non (il faut du NLP ou de la vision par ordinateur)","textes bruts, images, vidéos, tickets de caisse scannés"]],
-   why:"Le type décide de l'endroit où la donnée peut vivre. Un **data lake** (Cloud Storage) accepte les trois tels quels ; un **data warehouse** (BigQuery) attend du structuré. Entre les deux, on transforme. Voir [[lake-warehouse|data lake ou data warehouse]].",
-   trap:"Un fichier **JSON** a des champs nommés, mais il n'est pas « structuré » au sens d'un tableau : ses données sont imbriquées. Il est **semi-structuré**."},
+   tab:[["Type","À quoi ça ressemble","Exemples","Du SQL dessus ?"],["**Structuré**","un tableau : lignes et colonnes fixes","CSV, Excel, table SQL","oui"],["**Semi-structuré**","des champs nommés, imbriqués les uns dans les autres","**JSON**, XML","après l'avoir mis à plat"],["**Non structuré**","aucune organisation","texte libre, images, vidéos, PDF scannés","non"]],
+   why:"Le type décide où la donnée peut aller. Un **data lake** (Cloud Storage) accepte tout tel quel ; un **data warehouse** (BigQuery) veut des tableaux. Entre les deux, on transforme. Voir [[lake-warehouse|lake ou warehouse]].",
+   trap:"Le **JSON** a des noms de champs, mais ce n'est pas un tableau : un client peut contenir une liste de commandes, qui contiennent chacune des produits… Il est **semi-structuré**."},
   {id:"oltp-olap-cloud", t:"OLTP pour enregistrer, OLAP pour analyser", k:"oltp olap transaction analyse crm erp bigquery entrepot latence debit",
-   lead:"Ton mémo SQL détaille déjà cette notion. L'essentiel pour le cloud :",
-   tab:[["","OLTP","OLAP"],["Sert à","enregistrer les opérations du quotidien","analyser, agréger, faire des rapports"],["Requêtes","simples, rapides, une ligne à la fois","complexes, sur des millions de lignes"],["Exemples","CRM, site e-commerce, ERP","**BigQuery**, entrepôt de données, Power BI"],["Priorité","répondre vite (moins de 100 ms)","lire beaucoup (des To en quelques secondes)"]],
-   tip:"Le cas typique : le site enregistre ses commandes en OLTP, puis une copie part chaque nuit vers BigQuery (OLAP) pour l'analyse, **sans ralentir le site**."}
+   lead:"Deux sortes de bases, deux métiers. Ton mémo SQL en parle aussi.",
+   tab:[["","OLTP","OLAP"],["Son travail","enregistrer ce qui se passe, une opération à la fois","analyser des millions de lignes d'un coup"],["Exemples","le site e-commerce, le logiciel de caisse, le CRM","**BigQuery**, un entrepôt de données"],["Ce qui compte","répondre tout de suite","lire énormément, vite"]],
+   tip:"Le schéma classique : le site enregistre les commandes (OLTP), et chaque nuit une copie part dans BigQuery (OLAP) pour les analyses. Le site n'est jamais ralenti par tes requêtes."}
  ]},
  {id:"stack", ic:"layers", t:"La Modern Data Stack", cards:[
-  {id:"modern-data-stack", u:1, t:"L'ancienne stack et la Modern Data Stack", k:"stack modern data stack traditionnelle outils cloud etl elt temps reel formats",
-   lead:"Une **stack**, c'est la pile d'outils qu'on empile pour faire tourner le système de données.",
-   tab:[["","Stack traditionnelle","Modern Data Stack (cloud)"],["Où ?","sur ses propres serveurs","dans le cloud"],["Démarrer","cher : on achète tout d'avance","peu cher : on paie à l'usage"],["Transformer","**ETL** : avant de charger","**ELT** : après, dans l'entrepôt"],["Formats","schémas rigides, fixés d'avance","tous les formats acceptés"],["Rythme","par lots, lent","presque en temps réel"]],
-   why:"Le cloud a rendu l'ensemble plus souple et surtout **moins cher à démarrer** : une petite équipe peut monter un pipeline complet (API, Cloud Storage, BigQuery, dbt, Power BI) sans acheter un seul serveur. C'est exactement le pipeline de ton projet : voir [[pipe-vue|le pipeline du projet]]."},
-  {id:"oral-donnee", t:"Questions d'oral : la donnée au centre", k:"oral questions revision 5 v structure oltp olap",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Définis volume, vélocité et variété avec un exemple métier chacun.","Volume : la quantité (dix ans de transactions d'une banque). Vélocité : la vitesse d'arrivée et de traitement (les clics d'un site en direct). Variété : la diversité des formats (textes, photos et vidéos d'un réseau social)."],["À partir de quand parle-t-on de Big Data ?","Quand **une seule machine ne suffit plus** à stocker ou à traiter les données."],["Un fichier JSON : structuré, semi-structuré ou non structuré ? Et des tickets de caisse scannés ?","Le JSON est **semi-structuré** (souple, hiérarchique). Les images scannées sont **non structurées**."],["OLTP ou OLAP : la différence en deux phrases. Et BigQuery ?","L'OLTP enregistre les opérations du quotidien avec des requêtes simples et très rapides. L'OLAP sert à analyser de gros volumes avec des agrégations. **BigQuery est un système OLAP**."],["Qu'apporte la Modern Data Stack par rapport à l'ancienne ?","Tout est dans le cloud et payé à l'usage, on charge d'abord et on transforme dans l'entrepôt (**ELT**), on accepte tous les formats et on travaille presque en temps réel."]]}
+  {id:"modern-data-stack", u:1, t:"L'ancienne façon et la Modern Data Stack", k:"stack modern data stack traditionnelle outils cloud etl elt temps reel formats",
+   lead:"Une **stack**, c'est l'ensemble des outils empilés pour faire circuler les données, de la source au tableau de bord. La **Modern Data Stack**, c'est la version cloud.",
+   tab:[["","Avant","Modern Data Stack"],["Où","sur ses propres serveurs","dans le cloud"],["Pour démarrer","cher : tout s'achète d'avance","peu cher : on paie à l'usage"],["Quand on transforme","**avant** de charger (ETL)","**après**, dans l'entrepôt (ELT)"],["Les formats","stricts, fixés d'avance","tous acceptés"],["Le rythme","des chargements lents, par lots","presque en temps réel"]],
+   why:"Le gros changement : **une petite équipe peut monter un pipeline complet sans acheter un seul serveur**. C'est exactement ton projet : API, Python, BigQuery, dbt, Power BI. Voir [[pipe-vue|le pipeline du projet]]."}
  ]}
 ]},
 {g:"Grandir, payer, sécuriser", col:"violet", sections:[
  {id:"scalabilite", ic:"chart", t:"Encaisser la charge", cards:[
-  {id:"scale-up-out", u:1, fig:"scale", t:"Scalabilité verticale ou horizontale", k:"scalabilite verticale horizontale scale up scale out ram cpu serveurs parallele spark bigquery hadoop",
-   ana:"Verticale : changer sa voiture pour une plus grosse. Horizontale : ajouter des voitures au convoi.",
-   lead:"La **scalabilité**, c'est la capacité d'un système à encaisser une charge qui grandit. Il y a deux façons d'y arriver.",
-   tab:[["Type","Principe","Limite","Exemple"],["**Verticale** (scale up)","rendre une machine plus puissante : plus de RAM, plus de processeur","ce qu'une seule machine peut physiquement contenir","passer de 8 à 64 Go de RAM"],["**Horizontale** (scale out)","ajouter des machines qui travaillent en parallèle","presque aucune","Spark, **BigQuery**, Hadoop"]],
-   why:"La verticale est simple mais plafonne vite. L'horizontale est plus compliquée à organiser, mais quasiment sans limite : c'est la vraie force du cloud. Quand BigQuery lance des **centaines de serveurs en parallèle** pour une seule requête SQL sur 1 To, puis les libère aussitôt, c'est du **scale out automatique**.",
-   trap:"Ne pas inverser : **verticale = une machine plus grosse**, **horizontale = plus de machines**."},
+  {id:"scale-up-out", u:1, fig:"scale", t:"Grossir une machine ou en ajouter : scale up, scale out", k:"scalabilite verticale horizontale scale up scale out ram cpu serveurs parallele spark bigquery hadoop",
+   ana:"Pour transporter plus de monde : changer sa voiture pour un bus (verticale), ou faire partir plusieurs voitures (horizontale).",
+   lead:"La **scalabilité**, c'est tenir le coup quand le travail augmente. Deux façons de faire.",
+   tab:[["","Verticale (*scale up*)","Horizontale (*scale out*)"],["Le principe","une machine plus puissante : plus de mémoire, plus de processeur","plus de machines, qui se partagent le travail"],["La limite","vite atteinte : une machine a une taille maximale","presque aucune"],["Exemple","passer de 8 à 64 Go de mémoire","**BigQuery**, qui répartit une requête sur des centaines de serveurs"]],
+   why:"Le vertical est simple mais plafonne. L'horizontal est la vraie force du cloud : quand tu lances une requête BigQuery sur un énorme tableau, Google la découpe en morceaux, les fait calculer par des centaines de machines en même temps, puis te rend le résultat. Tu n'as rien à régler.",
+   trap:"**Verticale = une machine plus grosse. Horizontale = plus de machines.** On se trompe souvent de sens."},
   {id:"elasticite", t:"L'élasticité : monter, et surtout redescendre", k:"elasticite scale down monter descendre automatique soldes nuit cout",
-   lead:"L'**élasticité**, c'est ajouter des ressources quand la demande monte **et en retirer** quand elle baisse, automatiquement.",
-   tab:[["Situation","Ce que fait le cloud"],["Pic de trafic un jour de soldes","il ajoute des machines tout seul"],["Nuit calme","il en retire, et la facture baisse"]],
-   why:"C'est l'élasticité qui rend le cloud économique : on ne paie que ce qu'on utilise, **au moment où on l'utilise**. Sans la descente, on paierait toute l'année la capacité du jour de pointe, exactement comme avec un serveur acheté."}
+   lead:"L'**élasticité**, c'est ajouter des machines quand il y a du monde **et les retirer** quand c'est calme, automatiquement.",
+   why:"C'est la descente qui fait faire des économies. Sans elle, on paierait toute l'année la puissance du jour des soldes, exactement comme avec un serveur acheté."}
  ]},
  {id:"couts", ic:"scale", t:"Payer l'informatique autrement", cards:[
-  {id:"capex-opex", u:1, t:"De CapEx à OpEx", k:"capex opex capital expenditure operational expenditure investissement fonctionnement depense couts bigquery 5 dollars to serveur 50000",
+  {id:"capex-opex", u:1, t:"CapEx et OpEx : acheter ou payer à l'usage", k:"capex opex capital expenditure operational expenditure investissement fonctionnement depense couts bigquery 5 dollars to serveur 50000",
    ana:"Acheter une voiture (CapEx) ou prendre un taxi quand on en a besoin (OpEx).",
-   tab:[["","CapEx (investissement)","OpEx (fonctionnement)"],["Ce que c'est","une grosse dépense **unique, d'avance**, pour un bien qu'on possède","des dépenses **récurrentes**, liées à l'usage"],["Informatique traditionnelle","achat de serveurs, baies, licences, maintenance physique","salaires IT, électricité, refroidissement"],["Cloud","quasi nul","**paiement à l'usage** uniquement"]],
-   why:"Le cloud fait basculer l'informatique **du CapEx vers l'OpEx** : une grosse dépense fixe devient une suite de petites dépenses variables, proportionnelles à ce qu'on consomme vraiment. Les deux chiffres du cours à citer : un serveur à **50 000 €** qui ne tourne qu'à 10 % la nuit, c'est 100 % de l'investissement payé pour 10 % d'usage ; une requête BigQuery coûte environ **5 $ par To lu**, donc analyser 100 Go revient à environ **0,50 $**.",
-   tip:"BigQuery facture à la **quantité de données lues** par les requêtes, pas au nombre d'utilisateurs ni au temps passé sur la console."},
-  {id:"finops", t:"Le revers : la facture (FinOps)", k:"finops facture cout calcul estimer requete budget alerte surveiller optimiser",
-   lead:"Payer à l'usage, c'est aussi payer **tout ce qu'on oublie d'éteindre**.",
-   tab:[["Réflexe","Pourquoi"],["Se souvenir qu'on paie le calcul","pas seulement le stockage : une grosse requête mal pensée consomme beaucoup"],["Estimer avant de lancer","BigQuery affiche la quantité de données qu'une requête va lire **avant** qu'on l'exécute"],["Surveiller","un budget et une alerte sur le compte, **dès le premier jour** : voir [[gcp-budget|l'alerte budget]]"]],
-   why:"Surveiller et optimiser les coûts du cloud est devenu un métier : le **FinOps** (Financial Operations). Pour toi, il se résume à trois gestes : alerte budget, estimation avant chaque grosse requête, et éteindre ce qui ne sert plus."}
+   tab:[["","CapEx","OpEx"],["En clair","une grosse dépense, d'avance, pour un bien qu'on possède","des petites dépenses régulières, selon ce qu'on utilise"],["En informatique classique","acheter des serveurs et des licences","l'électricité, la maintenance"],["Dans le cloud","presque rien","l'essentiel : la location à l'usage"]],
+   why:"Le cloud transforme un gros achat en **facture qui suit l'usage réel**. Deux ordres de grandeur à garder en tête : un serveur à 50 000 € qui ne sert qu'à 10 % la nuit, c'est 90 % de l'argent qui dort ; une requête BigQuery coûte environ **5 $ par To de données lues**, donc environ 0,50 $ pour 100 Go.",
+   tip:"BigQuery facture **les données que tes requêtes lisent**, pas le temps que tu passes dessus. Ne sélectionner que les colonnes utiles (pas de `SELECT *`) fait donc baisser la facture."},
+  {id:"finops", t:"Garder la facture sous contrôle (FinOps)", k:"finops facture cout calcul estimer requete budget alerte surveiller optimiser",
+   lead:"Payer à l'usage, c'est aussi payer **tout ce qu'on oublie d'éteindre**. Surveiller ces coûts est devenu un métier : le **FinOps**.",
+   tab:[["Réflexe","Comment"],["Une alerte budget","dès la création du compte : voir [[gcp-budget|l'alerte budget]]"],["Regarder avant de lancer","BigQuery affiche, avant l'exécution, combien de données la requête va lire"],["Éteindre","ce qui ne sert plus"]]}
  ]},
- {id:"securite", ic:"shield", t:"Sécurité et conformité", cards:[
-  {id:"responsabilite-partagee", u:1, t:"La responsabilité partagée", k:"securite responsabilite partagee fournisseur client iam chiffrement rgpd cles secrets certifications iso 27001 soc 2 hds pci dss",
-   ana:"Le fournisseur construit un immeuble solide et surveillé. Qui reçoit une clé de ton appartement, c'est toi qui le décides.",
-   lead:"La sécurité n'est ni entièrement chez le fournisseur, ni entièrement chez toi : **il sécurise l'infrastructure, tu sécurises ce que tu y mets et qui y accède**.",
-   tab:[["Responsabilité","Fournisseur (GCP)","Toi"],["Sécurité physique des data centers","✓",""],["Réseau et infrastructure","✓",""],["Chiffrement des données au repos et en transit","✓",""],["Qui a accès à quoi (IAM)","","✓"],["Conformité RGPD (où tu stockes les données personnelles)","","✓"],["Gestion des clés et des secrets","","✓"]],
-   why:"Les **certifications** du fournisseur (pour GCP : ISO 27001, SOC 2, HDS pour les données de santé en France, PCI DSS pour les paiements) prouvent le sérieux de **sa** partie. Elles ne te dispensent pas de la tienne : un bucket ouvert à tous ou une clé JSON publiée sur GitHub restent ta responsabilité.",
-   trap:"La gestion des accès IAM est **à ta charge**, pas à celle de Google."},
-  {id:"rgpd-region", t:"RGPD : le choix de la région", k:"rgpd region europe ue us donnees personnelles bucket emplacement power bi looker studio",
-   lead:"Où sont physiquement stockées les données ? C'est la **région** qu'on choisit en créant un bucket ou un dataset.",
-   tab:[["Contexte","Région"],["En entreprise, avec des données personnelles de résidents européens","une région **UE** (ou des garanties équivalentes)"],["Pour le projet de la formation","**US** (`us-central1`) : les versions gratuites de certains outils BI (Power BI, Looker Studio) peuvent mal fonctionner avec une région EU"]],
-   why:"Le RGPD impose que les données personnelles de résidents européens restent dans l'UE, ou soient protégées par des garanties équivalentes. Stocker un fichier clients dans un bucket aux États-Unis sans ces garanties est un risque de non-conformité, et c'est **à toi** d'y penser, pas au fournisseur.",
-   trap:"Le choix US du projet est une **exception de formation**. À l'oral, dis-le : « en entreprise, avec des données personnelles, je choisirais une région européenne »."},
-  {id:"oral-payer", t:"Questions d'oral : grandir, payer, sécuriser", k:"oral questions revision scalabilite capex opex responsabilite partagee",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Scalabilité verticale ou horizontale : la différence ? Pourquoi BigQuery est-il un exemple de scale out ?","Verticale : on rend une machine plus puissante. Horizontale : on ajoute des machines en parallèle. BigQuery répartit une requête sur **des centaines de serveurs** puis les libère : c'est du scale out automatique."],["Qu'est-ce que l'élasticité ?","Monter **et redescendre** automatiquement les ressources selon la demande, pour ne payer que ce qu'on utilise."],["CapEx et OpEx en une phrase chacun, avec un chiffre.","CapEx : une dépense d'investissement unique et d'avance (un serveur à 50 000 €). OpEx : des dépenses de fonctionnement liées à l'usage (une requête BigQuery sur 100 Go, environ 0,50 $)."],["Comment BigQuery facture-t-il ?","À la **quantité de données lues** par les requêtes, environ 5 $ par To."],["Responsabilité partagée : deux choses gérées par Google, deux à ta charge.","Google : la sécurité physique, le chiffrement (ou le réseau). Toi : les accès IAM, la conformité RGPD (ou les clés et secrets)."],["Une équipe stocke des données clients européens dans un bucket aux États-Unis : quel risque ?","Un risque **RGPD** : ces données doivent rester dans l'UE ou être couvertes par des garanties équivalentes."]]}
+ {id:"securite", ic:"shield", t:"Sécurité et données personnelles", cards:[
+  {id:"responsabilite-partagee", u:1, t:"La sécurité est partagée", k:"securite responsabilite partagee fournisseur client iam chiffrement rgpd cles secrets certifications iso 27001 soc 2 hds pci dss",
+   ana:"Le fournisseur construit un immeuble solide, gardé jour et nuit. Mais à qui tu donnes une clé de ton appartement, c'est ton affaire.",
+   lead:"Google protège **ses** installations. Ce que tu mets dedans et qui peut y accéder, c'est **toi**.",
+   tab:[["Qui s'en occupe","Google","Toi"],["Les bâtiments, les machines, le réseau","✓",""],["Le chiffrement des données","✓",""],["Qui a accès à quoi (IAM)","","✓"],["Où sont les données personnelles (RGPD)","","✓"],["Les clés et les mots de passe","","✓"]],
+   why:"Les **certifications** de Google (ISO 27001, SOC 2, HDS pour la santé, PCI DSS pour les paiements) prouvent que sa part est sérieuse. Elles ne protègent pas contre tes erreurs : un bucket ouvert à tout le monde, ou une clé publiée sur GitHub, ce sont des fuites de **ton** côté.",
+   trap:"Les accès (IAM) sont **ta** responsabilité, pas celle de Google."},
+  {id:"rgpd-region", t:"Le RGPD et le choix de la région", k:"rgpd region europe ue us donnees personnelles bucket emplacement power bi looker studio",
+   lead:"À chaque bucket ou dataset, on choisit une **région** : l'endroit du monde où les données seront physiquement stockées.",
+   tab:[["Situation","Région"],["En entreprise, avec des données personnelles d'Européens","une région en **Europe**"],["Pour le projet de la formation","**US** (`us-central1`), parce que les versions gratuites de certains outils de visualisation fonctionnent mal avec l'Europe"]],
+   why:"Le RGPD demande que les données personnelles des Européens restent en Europe, ou soient protégées de façon équivalente. Mettre un fichier clients aux États-Unis sans précaution, c'est s'exposer à une sanction, et le fournisseur ne le fera pas à ta place.",
+   trap:"Le choix des États-Unis est une **exception de la formation**. En entreprise, avec des données personnelles : Europe."}
  ]}
 ]},
 {g:"L'architecture data", col:"orange", sections:[
  {id:"briques", ic:"layers", t:"Du brut au tableau de bord", cards:[
-  {id:"briques-archi", u:1, fig:"briques", t:"Les briques d'une architecture data", k:"architecture data briques sources ingestion data lake transformer data warehouse analyse tableau de bord gouvernance",
-   lead:"Une architecture data reprend toujours les mêmes briques, de la source jusqu'au tableau de bord. Une seule idée à suivre : **comment une donnée brute devient un tableau de bord**.",
-   tab:[["Brique","Rôle","Dans ton projet"],["**Sources**","là où la donnée naît : API, fichiers, applications","ton API"],["**Ingestion**","faire entrer la donnée, telle quelle","un script Python"],["**Data lake**","garder le brut, tous formats","Cloud Storage, ou la couche Bronze"],["**Transformation**","nettoyer, typer, modéliser","dbt"],["**Data warehouse**","des tables structurées, prêtes pour le SQL","BigQuery"],["**Analyse**","le tableau de bord","Power BI"]],
-   why:"Au-dessus de toutes les briques, il y a la **gouvernance** : la qualité des données, les règles, les accès et le RGPD. Elle ne se place pas à une étape : elle s'applique partout."}
+  {id:"briques-archi", u:1, fig:"briques", t:"Le chemin d'une donnée, en six briques", k:"architecture data briques sources ingestion data lake transformer data warehouse analyse tableau de bord gouvernance",
+   lead:"Toute architecture data raconte la même histoire : **une donnée brute qui finit dans un tableau de bord**. On la découpe en briques, chacune avec un seul rôle.",
+   tab:[["Brique","Son rôle","Dans ton projet"],["**Sources**","là où la donnée naît","l'API"],["**Ingestion**","la faire entrer, sans la modifier","un script Python"],["**Data lake**","garder le brut, quel que soit le format","Cloud Storage, ou la couche Bronze"],["**Transformation**","nettoyer, mettre les bons types, organiser","dbt"],["**Data warehouse**","des tableaux propres, prêts pour le SQL","BigQuery"],["**Analyse**","les graphiques","Power BI"]],
+   why:"Au-dessus de tout, la **gouvernance** : qui a le droit de voir quoi, la qualité des données, le respect du RGPD. Elle ne se place pas à une étape, elle concerne toutes les briques."}
  ]},
  {id:"stockages", ic:"folder", t:"Où ranger les données", cards:[
   {id:"lake-warehouse", u:1, t:"Data lake, data warehouse, lakehouse", k:"data lake data warehouse lakehouse entrepot lac cloud storage s3 bigquery snowflake redshift databricks delta lake brut structure",
-   ana:"Le data lake est le **garde-manger en vrac** : tout y entre, brut. Le data warehouse est le **plat dressé** : rangé, prêt à servir.",
-   tab:[["","Data lake","Data warehouse","Lakehouse"],["Ce qu'il garde","tout, brut, tous formats (CSV, JSON, images, logs)","des tables **structurées**, prêtes pour le SQL","les deux à la fois"],["Coût","peu cher","plus cher, mais rapide à interroger","variable"],["Exemples","**Cloud Storage**, S3","**BigQuery**, Snowflake, Redshift","Databricks (Delta Lake) ; BigQuery s'en approche"]],
-   why:"Garder le brut dans le lac est une assurance : **si on se trompe en transformant, on repart du lac**, sans avoir à récupérer la donnée à la source. Le **lakehouse** (lake + warehouse) cherche à combiner la souplesse du lac et la vitesse de requête de l'entrepôt, sans tout dupliquer dans deux systèmes ; BigQuery s'en rapproche en sachant interroger directement des fichiers posés dans un stockage objet.",
-   trap:"Un data warehouse attend des données **structurées**. Un JSON ou des images vont d'abord dans le lac, puis sont transformés."}
+   ana:"Le data lake, c'est le **garde-manger** : tout y entre, en vrac. Le data warehouse, c'est **l'assiette servie** : rangée, prête à manger.",
+   tab:[["","Data lake","Data warehouse"],["Ce qu'il garde","tout, brut, dans n'importe quel format","des tableaux propres"],["Le prix","peu cher","plus cher, mais très rapide à interroger"],["Exemples","**Cloud Storage**, Amazon S3","**BigQuery**, Snowflake, Redshift"]],
+   why:"Garder le brut dans le lac, c'est une assurance : **si on se trompe en nettoyant, on repart du brut** au lieu de tout récupérer à la source. Le **lakehouse** essaie d'avoir les deux à la fois (le stockage pas cher du lac, la rapidité de l'entrepôt) sans tout stocker en double ; exemple : Databricks, et BigQuery s'en rapproche.",
+   trap:"Un entrepôt veut des **tableaux**. Un JSON ou des images passent d'abord par le lac, puis sont transformés."}
  ]},
  {id:"flux", ic:"refresh", t:"Comment la donnée circule", cards:[
-  {id:"etl-elt-cloud", u:1, fig:"etlelt", t:"ETL ou ELT : transformer avant ou après", k:"etl elt extract transform load extraire charger transformer dbt bigquery talend informatica pentaho redshift",
-   lead:"Trois étapes, **Extraire**, **Charger**, **Transformer** ; leur ordre donne deux approches. Le mémo SQL les détaille, voici le point de vue du cloud.",
-   tab:[["","ETL","ELT"],["Ordre","Extract → Transform → Load","Extract → Load → Transform"],["Où on transforme","hors de la base cible, dans un outil dédié","**dans l'entrepôt**, en SQL"],["Adapté à","les entrepôts classiques, peu puissants","le cloud : BigQuery peut tout transformer lui-même"],["Outils","Talend, Informatica, Pentaho","**dbt + BigQuery**, dbt + Redshift"]],
-   why:"L'ELT est devenu la norme dans le cloud parce que **l'entrepôt est assez puissant pour transformer lui-même**. On n'a plus besoin d'un serveur à part, lourd à maintenir : on charge le brut, puis dbt écrit les transformations en SQL directement dans BigQuery. Dans le pipeline stockage + dbt + BigQuery, la transformation se fait donc **après le chargement**.",
-   tip:"Où se place dbt ? C'est le **T** de l'ELT : la transformation, faite dans l'entrepôt."},
-  {id:"batch-streaming", t:"Batch ou streaming", k:"batch streaming lot temps reel continu nuit fraude iot alertes frequence",
-   tab:[["Mode","Principe","Fréquence","Exemple"],["**Batch** (par lots)","on accumule, puis on traite tout ensemble","toutes les heures, chaque nuit, chaque semaine","les ventes du jour chargées dans BigQuery à 2 h du matin"],["**Streaming** (en continu)","chaque donnée est traitée dès son arrivée","quelques millisecondes","détection de fraude bancaire, capteurs IoT, alertes en direct"]],
-   why:"Le batch couvre la grande majorité des besoins d'analyse : un tableau de bord mis à jour chaque nuit suffit presque toujours. Le streaming ne s'impose que quand **la valeur de la donnée dépend de la vitesse de réaction** : une fraude repérée le lendemain ne sert plus à rien."}
+  {id:"etl-elt-cloud", u:1, fig:"etlelt", t:"ETL ou ELT : nettoyer avant ou après avoir rangé", k:"etl elt extract transform load extraire charger transformer dbt bigquery talend informatica pentaho redshift",
+   ana:"ETL : trier ses courses sur le parking avant de les ranger. ELT : tout ranger dans le frigo, puis trier dans la cuisine, qui est bien plus grande.",
+   lead:"Trois étapes : **E**xtraire (aller chercher), **L**oad, charger (déposer), **T**ransformer (nettoyer). L'ordre change tout.",
+   tab:[["","ETL","ELT"],["L'ordre","extraire, **transformer**, charger","extraire, charger, **transformer**"],["Où se fait le nettoyage","dans un outil à part, avant l'entrepôt","**dans l'entrepôt**, en SQL"],["Outils","Talend, Informatica","**dbt + BigQuery**"]],
+   why:"Avant, les entrepôts étaient trop faibles pour nettoyer eux-mêmes : il fallait le faire avant. Aujourd'hui BigQuery a toute la puissance nécessaire, donc on charge le brut tel quel et on nettoie sur place, en SQL, avec dbt. Moins d'outils à gérer, et le brut reste disponible.",
+   tip:"dbt, c'est le **T** de l'ELT."},
+  {id:"batch-streaming", t:"Par lots ou en continu : batch et streaming", k:"batch streaming lot temps reel continu nuit fraude iot alertes frequence",
+   tab:[["","Batch (par lots)","Streaming (en continu)"],["Le principe","on accumule, puis on traite tout d'un coup","chaque donnée est traitée dès qu'elle arrive"],["Quand","chaque nuit, chaque heure","en quelques millisecondes"],["Exemple","les ventes du jour chargées à 2 h du matin","une fraude à la carte bancaire bloquée immédiatement"]],
+   why:"Le batch suffit presque toujours : un tableau de bord mis à jour chaque nuit répond à la plupart des besoins. Le streaming devient indispensable quand **attendre fait perdre la valeur** de l'information : une fraude détectée le lendemain, c'est trop tard."}
  ]},
  {id:"couches", ic:"layers", t:"Ranger en couches", cards:[
   {id:"medaillon", u:1, fig:"medaillon", t:"L'architecture médaillon : bronze, argent, or", k:"medaillon bronze silver gold argent or raw staging marts couches dbt bigquery gcs",
-   ana:"Trois marches : à chaque marche, la donnée est plus propre et plus utile.",
-   tab:[["Couche","Autre nom","Ce qu'elle contient","Outil"],["**Bronze**","raw (brut)","la donnée telle qu'elle arrive, rien n'est modifié","stockage objet (GCS) ou BigQuery"],["**Silver** (argent)","staging (propre)","la donnée nettoyée : bons types, doublons supprimés","dbt"],["**Gold** (or)","marts (prêt)","la donnée modélisée pour la BI ou le ML","dbt → BigQuery"]],
-   why:"Séparer les couches, c'est garder **toujours le brut intact** (Bronze), isoler le nettoyage (Silver) et ne préparer la mise en forme finale (Gold) qu'une fois les données fiables. Si une règle de nettoyage était fausse, on la corrige et on reconstruit Silver et Gold depuis Bronze.",
-   trap:"La couche **Silver (staging)** contient les données **nettoyées**, pas encore modélisées. Le modèle en étoile, c'est la couche Gold."},
+   ana:"Comme les médailles : bronze pour le brut, argent pour le propre, or pour le prêt à l'emploi.",
+   tab:[["Couche","Autre nom","Ce qu'on y trouve"],["**Bronze**","raw","les données telles qu'elles arrivent, sans aucune retouche"],["**Silver** (argent)","staging","les données nettoyées : bons types, doublons retirés"],["**Gold** (or)","marts","les tableaux finaux, organisés pour les graphiques ou le Machine Learning"]],
+   why:"On ne modifie jamais le Bronze : c'est la copie de sécurité. Si une règle de nettoyage était fausse, on la corrige et on reconstruit Silver puis Gold à partir du Bronze. Dans ton projet, dbt fabrique Silver et Gold dans BigQuery.",
+   trap:"Silver = **nettoyé**, pas encore organisé pour l'analyse. L'organisation en étoile, c'est le Gold."},
   {id:"etoile-gold", t:"La couche Gold : le schéma en étoile", k:"schema etoile star schema table de faits dimensions ventes dim client produit date magasin gold marts",
-   lead:"Dans la couche Gold, les données sont rangées en **schéma en étoile** : une **table de faits** au centre (les événements à mesurer, avec leurs chiffres), des **tables de dimensions** autour (le contexte). Ton mémo SQL le détaille.",
-   tab:[["Table","Rôle","Colonnes (exemple du cours)"],["**ventes** (faits)","une ligne par vente, avec ses indicateurs","date_id, client_id, produit_id (clés étrangères), montant, quantité"],["dim_date","quand","date, mois, année"],["dim_client","qui","nom, ville"],["dim_produit","quoi","nom, catégorie"],["dim_magasin","où","nom, région"]],
-   why:"Une question comme « chiffre d'affaires par produit et par mois » devient simple et rapide : on relie la table de faits à deux dimensions, sans traverser tout un schéma de base transactionnelle."},
-  {id:"oral-archi", t:"Questions d'oral : l'architecture data", k:"oral questions revision lake warehouse etl elt batch streaming medaillon",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Data lake ou data warehouse : la différence ?","Le lac garde **tout, brut, tous formats**, pour pas cher (Cloud Storage). L'entrepôt garde des **tables structurées** prêtes pour le SQL (BigQuery). On transforme entre les deux."],["ETL ou ELT : la différence en deux phrases. Où se situe dbt ?","En ETL, on transforme **avant** de charger, dans un outil à part. En ELT, on charge le brut **puis** on transforme dans l'entrepôt, en SQL. dbt est le **T** de l'ELT."],["Un pipeline charge les données une fois par nuit : batch ou streaming ? Un cas où le streaming s'impose ?","Batch. Le streaming s'impose quand il faut réagir tout de suite, par exemple pour **détecter une fraude** bancaire."],["Que contient chaque couche de l'architecture médaillon ?","Bronze : le brut tel quel. Silver : le nettoyé (types, doublons). Gold : le modélisé, prêt pour la BI ou le ML."],["Pourquoi garder la couche Bronze intacte ?","Pour pouvoir **repartir du brut** si une transformation était fausse, sans retourner chercher la donnée à la source."]]}
+   lead:"Dans le Gold, on range souvent les données **en étoile** : une table centrale qui liste les événements (les ventes), entourée de petites tables qui les décrivent. Ton mémo SQL le détaille.",
+   tab:[["Table","Ce qu'elle dit","Colonnes"],["**ventes** (la table de faits, au centre)","ce qui s'est passé, et combien","date_id, client_id, produit_id, montant, quantité"],["dim_date","quand","date, mois, année"],["dim_client","qui","nom, ville"],["dim_produit","quoi","nom, catégorie"],["dim_magasin","où","nom, région"]],
+   why:"Une question comme « le chiffre d'affaires par catégorie et par mois » se résout en reliant la table des ventes à deux petites tables. C'est simple à écrire, rapide à calculer, et Power BI adore ce format."}
  ]}
 ]},
 {g:"Premiers pas sur Google Cloud", col:"green", sections:[
  {id:"projet-gcp", ic:"folder", t:"Le projet", cards:[
-  {id:"gcp-projet", u:1, t:"Le projet : la boîte hermétique", k:"projet gcp google cloud console creer id projet unique data quest boite hermetique facturation free trial essai gratuit 300",
-   ana:"Une boîte en carton fermée par client : si la boîte A est compromise, la boîte B ne risque rien, et on sait exactement ce que coûte chacune.",
-   lead:"Sur Google Cloud, rien n'existe « dans le vide » : chaque bucket, dataset ou compte de service est rangé dans un **projet**, avec ses accès et sa facturation.",
-   tab:[["Étape","Ce qu'on fait"],["1. S'inscrire","sur console.cloud.google.com, activer l'essai gratuit (Free Trial). La carte bancaire sert à vérifier l'identité ; Google offre 300 $ de crédits"],["2. Ouvrir le sélecteur","en haut à gauche (souvent « My First Project »), puis **Nouveau projet**"],["3. Nommer","`data-quest-[ton-prénom]` ; l'**ID du projet**, généré sous le nom, est unique au monde"],["4. Organisation","laisser « Aucune organisation »"],["5. Créer","puis **Sélectionner le projet** dans la notification"]],
-   why:"Tout mettre dans un seul projet mélangerait les données de sujets ou de clients différents : on ne saurait plus qui a accès à quoi, ni ce que coûte chaque travail, et supprimer un projet terminé effacerait aussi le reste. L'**ID du projet** est l'identifiant technique utilisé dans toutes les commandes.",
-   tip:"Prends un compte Google **personnel** pour la formation : ça évite les conflits avec un compte professionnel."},
-  {id:"gcp-api", t:"Activer les API dont on a besoin", k:"api activer bibliotheque cloud storage bigquery api services desactives",
-   lead:"Par défaut, Google Cloud désactive ses services : il faut activer ceux qu'on va utiliser.",
-   tab:[["Étape","Ce qu'on fait"],["1","dans la barre de recherche de la console : **Bibliothèque API**"],["2","chercher **Cloud Storage** → **ACTIVER**"],["3","chercher **BigQuery API** → vérifier qu'elle est activée"]],
-   trap:"Une erreur du type « API not enabled » dans un script veut presque toujours dire qu'on a oublié cette étape pour le projet sélectionné."}
+  {id:"gcp-projet", u:1, t:"Le projet : une boîte fermée pour chaque travail", k:"projet gcp google cloud console creer id projet unique data quest boite hermetique facturation free trial essai gratuit 300",
+   ana:"Une boîte fermée par client : ce qu'il y a dans l'une ne déborde jamais dans l'autre, et on sait ce que chacune coûte.",
+   lead:"Sur Google Cloud, tout est rangé dans un **projet** : les fichiers, les tables, les accès et la facture. Rien n'existe en dehors.",
+   tab:[["Étape","Ce qu'on fait"],["S'inscrire","sur console.cloud.google.com, activer l'essai gratuit (la carte bancaire sert à vérifier ton identité, Google offre 300 $ de crédits)"],["Créer le projet","sélecteur en haut à gauche → **Nouveau projet**"],["Le nommer","`data-quest-[ton-prénom]` ; sous le nom apparaît l'**ID du projet**, unique au monde"],["Organisation","« Aucune organisation »"],["Finir","**Créer**, puis **Sélectionner le projet**"]],
+   why:"Séparer en projets, c'est savoir **qui a accès à quoi** et **combien coûte chaque travail**, et pouvoir supprimer un projet terminé sans risque pour les autres. L'**ID** est le nom technique du projet : c'est lui que les commandes utilisent.",
+   tip:"Utilise un compte Google **personnel** pour la formation, pas celui d'un employeur."},
+  {id:"gcp-api", t:"Activer les services dont on a besoin", k:"api activer bibliotheque cloud storage bigquery api services desactives",
+   lead:"Par défaut, les services sont éteints dans un nouveau projet. On allume ceux qu'on va utiliser.",
+   tab:[["Étape","Ce qu'on fait"],["1","barre de recherche de la console : **Bibliothèque d'API**"],["2","**Cloud Storage** → **Activer**"],["3","**BigQuery API** → vérifier qu'elle est activée"]],
+   trap:"Un message « API not enabled » dans un script ? Le service n'a pas été activé **dans ce projet-là**."}
  ]},
- {id:"budget", ic:"shield", t:"FinOps : l'alerte budget", cards:[
-  {id:"gcp-budget", t:"Créer une alerte budget à 1 €", k:"budget alerte facturation budgets et plafonds finops seuils 50 90 100 email alertes uniquement plafond depenses",
-   lead:"La plus grande peur au début : laisser un service tourner et recevoir une facture surprise. On pose une alarme **avant** de faire quoi que ce soit d'autre.",
-   tab:[["Étape","Ce qu'on choisit"],["Chemin","Menu ☰ → **Facturation** → Contrôle des coûts → **Budgets et plafonds** → **Créer un budget**"],["1. Définir","**Alertes uniquement** ; nom : `Alerte Securite`"],["2. Champ d'application","période **Au mois** ; projets : **Tous les projets** ; services : **Tous les services** ; le reste tel quel"],["3. Montant","Montant spécifié : **1 €**"],["4. Actions","garder les trois seuils : **50 %** (0,50 €), **90 %** (0,90 €), **100 %** (1 €), sur les dépenses **Réelles** ; la case d'envoi aux administrateurs de facturation reste cochée"],["Terminer","le budget apparaît dans la liste, avec ses seuils et le montant déjà dépensé"]],
-   why:"Avec trois seuils, on reçoit un premier e-mail à mi-budget, **avant** d'atteindre le montant. « Tous les projets » et « tous les services » évitent qu'une dépense passe sous le radar parce qu'elle vient d'un autre projet du même compte de facturation.",
-   trap:"**« Alertes uniquement » ne bloque rien** : tu reçois un e-mail, mais c'est **à toi** d'éteindre ce qui consomme. L'autre type (plafond de dépenses) met des services en pause, mais il ne les couvre pas tous et n'est pas toujours proposé sur un compte de formation."}
+ {id:"budget", ic:"shield", t:"L'alerte budget", cards:[
+  {id:"gcp-budget", t:"Poser une alerte budget à 1 €", k:"budget alerte facturation budgets et plafonds finops seuils 50 90 100 email alertes uniquement plafond depenses",
+   lead:"Première chose à faire, avant tout le reste : une alarme qui te prévient par e-mail si tu commences à dépenser.",
+   tab:[["Étape","Ce qu'on choisit"],["Où","Menu ☰ → **Facturation** → Contrôle des coûts → **Budgets et plafonds** → **Créer un budget**"],["Type","**Alertes uniquement**, nom : `Alerte Securite`"],["Portée","**Au mois**, **tous les projets**, **tous les services**"],["Montant","**1 €**"],["Seuils","garder **50 %**, **90 %** et **100 %**, sur les dépenses **réelles**"]],
+   why:"Trois seuils, c'est trois e-mails : le premier arrive à 0,50 €, bien avant de dépasser. « Tous les projets » évite qu'une dépense passe inaperçue parce qu'elle vient d'un autre projet.",
+   trap:"Une alerte **ne coupe rien** : elle prévient. C'est à toi d'aller éteindre ce qui consomme."}
  ]},
  {id:"iam", ic:"users", t:"IAM : qui a le droit de faire quoi", cards:[
-  {id:"gcp-iam", u:1, t:"IAM, identités et rôles", k:"iam identity access management permissions identite utilisateur compte de service role administrateur stockage lecteur bigquery consommateur",
-   ana:"IAM est le **vigile** de l'immeuble ; le rôle est le **badge** qui ouvre certaines portes.",
-   lead:"**IAM** (Identity and Access Management) répond à une seule question : **qui a le droit de faire quoi, sur quoi ?**",
-   tab:[["Identité","Ce que c'est","Comment elle se connecte"],["**Utilisateur·rice**","un humain (toi)","son e-mail Google et son mot de passe"],["**Compte de service**","une identité pour un **script** ou un programme","une **clé JSON** téléchargée"]],
-   why:"On n'attribue pas les permissions une à une : on donne des **rôles**, qui en regroupent un ensemble logique. Exemples : **Administrateur de l'espace de stockage** (créer, lire, modifier, supprimer des fichiers dans Cloud Storage), **Consommateur d'utilisation de service** (voir les rapports d'usage du projet), **Lecteur BigQuery** (lire les données, sans les modifier)."},
-  {id:"gcp-compte-service", u:1, t:"Le compte de service : une identité pour un programme", k:"compte de service robot service account cle json email iam gserviceaccount data analyst robot script python nuit creer",
-   ana:"Un badge d'accès pour un robot de livraison : il ne lit pas de courrier, mais son numéro dit au vigile qui entre.",
-   lead:"Un script qui envoie un fichier dans Cloud Storage la nuit ne peut pas taper un mot de passe. On lui donne sa propre identité : un **compte de service**.",
-   s:[["L'identifiant que GCP lui donne (ce n'est pas une vraie boîte mail)", c`data-analyst-robot@data-quest-[votre-prenom].iam.gserviceaccount.com`]],
-   tab:[["Étape de création","Ce qu'on saisit"],["Chemin","Menu ☰ → **IAM et administration** → **Comptes de service** → **+ Créer un compte de service**"],["Nom","`data-analyst-robot`"],["Description","Compte de service pour les scripts Python d'automatisation"],["Rôles","**Administrateur de l'espace de stockage** (Storage Admin) et **Consommateur d'utilisation de service**"],["Fin","Continuer, puis OK"]],
-   why:"Le « robot » n'a rien de science-fiction : c'est un **utilisateur technique**, qui fait exactement ce que son code demande, avec exactement les droits qu'on lui a donnés. On ne met pas son propre mot de passe dans un script : le script tourne seul, souvent la nuit, il ne peut pas valider une double authentification, et quiconque lirait le script aurait **tous tes droits**. L'e-mail en `iam.gserviceaccount.com` est l'**identifiant unique** du compte dans IAM : `data-analyst-robot` est son nom, `data-quest-…` le projet auquel il appartient.",
-   tip:"Pour s'authentifier, le compte de service utilise une **clé JSON** : voir [[gcs-cle|récupérer la clé JSON]]."},
-  {id:"gcp-moindre-privilege", t:"Le principe du moindre privilège", k:"moindre privilege permissions minimum role cle compromise securite",
-   lead:"Ne jamais donner plus de permissions que nécessaire.",
-   tab:[["Le compte…","a besoin de…","pas de…"],["qui gère des fichiers dans Cloud Storage","Administrateur de l'espace de stockage","Administrateur BigQuery"],["qui lit des tables pour un tableau de bord","Lecteur BigQuery","droits d'écriture"]],
-   why:"Moins de permissions, c'est **moins de dégâts si la clé est volée**. Une clé JSON qui ne peut que déposer des fichiers dans un bucket ne permet pas de supprimer tes tables BigQuery."},
+  {id:"gcp-iam", u:1, t:"IAM : des identités et des rôles", k:"iam identity access management permissions identite utilisateur compte de service role administrateur stockage lecteur bigquery consommateur",
+   ana:"IAM est le **vigile** à l'entrée ; un rôle est un **badge** qui ouvre certaines portes et pas d'autres.",
+   lead:"**IAM** (*Identity and Access Management*) décide **qui a le droit de faire quoi, sur quoi**.",
+   tab:[["Identité","C'est qui ?","Comment il se connecte"],["**Utilisateur**","un humain, toi par exemple","son e-mail Google et son mot de passe"],["**Compte de service**","un programme, comme un script Python","une **clé JSON**"]],
+   why:"On ne donne pas les droits un par un, on donne des **rôles** qui en regroupent plusieurs. Exemples : **Administrateur de l'espace de stockage** (tout faire sur les fichiers de Cloud Storage), **Lecteur BigQuery** (lire les tables sans pouvoir les modifier)."},
+  {id:"gcp-compte-service", u:1, t:"Le compte de service : l'identité d'un script", k:"compte de service robot service account cle json email iam gserviceaccount data analyst robot script python nuit creer",
+   ana:"Le badge d'un robot livreur : il ne parle pas, mais le vigile sait qui il est et quelles portes il peut ouvrir.",
+   lead:"Un script qui tourne seul la nuit ne peut pas taper de mot de passe. On lui crée sa propre identité : un **compte de service**.",
+   s:[["Son identifiant (ce n'est pas une vraie adresse mail)", c`data-analyst-robot@data-quest-[votre-prenom].iam.gserviceaccount.com`]],
+   tab:[["Pour le créer","Ce qu'on saisit"],["Où","Menu ☰ → **IAM et administration** → **Comptes de service** → **Créer un compte de service**"],["Nom","`data-analyst-robot`"],["Rôles","**Administrateur de l'espace de stockage** et **Consommateur d'utilisation de service**"]],
+   why:"Mettre ton propre mot de passe dans un script serait une très mauvaise idée : le script ne pourrait pas valider ta double authentification, et quiconque le lit aurait **tous tes droits**. Le compte de service n'a que les droits dont le script a besoin. Son identifiant se lit en deux morceaux : `data-analyst-robot` (son nom) et `data-quest-…` (son projet).",
+   tip:"Le script prouve son identité avec une **clé JSON** : voir [[gcs-cle|récupérer la clé JSON]]."},
+  {id:"gcp-moindre-privilege", t:"Le moindre privilège", k:"moindre privilege permissions minimum role cle compromise securite",
+   lead:"Règle simple : **chacun reçoit les droits dont il a besoin, et pas un de plus.**",
+   tab:[["Le compte…","reçoit…","mais pas…"],["qui dépose des fichiers","Administrateur de l'espace de stockage","Administrateur BigQuery"],["qui lit des tables pour un tableau de bord","Lecteur BigQuery","le droit de modifier"]],
+   why:"Si une clé est volée, le voleur ne peut faire que ce que la clé autorise. Une clé qui sait seulement déposer des fichiers ne permet pas d'effacer tes tables."},
   {id:"gcp-recap", t:"Récapitulatif : qui est qui", k:"recapitulatif projet dataset table iam role utilisateur compte de service cle json analogie",
-   tab:[["Concept","Ce que c'est","L'image","Exemple"],["**Projet**","l'espace de travail isolé qui contient tout","une boîte hermétique","`data-quest-[ton-prénom]`"],["**Dataset** (ensemble de données)","un groupe de tables dans BigQuery","une base de données","`mon_analyse_ventes`"],["**Table**","lignes et colonnes, interrogeables en SQL","une feuille Excel structurée","`ventes_janvier`"],["**IAM**","le système des permissions","le vigile de l'immeuble","—"],["**Rôle**","un ensemble de permissions sous un nom","un badge « salle des serveurs »","Administrateur Storage"],["**Utilisateur·rice**","un humain avec un compte Google","toi, avec ton e-mail","ton adresse Gmail"],["**Compte de service**","une identité pour un script","le badge du robot de livraison","`data-analyst-robot@…`"],["**Clé JSON**","le mot de passe du compte de service","le code PIN du badge","fichier téléchargé depuis IAM"]],
-   s:[["Qui donne accès à quoi", c`Projet
-└── IAM (le vigile) décide : cet e-mail a tel rôle
-    ├── Utilisateur·rice (humain)  → se connecte avec e-mail + mot de passe
-    └── Compte de service (programme) → se connecte avec sa clé JSON
-            └── le script Python utilise la clé JSON pour s'identifier
-                └── GCP vérifie : ce compte a-t-il le rôle nécessaire ?
-                    └── oui → accès accordé ; non → erreur « Permission denied »`]]}
+   tab:[["Mot","En clair","Exemple"],["**Projet**","la boîte qui contient tout","`data-quest-[ton-prénom]`"],["**Dataset**","un dossier de tables dans BigQuery","`mon_analyse_ventes`"],["**Table**","un tableau, interrogeable en SQL","`ventes_janvier`"],["**IAM**","le système des droits","—"],["**Rôle**","un lot de droits, sous un nom","Administrateur de l'espace de stockage"],["**Utilisateur**","un humain","ton adresse Gmail"],["**Compte de service**","un programme","`data-analyst-robot@…`"],["**Clé JSON**","le mot de passe du compte de service","le fichier téléchargé"]],
+   s:[["Comment un script obtient l'accès", c`Projet
+└── IAM vérifie qui demande, et avec quel rôle
+    ├── un humain        → e-mail + mot de passe
+    └── un script        → la clé JSON du compte de service
+                           ├── le rôle permet l'action → accès accordé
+                           └── sinon                   → « Permission denied »`]]}
  ]},
  {id:"cloudshell", ic:"terminal", t:"Cloud Shell : le terminal dans le navigateur", cards:[
   {id:"gcp-cloud-shell", t:"Ouvrir Cloud Shell et vérifier où l'on est", k:"cloud shell terminal navigateur gcloud cli ligne de commande auth list config list project linux",
-   lead:"Un terminal Linux déjà équipé, directement dans la console : rien à installer. On l'ouvre avec l'icône **Activer Cloud Shell** (`>_`) en haut à droite, puis Continuer et Autoriser.",
-   s:[["Vérifier quel compte est connecté dans ce terminal", c`gcloud auth list`],["Vérifier que le terminal travaille dans ton projet", c`gcloud config list project`]],
-   why:"Les professionnels ne passent pas tout à la souris : la ligne de commande (**CLI**) est plus rapide et se répète à l'identique. Installer les outils Google sur son propre PC est une source d'erreurs ; Cloud Shell les a déjà.",
-   trap:"Si `gcloud config list project` n'affiche pas l'ID de ton projet, toutes tes commandes travaillent **dans le vide** (ou dans un autre projet)."},
-  {id:"gcp-set-project", comp:1, t:"Choisir le projet du terminal", k:"gcloud config set project id projet changer selectionner",
-   lead:"Si le terminal n'est pas dans le bon projet, on le lui indique avec l'**ID** du projet (pas son nom).",
-   s:[["Sélectionner le projet", c`gcloud config set project data-quest-[votre-prenom]`]],
-   tip:"L'ID se lit dans le sélecteur de projet, en haut de la console. Relance ensuite `gcloud config list project` pour vérifier."},
-  {id:"oral-gcp", t:"Questions d'oral : premiers pas sur Google Cloud", k:"oral questions revision projet iam compte de service cle json",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["À quoi sert un projet GCP ? Pourquoi ne pas tout mettre dans un seul projet ?","C'est une **boîte hermétique** qui regroupe les ressources, les accès et la facturation d'un même travail. Tout mélanger empêcherait de savoir qui a accès à quoi et ce que coûte chaque travail ; supprimer un projet terminé effacerait aussi le reste."],["Différence entre un·e utilisateur·rice et un compte de service ?","L'utilisateur·rice est un **humain** qui se connecte avec son e-mail et son mot de passe. Le compte de service est une identité pour un **programme**, qui s'authentifie avec une **clé JSON** et n'a que les droits qu'on lui a donnés."],["Pourquoi un script Python ne se connecte-t-il pas avec un e-mail et un mot de passe ?","Il tourne seul, souvent la nuit, sans personne pour taper un mot de passe ou valider une double authentification. Et écrire son mot de passe dans un script donnerait **tous tes droits** à quiconque le lit."],["L'adresse `mon-robot@mon-projet.iam.gserviceaccount.com`, c'est quoi ?","Pas une boîte mail : l'**identifiant unique** du compte de service dans IAM (`mon-robot` = son nom, `mon-projet` = son projet). C'est lui qu'on cite pour lui donner des rôles."],["Une alerte budget « Alertes uniquement » à 1 € : que se passe-t-il si tu dépasses ?","Tu reçois un e-mail, mais **rien n'est coupé** : c'est à toi d'éteindre ce qui consomme."],["Qu'est-ce que le principe du moindre privilège ?","Ne donner que les permissions nécessaires, pour limiter les dégâts si une clé est compromise."]]}
+   lead:"Un terminal Linux tout équipé, directement dans la page de la console : rien à installer. On l'ouvre avec l'icône `>_` en haut à droite.",
+   s:[["Avec quel compte suis-je connecté ?", c`gcloud auth list`],["Dans quel projet je travaille ?", c`gcloud config list project`]],
+   why:"La ligne de commande va plus vite que les clics, et une commande se refait toujours à l'identique. `gcloud`, c'est l'outil de Google pour piloter son cloud au clavier.",
+   trap:"Si `gcloud config list project` n'affiche pas l'ID de ton projet, toutes tes commandes partent ailleurs."},
+  {id:"gcp-set-project", comp:1, t:"Changer le projet du terminal", k:"gcloud config set project id projet changer selectionner",
+   lead:"Si le terminal n'est pas dans le bon projet, on le lui dit, avec l'**ID** du projet (pas son nom affiché).",
+   s:[["Choisir le projet", c`gcloud config set project data-quest-[votre-prenom]`]],
+   tip:"L'ID se lit dans le sélecteur de projet, en haut de la console. Relance ensuite `gcloud config list project` pour vérifier."}
  ]}
 ]},
 {g:"Cloud Storage, le data lake", col:"pink", sections:[
  {id:"bucket", ic:"folder", t:"Le bucket", cards:[
-  {id:"gcs-objet", u:1, t:"Stockage objet : tout est à plat dans un bucket", k:"cloud storage gcs stockage objet hierarchique bucket seau plat dossier illimite data lake",
-   ana:"Ton PC range des dossiers dans des dossiers. Un bucket est un grand **seau** : tout est au même niveau, et le nom du fichier fait office de chemin.",
-   tab:[["","Ton PC","Cloud Storage"],["Organisation","**hiérarchique** : `C:\\Documents\\Projets\\Analyse`","**à plat** : tout est dans un **bucket**"],["Les « dossiers »","de vrais dossiers","simulés par des noms longs : `clean/clean_data.csv`"],["Taille","limitée par le disque","**illimitée** : un fichier ou un milliard"]],
-   why:"Cloud Storage (GCS) est le service de **stockage objet** de Google : on y dépose des fichiers de tout type, de toute taille, accessibles de partout. C'est ce qui en fait la base d'un **data lake**. Pour un data analyst, c'est aussi la fin des CSV de plusieurs Go perdus sur un portable ou envoyés par e-mail aux collègues.",
-   trap:"Le « dossier » `backup_python/` que tu vois dans la console n'existe pas vraiment : c'est le début du nom des fichiers."},
+  {id:"gcs-objet", u:1, t:"Un bucket : un grand bac où tout est à plat", k:"cloud storage gcs stockage objet hierarchique bucket seau plat dossier illimite data lake",
+   ana:"Ton ordinateur range des dossiers dans des dossiers. Un bucket est un grand **bac** : tous les fichiers sont au même niveau, et c'est leur nom qui fait office de rangement.",
+   tab:[["","Ton ordinateur","Cloud Storage"],["Le rangement","des dossiers dans des dossiers","**tout à plat** dans un **bucket**"],["Les « dossiers »","de vrais dossiers","un simple début de nom : `clean/clean_data.csv`"],["La place","celle du disque","**illimitée**"]],
+   why:"**Cloud Storage** (GCS) sert à déposer des fichiers de tout type et de toute taille, accessibles de partout. C'est ce qui en fait un **data lake**. Fini les gros CSV perdus sur un portable ou envoyés par e-mail.",
+   trap:"Le « dossier » `backup_python/` que montre la console n'existe pas vraiment : c'est le début du nom des fichiers. Quand le dernier fichier disparaît, le dossier aussi."},
   {id:"gcs-bucket", t:"Créer un bucket et y déposer un fichier (console)", k:"creer bucket console nom unique region us-central1 classe standard controle acces uniforme public bloque importer fichiers",
-   tab:[["Étape","Ce qu'on choisit"],["Chemin","barre de recherche : **Cloud Storage** → **Buckets** → **+ CRÉER**"],["Nom","**unique au monde**, comme un nom de domaine"],["Emplacement","type **Région**, `us-central1` pour le projet (voir [[rgpd-region|le choix de la région]])"],["Classe de stockage","**Standard**"],["Contrôle d'accès","**Uniforme** (laisser coché)"],["Créer","si la fenêtre « L'accès public sera bloqué » apparaît : confirmer"],["Déposer un fichier","**IMPORTER DES FICHIERS**, puis cliquer sur son nom pour voir sa taille, son type, sa date"]],
-   why:"Garder l'accès public bloqué, c'est s'assurer que personne hors de ton projet ne peut lire tes fichiers, même s'il devine le nom du bucket.",
-   tip:"La console suffit pour un fichier. Pour en envoyer mille, on passe à la ligne de commande."}
+   tab:[["Étape","Ce qu'on choisit"],["Où","recherche : **Cloud Storage** → **Buckets** → **Créer**"],["Nom","**unique au monde** : ajoute ton prénom ou une date"],["Emplacement","**Région** : `us-central1` pour le projet (voir [[rgpd-region|le choix de la région]])"],["Classe","**Standard**"],["Contrôle d'accès","**Uniforme**"],["Accès public","laisser **bloqué**, puis **Créer**"],["Déposer un fichier","**Importer des fichiers**"]],
+   why:"Bloquer l'accès public garantit que personne en dehors de ton projet ne peut lire tes fichiers, même s'il devine le nom du bucket.",
+   tip:"La console, c'est bien pour un fichier. Pour en envoyer mille, on passe au terminal ou à Python."}
  ]},
- {id:"cli", ic:"terminal", t:"La ligne de commande", cards:[
+ {id:"cli", ic:"terminal", t:"Le terminal", cards:[
   {id:"gcs-echo", t:"Fabriquer un petit CSV dans Cloud Shell", k:"echo chevron creer ajouter fichier csv cloud shell ls cat ventes 2024",
    s:[["Créer le fichier avec son en-tête, puis ajouter une ligne", c`echo "ID,Nom,Ventes" > ventes_2024.csv
-echo "1,Produit A,100" >> ventes_2024.csv`],["Vérifier qu'il existe, puis afficher son contenu", c`ls
+echo "1,Produit A,100" >> ventes_2024.csv`],["Vérifier qu'il existe, puis lire son contenu", c`ls
 cat ventes_2024.csv`]],
-   tab:[["Symbole","Effet"],["`>`","**crée** le fichier (ou l'**écrase** s'il existe) et y écrit la ligne"],["`>>`","**ajoute** une ligne à la fin, sans rien effacer"]],
-   why:"Où est passé ce fichier ? Ni sur ton PC, ni dans le bucket : **dans Cloud Shell**, le petit ordinateur Linux que Google te prête, avec son propre dossier personnel. C'est un espace de travail temporaire ; le fichier n'entre dans Cloud Storage qu'au moment où on le **copie** vers le bucket.",
-   trap:"Un `>` à la place d'un `>>` **efface** tout ce qui était déjà écrit."},
-  {id:"gcs-cp", t:"Copier vers le bucket, vérifier", k:"gcloud storage cp ls copier bucket gs adresse objet verifier",
-   s:[["Copier le fichier de Cloud Shell vers le bucket", c`# Remplacez [NOM_DU_BUCKET] par le nom exact de votre bucket
-gcloud storage cp ventes_2024.csv gs://[NOM_DU_BUCKET]/`],["Vérifier qu'il est arrivé", c`gcloud storage ls gs://[NOM_DU_BUCKET]/`]],
-   tab:[["Morceau","Sens"],["`cp`","*copy* : **copie** (l'original reste dans Cloud Shell)"],["`gs://`","l'adresse d'un objet Cloud Storage : « à l'intérieur du bucket »"],["`ls`","liste ce que contient le bucket"]],
-   tip:"Mêmes réflexes que dans le terminal de ton mémo Git : `cp` copie, `ls` liste. Seul le préfixe `gs://` est nouveau."}
+   tab:[["Symbole","Effet"],["`>`","**crée** le fichier, ou l'**écrase** s'il existe déjà"],["`>>`","**ajoute** une ligne à la fin, sans rien effacer"]],
+   why:"Ce fichier n'est ni sur ton ordinateur ni dans le bucket : il est **dans Cloud Shell**, le petit ordinateur Linux que Google te prête. Il n'entrera dans le bucket que quand tu l'y copieras.",
+   trap:"Un `>` à la place d'un `>>` efface tout le contenu précédent."},
+  {id:"gcs-cp", t:"Copier dans le bucket, puis vérifier", k:"gcloud storage cp ls copier bucket gs adresse objet verifier",
+   s:[["Copier le fichier vers le bucket", c`gcloud storage cp ventes_2024.csv gs://[NOM_DU_BUCKET]/`],["Lister le contenu du bucket", c`gcloud storage ls gs://[NOM_DU_BUCKET]/`]],
+   tab:[["Morceau","Sens"],["`cp`","copie (le fichier reste aussi dans Cloud Shell)"],["`ls`","liste le contenu"],["`gs://`","« dans Cloud Storage » : le début de l'adresse d'un bucket"]],
+   tip:"Ce sont les mêmes `cp` et `ls` que dans ton mémo Terminal. Seul `gs://` est nouveau."}
  ]},
  {id:"python-gcs", ic:"code", t:"Automatiser avec Python", cards:[
   {id:"gcs-cle", t:"Récupérer la clé JSON du compte de service", k:"cle json compte de service gerer les cles ajouter une cle importer cloud shell mv renommer cle bigquery confidentielle",
-   lead:"Pour accéder au bucket, Python s'authentifie avec la clé JSON du compte de service `data-analyst-robot` (voir [[gcp-compte-service|le compte de service]]).",
-   tab:[["Étape","Ce qu'on fait"],["1","Menu ☰ → **IAM et administration** → **Comptes de service**"],["2","les 3 points à droite de `data-analyst-robot` → **Gérer les clés**"],["3","**AJOUTER UNE CLÉ** → **Créer une clé** → **JSON** → **CRÉER** : le fichier se télécharge"],["4","dans Cloud Shell : les 3 points du menu → **Importer** → choisir le fichier JSON"],["5","le renommer, pour simplifier"]],
+   lead:"Pour que Python accède au bucket, il présente la clé du compte de service `data-analyst-robot` (voir [[gcp-compte-service|le compte de service]]).",
+   tab:[["Étape","Ce qu'on fait"],["1","**IAM et administration** → **Comptes de service**"],["2","les trois points à côté de `data-analyst-robot` → **Gérer les clés**"],["3","**Ajouter une clé** → **Créer une clé** → **JSON** : le fichier se télécharge"],["4","dans Cloud Shell : menu ⋮ → **Importer** → choisir ce fichier"],["5","lui donner un nom simple"]],
    s:[["Renommer la clé", c`mv [NOM_COMPLIQUE_DU_FICHIER].json cle_bigquery.json`]],
-   why:"On garde le **même nom, `cle_bigquery.json`, pendant toute la formation**, pour que tous les scripts des cours suivants la trouvent sans rien changer.",
-   trap:"Cette clé **est un mot de passe** : ne l'envoie à personne et ne la mets **jamais sur GitHub**. Ajoute-la à ton `.gitignore`."},
+   why:"On garde **le même nom, `cle_bigquery.json`, toute la formation** : tous les scripts des cours suivants la retrouveront sans rien changer.",
+   trap:"Cette clé **est un mot de passe**. Ne l'envoie à personne et ne la mets **jamais sur GitHub** : ajoute-la à ton `.gitignore`."},
   {id:"gcs-python", t:"Le script upload_data.py", k:"python google cloud storage client bucket blob upload from filename google application credentials pip install upload data",
-   lead:"Dans Cloud Shell, **Ouvrir l'éditeur** (icône crayon), créer `upload_data.py` :",
+   lead:"Dans Cloud Shell : **Ouvrir l'éditeur** (l'icône crayon), puis créer `upload_data.py`.",
    s:[["upload_data.py", c`from google.cloud import storage
 import os
 
@@ -844,11 +825,11 @@ def upload_to_gcs():
 if __name__ == "__main__":
     upload_to_gcs()`],["Installer la bibliothèque, puis lancer le script", c`pip install google-cloud-storage
 python3 upload_data.py`]],
-   tab:[["Ligne","Rôle"],["`os.environ[\"GOOGLE_APPLICATION_CREDENTIALS\"]`","dit à la bibliothèque où trouver la clé : le script agit **au nom du compte de service**"],["`storage.Client()`","la connexion à Cloud Storage"],["`client.bucket(...)`","le bucket visé"],["`bucket.blob(...)`","l'objet à créer : son nom complet, « dossier » compris"],["`upload_from_filename(...)`","envoie le fichier local"]],
-   why:"En entreprise, personne ne tape les commandes chaque matin : un script tourne seul, la nuit. Le **blob** (l'objet) porte le nom `backup_python/ventes_2024.csv`, d'où le « dossier » `backup_python/` qui apparaît tout seul dans la console.",
-   trap:"Cloud Shell est **éphémère** : si tu reviens après l'avoir fermé, il faudra peut-être réinstaller les bibliothèques (`pip install google-cloud-storage pandas`)."},
-  {id:"gcs-challenge", t:"Challenge : nettoyer avec pandas, envoyer dans clean/", k:"challenge data engineering pandas nettoyer raw data clean data age manquant moyenne fillna to csv upload clean",
-   lead:"Le scénario : un CSV « sale » arrive. Le lire avec pandas, remplacer l'âge manquant par la moyenne des âges valides, sauvegarder `clean_data.csv`, l'envoyer dans le dossier `clean/` du bucket.",
+   tab:[["Ligne","Ce qu'elle fait"],["`os.environ[\"GOOGLE_APPLICATION_CREDENTIALS\"] = …`","indique où est la clé : le script agit au nom du compte de service"],["`storage.Client()`","ouvre la connexion à Cloud Storage"],["`client.bucket(…)`","choisit le bucket"],["`bucket.blob(…)`","prépare le fichier d'arrivée, avec son nom complet"],["`upload_from_filename(…)`","envoie le fichier"]],
+   why:"En entreprise, personne ne tape les commandes à la main chaque matin : un script s'en charge, souvent la nuit. Le fichier d'arrivée s'appelle `backup_python/ventes_2024.csv`, d'où le « dossier » `backup_python/` qui apparaît dans la console.",
+   trap:"Cloud Shell oublie parfois ce qu'on a installé quand on le referme. Si l'import échoue en revenant : `pip install google-cloud-storage pandas`."},
+  {id:"gcs-challenge", comp:1, t:"Challenge : nettoyer avec pandas, déposer dans clean/", k:"challenge data engineering pandas nettoyer raw data clean data age manquant moyenne fillna to csv upload clean",
+   lead:"Le scénario : un CSV « sale » arrive. On le lit avec pandas, on bouche l'âge manquant avec la moyenne des âges valides, on enregistre `clean_data.csv` et on l'envoie dans `clean/` du bucket.",
    s:[["1. Créer raw_data.csv dans Cloud Shell", c`echo "Nom,Age,Ville" > raw_data.csv
 echo "Personne1,25,Paris" >> raw_data.csv
 echo "Personne2,,Lyon" >> raw_data.csv
@@ -874,52 +855,45 @@ bucket = client.bucket(BUCKET_NAME)
 blob = bucket.blob("clean/clean_data.csv")
 blob.upload_from_filename("clean_data.csv")
 print("OK : clean_data.csv envoyé dans clean/")`]],
-   why:"C'est la première brique d'un pipeline : le brut arrive, on le nettoie, on dépose le propre dans une zone à part (`clean/`), sans toucher au fichier d'origine. Le remplissage reprend ton mémo pandas : voir aussi ses fiches sur le remplissage des vides.",
-   tip:"« Âges valides » : ici, la moyenne écarte David et ses 120 ans, ce qui donne **27,5**. Avec `df[\"Age\"].mean()`, qui garde 120, on obtiendrait **58,3** : une valeur aberrante tire toute la moyenne. Si ton formateur voulait seulement « les âges renseignés », c'est cette deuxième ligne.",
-   comp:1},
-  {id:"gcs-trois-voies", t:"Console, gcloud ou Python : laquelle choisir", k:"console cli gcloud python sdk choisir recapitulatif automatisation",
-   tab:[["Outil","Pour"],["**Console**","explorer, vérifier à la main, un fichier de temps en temps"],["**CLI `gcloud`**","des opérations rapides, des centaines de fichiers"],["**Python** (bibliothèque `google-cloud-storage`)","l'**automatisation**, avec le compte de service"]],
-   why:"Les trois font la même chose, à des échelles différentes. Les données brutes sont maintenant dans le cloud : la suite du parcours les analyse dans BigQuery."},
-  {id:"oral-gcs", t:"Questions d'oral : Cloud Storage", k:"oral questions revision stockage objet region cle json compte de service",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Stockage hiérarchique (ton PC) ou stockage objet (GCS) : la différence ?","Ton PC range des dossiers dans des dossiers. Dans un bucket, **tout est à plat** : les « dossiers » ne sont que des préfixes dans le nom des fichiers. Et un bucket n'a pas de limite de taille."],["Dans quel cas choisir une région EU plutôt que US ?","Dès qu'on stocke des **données personnelles de résidents européens** (RGPD). Le projet utilise US seulement pour la compatibilité de certains outils BI gratuits."],["À quoi sert la clé JSON dans le script Python ?","À **authentifier le script** au nom du compte de service : c'est son mot de passe."],["Pourquoi un compte de service plutôt que tes identifiants Google dans le script ?","Le script tourne seul ; tes identifiants lui donneraient **tous tes droits** et seraient lisibles par n'importe qui. Le compte de service n'a que les droits nécessaires."],["Que font `>` et `>>` dans `echo … > fichier.csv` ?","`>` crée (ou écrase) le fichier ; `>>` ajoute une ligne à la fin."]]}
+   why:"C'est un mini-pipeline : le brut arrive, on le nettoie, on range le propre à part (`clean/`) sans toucher au fichier d'origine. Le remplissage reprend ton mémo pandas.",
+   tip:"Ici la moyenne écarte les 120 ans de David : **27,5**. Avec `df[\"Age\"].mean()`, qui garde 120, on aurait **58,3** : une seule valeur absurde tire toute la moyenne. Si la consigne vise simplement « les âges renseignés », c'est cette deuxième version."},
+  {id:"gcs-trois-voies", t:"Console, terminal ou Python : lequel choisir", k:"console cli gcloud python sdk choisir recapitulatif automatisation",
+   tab:[["Outil","Pour"],["**La console** (les clics)","découvrir, vérifier, un fichier de temps en temps"],["**Le terminal** (`gcloud`)","aller vite, des centaines de fichiers"],["**Python**","automatiser, avec un compte de service"]],
+   why:"Les trois font la même chose, à des échelles différentes. Une fois les données brutes dans le cloud, la suite du parcours les analyse dans BigQuery."}
  ]}
 ]},
 {g:"Le pipeline de ton projet", col:"amberl", sections:[
  {id:"pipeline-projet", ic:"rocket", t:"De l'API au tableau de bord", cards:[
   {id:"pipe-vue", u:1, fig:"pipeprojet", t:"Le pipeline du projet Wild Data Hub", k:"pipeline projet api python bigquery dbt power bi elt medaillon bronze silver gold extract load transform restituer",
-   lead:"Tout ce mémo, appliqué à ton projet : chaque outil a un rôle précis, et ils s'enchaînent. C'est de l'**ELT** rangé en couches **médaillon**.",
-   tab:[["Outil","Rôle","Étape"],["**Ton API**","les données de départ","source"],["**Python**","récupère le JSON de l'API et l'envoie dans BigQuery","**E**xtract + **L**oad"],["**BigQuery**, couche Bronze","garde le brut tel qu'il arrive","Load"],["**dbt**","construit les couches Silver et Gold, en SQL","**T**ransform"],["**Power BI**","le tableau de bord, branché sur les tables Gold","restituer"]],
-   why:"Raconté à l'oral : « Python extrait les données de l'API et les charge brutes dans BigQuery (Bronze). dbt les transforme dans l'entrepôt en tables propres (Silver) puis modélisées (Gold). Power BI lit directement les tables Gold. » Chaque étape a un seul rôle, ce qui permet de corriger l'une sans casser les autres.",
-   tip:"Cette partie grandira avec tes prochains cours (BigQuery, dbt, Power BI)."},
-  {id:"pipe-ingestion", t:"1. Ingestion : de l'API à BigQuery", k:"ingestion api requests get json load table from json bigquery bronze python",
-   s:[["Le principe, tel que le montre le cours", c`reponse = requests.get(url_api)
+   lead:"Tout ce mémo, appliqué à ton projet. Chaque outil fait une seule chose, et ils se passent le relais.",
+   tab:[["Outil","Ce qu'il fait","Étape"],["**L'API**","fournit les données","la source"],["**Python**","va chercher les données et les dépose dans BigQuery","**E** et **L** : extraire, charger"],["**BigQuery** (Bronze)","garde le brut tel quel","le stockage"],["**dbt**","nettoie (Silver) puis organise (Gold), en SQL","**T** : transformer"],["**Power BI**","affiche les tableaux Gold","la restitution"]],
+   why:"À l'oral, en trois phrases : « Python récupère les données de l'API et les charge brutes dans BigQuery. dbt les nettoie puis les organise, directement dans BigQuery. Power BI affiche le résultat. » C'est de l'**ELT** rangé en couches **médaillon**, et chaque étape peut être corrigée sans casser les autres.",
+   tip:"Cette partie grandira avec tes prochains cours : BigQuery, dbt, Power BI."},
+  {id:"pipe-ingestion", t:"1. Récupérer les données de l'API et les charger", k:"ingestion api requests get json load table from json bigquery bronze python",
+   s:[["Le principe", c`reponse = requests.get(url_api)
 donnees = reponse.json()
 
 client.load_table_from_json(
     donnees, "projet.bronze.ma_table")`]],
-   tab:[["Ligne","Rôle"],["`requests.get(url_api)`","appelle l'API"],["`reponse.json()`","récupère les données au format JSON"],["`client.load_table_from_json(...)`","les envoie directement dans la table `ma_table` du dataset `bronze`"]],
-   why:"Pas de CSV téléchargé à la main : **un CSV est une photo figée**, alors que l'API donne la donnée à jour **à chaque exécution**. Le nom `projet.bronze.ma_table` se lit projet → dataset → table.",
-   tip:"Le code complet (imports, création de `client`, authentification) viendra avec le cours BigQuery."},
-  {id:"pipe-dbt", t:"2. Transformation : dbt", k:"dbt transformation select sql models staging marts source cast silver gold",
-   s:[["Un modèle dbt : un simple SELECT", c`-- models/staging/stg_ventes.sql
+   tab:[["Ligne","Ce qu'elle fait"],["`requests.get(url_api)`","interroge l'API"],["`reponse.json()`","récupère sa réponse en JSON"],["`client.load_table_from_json(…)`","dépose ces données dans la table `ma_table`, rangée dans le dataset `bronze`"]],
+   why:"Pourquoi une API plutôt qu'un CSV téléchargé ? Un CSV est **une photo prise un jour** ; l'API donne les données **à jour à chaque lancement**. Le nom `projet.bronze.ma_table` se lit de gauche à droite : projet, dataset, table.",
+   tip:"Le code complet (imports, connexion à BigQuery) sera ajouté dans la partie BigQuery."},
+  {id:"pipe-dbt", t:"2. Transformer avec dbt", k:"dbt transformation select sql models staging marts source cast silver gold",
+   s:[["Un modèle dbt, c'est un simple SELECT", c`-- models/staging/stg_ventes.sql
 select
     cast(date as date) as date_vente,
     montant
 from {{ source('bronze', 'ventes') }}`]],
-   tab:[["Élément","Sens"],["`models/staging/`","les modèles de la couche **Silver** (`marts/` pour la couche **Gold**)"],["`cast(date as date)`","nettoyer : donner le bon type"],["`{{ source('bronze', 'ventes') }}`","lire la table brute `ventes` de la couche Bronze"]],
-   why:"Avec dbt, on n'écrit que des `SELECT` ; dbt crée tout seul les tables et les vues correspondantes dans BigQuery. C'est le **T** de l'ELT : la transformation, faite dans l'entrepôt."},
-  {id:"pipe-powerbi", t:"3. Visualisation : Power BI", k:"power bi visualisation tableau de bord gold connecte direct bigquery sans export",
-   lead:"Power BI se connecte **directement** aux tables Gold produites par dbt dans BigQuery, sans export CSV.",
-   why:"Le tableau de bord est **toujours à jour** : il lit l'entrepôt, pas une copie. Un export CSV serait, lui aussi, une photo figée."},
-  {id:"pipe-facture", t:"Garder la facture sous contrôle", k:"facture cout calcul requete estimer budget alerte finops projet",
-   tab:[["Réflexe","Comment"],["On paie aussi le **calcul**","une grosse requête mal pensée consomme beaucoup"],["**Estimer avant**","BigQuery affiche combien de données une requête va lire avant de la lancer"],["**Surveiller**","une alerte budget dès le premier jour : voir [[gcp-budget|l'alerte budget]]"]]},
-  {id:"pipe-certifs", t:"Bonus : valoriser son profil", k:"certification google cloud associate cloud engineer professional data engineer aws cv",
-   tab:[["Certification","Ce qu'elle valide"],["**Associate Cloud Engineer** (Google Cloud)","les opérations courantes sur GCP"],["**Professional Data Engineer** (Google Cloud)","plus poussée : les pipelines de données"],["Chez AWS","des certifications équivalentes existent"]],
-   tip:"Pas obligatoire, mais ça se voit sur un CV. Après ce module, tu peux déjà écrire « Google Cloud (Cloud Storage, IAM, Cloud Shell) » dans tes compétences."},
-  {id:"oral-pipeline", t:"Questions d'oral : le pipeline du projet", k:"oral questions revision pipeline projet elt",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Décris le pipeline de ton projet, de la source au tableau de bord.","L'API fournit les données ; un script **Python** les extrait et les charge brutes dans **BigQuery** (Bronze) ; **dbt** les transforme dans l'entrepôt en tables nettoyées (Silver) puis modélisées (Gold) ; **Power BI** lit les tables Gold en direct."],["Pourquoi appeler l'API plutôt que télécharger un CSV ?","Un CSV est une **photo figée** ; l'API donne la donnée à jour à chaque exécution."],["Ton pipeline, c'est de l'ETL ou de l'ELT ?","De l'**ELT** : on charge d'abord le brut dans BigQuery, puis dbt transforme dans l'entrepôt."],["Pourquoi Power BI se branche-t-il sur BigQuery plutôt que sur un export ?","Pour que le tableau de bord soit **toujours à jour**, sans copie à refaire."]]}
+   tab:[["Morceau","Sens"],["`models/staging/`","le dossier des modèles Silver (`marts/` pour le Gold)"],["`cast(date as date)`","donner le bon type à la colonne"],["`{{ source('bronze', 'ventes') }}`","lire la table brute `ventes`, dans la couche Bronze"]],
+   why:"Avec dbt, on écrit seulement des `SELECT`. dbt se charge de créer les tables correspondantes dans BigQuery, dans le bon ordre."},
+  {id:"pipe-powerbi", t:"3. Afficher avec Power BI", k:"power bi visualisation tableau de bord gold connecte direct bigquery sans export",
+   lead:"Power BI se branche **directement** sur les tables Gold de BigQuery. Aucun export en CSV.",
+   why:"Le tableau de bord lit toujours la dernière version des données. Un export serait, lui aussi, une photo figée."},
+  {id:"pipe-facture", t:"Ne pas oublier la facture", k:"facture cout calcul requete estimer budget alerte finops projet",
+   tab:[["Réflexe","Comment"],["On paie aussi le calcul","une requête mal pensée sur un gros tableau coûte cher"],["Regarder avant de lancer","BigQuery affiche le volume qu'une requête va lire"],["Garder l'alerte","voir [[gcp-budget|l'alerte budget]]"]]},
+  {id:"pipe-certifs", t:"Bonus : les certifications cloud", k:"certification google cloud associate cloud engineer professional data engineer aws cv",
+   tab:[["Certification","Niveau"],["**Associate Cloud Engineer** (Google)","les bases de l'utilisation de Google Cloud"],["**Professional Data Engineer** (Google)","plus avancée : construire des pipelines"],["AWS","des équivalents existent"]],
+   tip:"Pas obligatoire. Mais dès maintenant, tu peux écrire « Google Cloud (Cloud Storage, IAM, Cloud Shell) » dans les compétences de ton CV."}
  ]}
 ]}
 ];

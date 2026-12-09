@@ -243,7 +243,8 @@ mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-sha
 .mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
 .mcol>.card{margin-bottom:0}
 .card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.card h3>a{flex:0 1 auto}
+.card h3>a{flex:1 1 calc(100% - 80px);min-width:0}
+.card h3>.comp{order:10}
 .fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
 .card:hover .fav,.fav:focus-visible{opacity:1}
 .fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
@@ -511,7 +512,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   <div class="wrap">
     <div>
       <h1>Gestion de projet : le design thinking</h1>
-      <p class="sub">Le design thinking pour ton projet data&nbsp;: comprendre l'utilisateur·rice, formuler le bon problème, trouver des idées, avec des modèles prêts à copier sur ton board.</p>
+      <p class="sub">Le design thinking pour ton projet data&nbsp;: comprendre l'utilisateur, formuler le bon problème, trouver des idées, avec des modèles prêts à copier sur ton board.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero" aria-hidden="true">
@@ -559,7 +560,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 
 <footer>
   <div class="wrap">
-    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Design Thinking : résoudre un problème en partant de l'utilisateur·rice). Les fiches et modèles marqués « Complément » ne viennent pas du cours.</p>
+    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Design Thinking : résoudre un problème en partant de l'utilisateur). Les fiches et modèles marqués « Complément » ne viennent pas du cours.</p>
     <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
   </div>
 </footer>
@@ -568,295 +569,276 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 <script>
 {
 const c = String.raw;
-const GOLD = [["Formuler le problème (« Comment pourrions-nous… ? »)", c`Comment pourrions-nous [action] pour [utilisateur·rice] afin de [résultat souhaité] ?`], ["Formuler un besoin (user story)", c`En tant que [rôle], je veux [action] afin de [bénéfice].`]];
+const GOLD = [["Poser le problème (« Comment pourrions-nous… ? »)", c`Comment pourrions-nous [action] pour [utilisateur] afin de [résultat] ?`], ["Décrire un besoin (user story)", c`En tant que [qui], je veux [quoi] afin de [pourquoi].`]];
 const GROUPS = [
 {g:"Comprendre le design thinking", col:"violet", sections:[
- {id:"principe", ic:"users", t:"Partir de l'utilisateur·rice", cards:[
-  {id:"dt-idee", u:1, t:"L'idée : le besoin d'abord, la solution à la fin", k:"design thinking methode resolution probleme utilisateur centre humain framework innovation brosse a dents connectee",
-   ana:"La brosse à dents connectée : musique et suivi du brossage, un gros investissement, des ventes qui ne décollent pas. Ce que voulaient les client·es ? La recharger facilement et recevoir des têtes de rechange sans y penser.",
-   lead:"Le **design thinking** est une méthode pour résoudre des problèmes complexes en mettant **l'utilisateur·rice final·e au centre**. Ce n'est pas réservé aux designers : c'est un cadre de travail (un *framework*) utilisé partout pour innover.",
-   tab:[["Principe","Ce que ça veut dire"],["**Centré sur l'humain**","on conçoit pour les personnes qui utiliseront la solution, pas pour soi"],["**Créativité et collaboration**","beaucoup d'idées, à plusieurs, avant d'en garder une"],["**Itération**","on avance par allers-retours : tester, corriger, recommencer"]],
-   why:"Le réflexe naturel est de partir de la solution qu'on a déjà en tête. Le design thinking impose l'inverse : comprendre le besoin réel, et ne construire la solution qu'une fois le problème vraiment compris. Après un atelier, l'entreprise de la brosse à dents a sorti une brosse rechargeable en USB, reliée à une application qui commande les têtes automatiquement, et le produit a marché. Pour un projet data, c'est la même leçon : **un tableau de bord ou un modèle dont personne n'a besoin, c'est la brosse à dents connectée**.",
-   tip:"À l'oral : « le design thinking part toujours de l'utilisateur·rice, jamais de la solution »."},
-  {id:"dt-etapes", u:1, fig:"cinq", t:"Cinq étapes, dans le désordre s'il le faut", k:"cinq etapes empathie definition ideation prototypage test iteratif non lineaire allers retours",
-   tab:[["Étape","Objectif","Outils principaux"],["1. **Empathie**","comprendre les utilisateur·rices","entretiens, études quantitatives, persona, carte d'empathie"],["2. **Définition**","formuler clairement le problème","parcours client, 5 pourquoi, « Comment pourrions-nous… ? », user stories"],["3. **Idéation**","produire puis choisir des idées","brainstorming, brainwriting 6-3-5, Crazy 8, carte mentale, vote par gommettes"],["4. **Prototypage**","construire une version simplifiée","maquette basse fidélité (papier, croquis)"],["5. **Test**","confronter aux utilisateur·rices","scénarios de test, « penser à voix haute »"]],
-   why:"Ce n'est pas une recette à suivre dans l'ordre : c'est un processus **itératif**. Un test révèle un nouveau problème ? On retourne à la définition. Une idée ne tient pas ? On retourne à l'idéation. Ces allers-retours sont normaux, et même souhaités : c'est comme ça qu'on s'améliore.",
-   tip:"Ton atelier de projet couvre les **trois premières étapes** (empathie, définition, idéation) : tu ne construis pas l'interface d'un produit mais une solution d'analyse de données. Le prototypage et le test sont à connaître pour la culture générale."},
-  {id:"dt-diamant", u:1, fig:"diamant", t:"Diverger, converger : le double diamant", k:"double diamant divergence convergence probleme solution explorer cibler",
-   ana:"Deux losanges côte à côte : on ouvre (on explore large), puis on referme (on choisit). Une fois pour le problème, une fois pour la solution.",
-   tab:[["Mouvement","Ce qu'on fait","Étapes"],["**Diverger** sur le problème","explorer large, sans présupposer","empathie"],["**Converger** sur le problème","cibler un seul problème clair","définition"],["**Diverger** sur la solution","produire un maximum d'idées, sans juger","idéation"],["**Converger** sur la solution","trier, choisir, tester","idéation (vote), prototype, test"]],
-   why:"Mélanger les deux mouvements tue les idées : critiquer pendant qu'on cherche fait taire les gens, et chercher sans jamais trancher ne mène nulle part. On sépare donc clairement le temps où l'on ouvre et celui où l'on ferme."}
+ {id:"principe", ic:"users", t:"Partir de l'utilisateur", cards:[
+  {id:"dt-idee", u:1, t:"L'idée : comprendre le besoin avant de chercher la solution", k:"design thinking methode resolution probleme utilisateur centre humain framework innovation brosse a dents connectee",
+   ana:"Une marque lance une brosse à dents connectée, avec musique et suivi du brossage. Gros budget, ventes décevantes. En interrogeant ses clients, elle découvre ce qu'ils voulaient vraiment : une brosse facile à recharger, et des têtes de rechange livrées sans y penser.",
+   lead:"Le **design thinking** est une méthode pour résoudre un problème **en partant des gens qui vont utiliser la solution**, et pas de l'idée qu'on a déjà en tête. Elle sert partout, pas seulement aux designers.",
+   tab:[["Ses trois principes","En clair"],["**Centrée sur l'humain**","on conçoit pour l'utilisateur, pas pour soi"],["**Collective et créative**","beaucoup d'idées, à plusieurs, avant d'en choisir une"],["**Par essais successifs**","on teste, on corrige, on recommence"]],
+   why:"Le piège naturel, c'est de foncer sur une solution. La méthode force à faire l'inverse : comprendre d'abord. La marque de brosses à dents a fini par sortir une brosse rechargeable en USB avec une appli qui commande les têtes de rechange, et cette fois, elle s'est vendue. En data, c'est la même chose : **un tableau de bord dont personne n'a besoin, c'est une brosse à dents connectée.**"},
+  {id:"dt-etapes", u:1, fig:"cinq", t:"Les cinq étapes, avec des allers-retours", k:"cinq etapes empathie definition ideation prototypage test iteratif non lineaire allers retours",
+   tab:[["Étape","Le but","Les outils"],["1. **Empathie**","comprendre l'utilisateur","entretiens, questionnaires, persona, carte d'empathie"],["2. **Définition**","formuler le vrai problème","parcours client, 5 pourquoi, « Comment pourrions-nous… ? », user story"],["3. **Idéation**","trouver des idées, puis choisir","brainstorming, Crazy 8, vote"],["4. **Prototype**","fabriquer une version rapide","croquis, maquette en papier"],["5. **Test**","faire essayer à de vrais utilisateurs","scénarios, « pensez à voix haute »"]],
+   why:"Ce n'est pas une recette à suivre dans l'ordre. Un test fait découvrir un nouveau problème ? On revient à la définition. Une idée ne tient pas ? On retourne chercher des idées. Ces retours en arrière ne sont pas des échecs : c'est le fonctionnement normal de la méthode.",
+   tip:"Ton atelier de projet couvre les **trois premières étapes**. Le prototype et le test sont à connaître, mais tu ne les feras pas ici."},
+  {id:"dt-diamant", u:1, fig:"diamant", t:"Ouvrir, puis refermer : le double diamant", k:"double diamant divergence convergence probleme solution explorer cibler",
+   ana:"On ouvre grand l'éventail des possibles, puis on le referme sur un choix. Deux fois : pour le problème, puis pour la solution.",
+   tab:[["Moment","Ce qu'on fait"],["**Ouvrir** sur le problème (empathie)","écouter, observer, tout noter, sans conclure"],["**Refermer** sur le problème (définition)","choisir LE problème à résoudre"],["**Ouvrir** sur la solution (idéation)","sortir un maximum d'idées, sans juger"],["**Refermer** sur la solution (vote, prototype, test)","garder les meilleures et les tester"]],
+   why:"Ouvrir s'appelle **diverger**, refermer s'appelle **converger**. Les mélanger tue les idées : critiquer pendant qu'on cherche fait taire tout le monde, et chercher sans jamais trancher ne mène nulle part. On fait donc l'un, puis l'autre."}
  ]},
  {id:"interet", ic:"scale", t:"Pourquoi ça vaut le coup", cards:[
-  {id:"dt-risques", t:"Une méthode qui réduit les risques et les coûts", k:"risques couts erreurs tester tot prototype rapide retrospective feedback loop gaspillage",
-   tab:[["Ce que fait la méthode","Ce que ça évite"],["Tester et valider **dès le début**","découvrir après des semaines de travail que personne n'en voulait"],["**Prototyper vite** avant de développer","investir gros sur une idée jamais confrontée aux utilisateur·rices"],["Faire des **rétrospectives** régulières (la *feedback loop*)","refaire les mêmes erreurs ; on apprend des succès comme des échecs"]],
-   why:"Pour un projet data, le parallèle est direct : un tableau de bord ou un modèle de Machine Learning coûte du temps et des ressources cloud. **Cadrer le besoin et confronter ses hypothèses tôt** évite de livrer une solution technique que personne n'utilisera."},
-  {id:"dt-circulaire", t:"Le design thinking circulaire (éco-responsable)", k:"circulaire eco responsable economie circulaire 5 r reduire reparer reutiliser refabriquer upcycler recycler ellen macarthur ideo sobriete numerique",
-   lead:"Une variante qui ajoute l'**économie circulaire** : répondre au besoin tout en donnant à la solution une vie durable. Portée par la fondation Ellen MacArthur et l'agence IDEO.",
-   tab:[["Les 5 R","En clair"],["1. **Réduire**","consommer moins de ressources, d'eau, d'énergie"],["2. **Réparer**","prolonger la vie plutôt que remplacer"],["3. **Réutiliser**","donner un deuxième usage"],["4. **Refabriquer**","transformer en mieux (*upcycler*)"],["5. **Recycler**","récupérer la matière"]],
-   why:"Pour un projet data, cette logique s'appelle la **sobriété numérique** : se demander si chaque traitement, chaque stockage, chaque calcul est vraiment utile, au lieu d'empiler données et puissance de calcul sans penser à leur coût environnemental. C'est aussi ce qui fait baisser la facture cloud."},
-  {id:"oral-dt", t:"Questions d'oral : comprendre le design thinking", k:"oral questions revision design thinking etapes iteratif divergence",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Qu'est-ce que le design thinking, en une phrase ?","Une méthode de résolution de problèmes qui part du **besoin réel de l'utilisateur·rice** et n'arrive à la solution qu'à la fin."],["Cite les cinq étapes.","Empathie, définition, idéation, prototypage, test."],["Pourquoi dit-on que la méthode n'est pas linéaire ?","Parce qu'on peut **revenir en arrière** à tout moment : un test peut renvoyer à la définition, une idée qui ne tient pas à l'idéation."],["Divergence et convergence : la différence ?","Diverger, c'est produire un maximum d'idées **sans juger**. Converger, c'est **trier, regrouper et choisir**."],["En quoi le design thinking réduit-il les risques d'un projet data ?","On valide le besoin et on teste tôt, avant d'investir du temps et des ressources cloud dans un tableau de bord ou un modèle que personne n'utiliserait."]]}
+  {id:"dt-risques", t:"Moins de risques, moins de gaspillage", k:"risques couts erreurs tester tot prototype rapide retrospective feedback loop gaspillage",
+   tab:[["Ce que fait la méthode","Ce que ça évite"],["Vérifier le besoin **dès le début**","découvrir après des semaines de travail que personne n'en voulait"],["Tester une **version rapide** avant de tout construire","investir gros sur une idée jamais essayée"],["Faire régulièrement le point sur ce qui a marché ou pas","répéter les mêmes erreurs"]],
+   why:"Pour un projet data, c'est très concret : un tableau de bord ou un modèle prend du temps et coûte en ressources cloud. Vérifier le besoin d'abord, c'est éviter de livrer un bel outil que personne n'ouvrira."},
+  {id:"dt-circulaire", t:"La version éco-responsable : le design thinking circulaire", k:"circulaire eco responsable economie circulaire 5 r reduire reparer reutiliser refabriquer upcycler recycler ellen macarthur ideo sobriete numerique",
+   lead:"Une variante qui ajoute une question : **comment faire durer la solution et consommer moins ?** Portée notamment par la fondation Ellen MacArthur et l'agence de design IDEO, elle s'appuie sur les « 5 R ».",
+   tab:[["Les 5 R","En clair"],["**Réduire**","consommer moins de ressources et d'énergie"],["**Réparer**","faire durer plutôt que remplacer"],["**Réutiliser**","donner une deuxième vie"],["**Refabriquer**","transformer en quelque chose de mieux (*upcycling*)"],["**Recycler**","récupérer la matière"]],
+   why:"En data, cela s'appelle la **sobriété numérique** : se demander si chaque donnée stockée et chaque calcul servent vraiment. Bonus : ça fait aussi baisser la facture cloud."}
  ]}
 ]},
 {g:"Cadrer, puis comprendre (empathie)", col:"blue", sections:[
  {id:"cadrer", ic:"compass", t:"Avant de commencer", cards:[
-  {id:"cadrage", t:"Cadrer le projet : concurrence, parties prenantes, kick-off", k:"cadrer cadrage concurrence parties prenantes stakeholders kick off reunion lancement objectifs enjeux contraintes indicateurs",
-   lead:"Avant les étapes, on pose le décor : les objectifs, les enjeux et les contraintes.",
-   tab:[["Action","Ce qu'elle apporte"],["**Analyser la concurrence**","voir ce qui existe déjà, ses forces et ses faiblesses ; poser de premières hypothèses"],["**Identifier les parties prenantes** (*stakeholders*)","les personnes touchées par le projet ou qui décident : leurs attentes, la vision de l'organisation, les utilisateur·rices visé·es, les **indicateurs de réussite**"],["**Organiser le kick-off**","la réunion de lancement : tout le monde au même niveau d'information, le projet démarre officiellement"]],
-   why:"Sans cadrage, on risque de bien résoudre le mauvais problème. Les parties prenantes disent notamment **comment on saura que le projet a réussi** : c'est ce qui permettra, à la fin, de juger le tableau de bord ou l'analyse."},
+  {id:"cadrage", t:"Cadrer le projet", k:"cadrer cadrage concurrence parties prenantes stakeholders kick off reunion lancement objectifs enjeux contraintes indicateurs",
+   lead:"Avant de foncer, on pose le décor : pourquoi ce projet, pour qui, avec quelles contraintes.",
+   tab:[["Action","Ce qu'on y gagne"],["**Regarder ce qui existe déjà**","ne pas réinventer la roue, repérer ce qui manque"],["**Lister les personnes concernées** (*stakeholders*)","savoir qui décide, qui utilisera la solution, et à quoi on verra que c'est réussi"],["**Faire une réunion de lancement** (*kick-off*)","tout le monde part avec les mêmes informations"]],
+   why:"Sans cadrage, on risque de très bien résoudre le mauvais problème. La question la plus utile : **comment saura-t-on que le projet a réussi ?** C'est elle qui permettra, à la fin, de juger ton tableau de bord."},
   {id:"cadrage-modele", comp:1, t:"Modèle : la fiche de cadrage", k:"modele fiche cadrage parties prenantes objectifs indicateurs contraintes",
    s:[["Fiche de cadrage, à recopier sur ton board", c`PROJET : …
-Problème de départ (en une phrase) : …
+Le problème, en une phrase : …
 
-PARTIES PRENANTES
+QUI EST CONCERNÉ
 - Qui décide : …
 - Qui utilisera la solution : …
 - Qui fournit les données : …
 
 OBJECTIF : …
-INDICATEUR DE RÉUSSITE (comment saura-t-on que c'est réussi ?) : …
-CONTRAINTES (délais, données disponibles, outils, RGPD) : …
-CE QUI EXISTE DÉJÀ (concurrence, outils actuels) : …`]],
-   tip:"Remplis-la avant l'atelier : elle te servira aussi d'introduction à l'oral."}
+COMMENT SAURA-T-ON QUE C'EST RÉUSSI : …
+CONTRAINTES (délai, données disponibles, outils, RGPD) : …
+CE QUI EXISTE DÉJÀ : …`]],
+   tip:"Remplie avant l'atelier, elle te sert aussi d'introduction à l'oral."}
  ]},
  {id:"recherche", ic:"search", t:"Étape 1 : l'empathie", cards:[
-  {id:"empathie", u:1, t:"L'empathie : se mettre à la place des utilisateur·rices", k:"empathie premiere etape utilisateurs comprendre qui sont ils problemes recolter informations",
-   ana:"Pour la brosse à dents : qui l'utilise ? Quel est le profil de la clientèle ? Quels problèmes rencontre-t-elle au quotidien ?",
-   lead:"La première étape, et la plus importante : comprendre **qui** sont les utilisateur·rices, ce qu'ils et elles aiment, ce qui les agace, et surtout **quels problèmes** ils et elles rencontrent.",
-   why:"Le but est de récolter un maximum d'informations fiables **sans présupposer la solution**. Tout le reste du projet s'appuie sur cette étape : un persona ou un problème mal compris ici fausse tout ce qui suit."},
-  {id:"quali-quanti", t:"Recherche qualitative et quantitative", k:"recherche qualitative quantitative entretiens observation immersion avis reseaux sociaux enquetes questionnaires analytics tests a b",
-   tab:[["","Qualitative","Quantitative"],["But","**comprendre en profondeur**","**mesurer**"],["Sur combien de personnes","peu","beaucoup"],["Techniques","entretiens individuels ; observation et immersion (voir la personne agir dans son contexte) ; analyse des retours du service client, des avis, des réseaux sociaux","enquêtes et questionnaires ; outils d'analytics (données d'usage) ; tests A/B (deux versions comparées sur deux groupes)"]],
-   why:"Les deux sont complémentaires. Le qualitatif fait émerger des **hypothèses** et des ressentis ; le quantitatif permet de les **valider ou de les invalider** sur un volume représentatif, et d'éviter de donner trop de poids à un témoignage isolé.",
-   tip:"En tant que data analyst, le quantitatif est ton terrain : les données d'usage peuvent confirmer (ou contredire) ce que disent les entretiens."}
+  {id:"empathie", u:1, t:"L'empathie : se mettre à la place de l'utilisateur", k:"empathie premiere etape utilisateurs comprendre qui sont ils problemes recolter informations",
+   ana:"Pour la brosse à dents : qui s'en sert ? Qu'est-ce qui l'agace le matin dans la salle de bains ?",
+   lead:"Première étape, et la plus importante : découvrir **qui sont les utilisateurs** et **ce qui les gêne vraiment**, sans supposer la réponse à l'avance.",
+   why:"Tout le reste repose dessus. Si on comprend mal l'utilisateur ici, le problème, les idées et la solution seront à côté."},
+  {id:"quali-quanti", t:"Écouter quelques personnes, ou mesurer sur beaucoup", k:"recherche qualitative quantitative entretiens observation immersion avis reseaux sociaux enquetes questionnaires analytics tests a b",
+   tab:[["","Qualitatif","Quantitatif"],["Le but","**comprendre** en profondeur","**mesurer**"],["Combien de personnes","peu","beaucoup"],["Les outils","entretiens, observation sur le terrain, lecture des avis clients","questionnaires, statistiques d'utilisation, tests A/B (comparer deux versions sur deux groupes)"]],
+   why:"Les deux se complètent. Les entretiens font naître des pistes ; les chiffres disent si elles concernent beaucoup de monde ou juste une personne.",
+   tip:"Le quantitatif, c'est ton terrain de data analyst : les données d'utilisation peuvent confirmer, ou contredire, ce que disent les gens."}
  ]},
  {id:"entretien", ic:"chat", t:"Mener un entretien", cards:[
-  {id:"entretien-regles", t:"Les règles d'un bon entretien", k:"entretien qualitatif regles echantillon script questions ouvertes relances verbal non verbal paraverbal binome notes enregistrement consentement",
-   tab:[["Règle","Comment"],["1. **Choisir les personnes**","un échantillon varié (âge, lieu, métier, aisance avec la technologie) pour représenter tout le public visé"],["2. **Préparer un script**","des **questions ouvertes**, et des relances pour faire développer"],["3. **Observer trois niveaux**","le **verbal** (ce qui est dit), le **non verbal** (gestes, visage), le **paraverbal** (ton, rythme, hésitations)"],["4. **Être deux si possible**","l'un mène, l'autre note. Seul·e : enregistrer, **avec le consentement** de la personne"]],
-   why:"Le non verbal et le paraverbal disent souvent ce que la personne n'ose pas dire : une hésitation avant « oui, c'est pratique » vaut une information."},
-  {id:"entretien-script", t:"Le déroulé d'un entretien, et son script", k:"structure entretien introduction echauffement coeur retrospective cloture duree script modele",
-   tab:[["Moment","Durée","Contenu"],["Introduction","5 min","se présenter, expliquer le but, demander le consentement"],["Échauffement","5 à 10 min","questions démographiques simples"],["Cœur de l'entretien","20 min","questions générales, puis précises"],["Rétrospective","5 à 10 min","synthèse, derniers retours"],["Clôture","5 min","remerciements"]],
-   s:[["Script d'entretien, à adapter", c`INTRODUCTION (5 min)
-Bonjour, je m'appelle … Je travaille sur … Je cherche à comprendre comment vous … ; il n'y a pas de bonne ou de mauvaise réponse.
-Est-ce que je peux prendre des notes (ou enregistrer) ?
+  {id:"entretien-regles", t:"Réussir un entretien", k:"entretien qualitatif regles echantillon script questions ouvertes relances verbal non verbal paraverbal binome notes enregistrement consentement",
+   tab:[["Règle","Comment"],["**Varier les profils**","âges, métiers, lieux, aisance avec le numérique différents"],["**Préparer ses questions**","des questions **ouvertes**, et des relances pour creuser"],["**Écouter au-delà des mots**","ce qui est dit, mais aussi les gestes, le ton, les hésitations"],["**Être deux si possible**","l'un pose les questions, l'autre note. Seul : enregistrer, **avec l'accord** de la personne"]],
+   why:"Les gens ne disent pas tout. Une hésitation avant « oui, c'est pratique » en dit souvent plus que la réponse elle-même. On parle de **verbal** (les mots), **non verbal** (le corps) et **paraverbal** (la voix : ton, rythme)."},
+  {id:"entretien-script", t:"Le déroulé d'un entretien", k:"structure entretien introduction echauffement coeur retrospective cloture duree script modele",
+   tab:[["Moment","Durée","Ce qu'on fait"],["Accueil","5 min","se présenter, expliquer le but, demander l'accord pour noter"],["Mise en confiance","5 à 10 min","des questions simples : métier, habitudes"],["Le cœur","20 min","du général au précis, faire raconter"],["Bilan","5 à 10 min","résumer, demander s'il manque quelque chose"],["Fin","5 min","remercier"]],
+   s:[["Trame d'entretien, à adapter", c`ACCUEIL (5 min)
+Bonjour, je m'appelle … Je cherche à comprendre comment vous … Il n'y a pas de bonne ou de mauvaise réponse.
+Est-ce que je peux prendre des notes ?
 
-ÉCHAUFFEMENT (5 à 10 min)
-- Que faites-vous dans la vie ? Où habitez-vous ?
+MISE EN CONFIANCE (5 à 10 min)
+- Que faites-vous dans la vie ?
 - À quelle fréquence … ?
 
-CŒUR (20 min) : du général au précis
+LE CŒUR (20 min)
 - Racontez-moi la dernière fois que vous avez …
-- Comment vous y êtes-vous pris·e ?
+- Comment vous y êtes-vous pris ?
 - Qu'est-ce qui a été le plus pénible ? Pourquoi ?
-- (relance) Pouvez-vous m'en dire plus ? / Qu'avez-vous fait ensuite ?
+- Relances : « C'est-à-dire ? » / « Et ensuite ? »
 
-RÉTROSPECTIVE (5 à 10 min)
-- Si vous deviez retenir une chose de tout ça ?
-- Y a-t-il quelque chose que je ne vous ai pas demandé ?
+BILAN (5 à 10 min)
+- Si vous ne deviez retenir qu'une chose ?
+- Y a-t-il une question que j'aurais dû vous poser ?
 
-CLÔTURE (5 min)
-Merci beaucoup pour votre temps.`]],
-   tip:"Les questions du script sont un **complément** pour démarrer : remplace les « … » par ton sujet."},
-  {id:"entretien-piege", t:"Le piège : orienter la personne", k:"piege orienter question fermee suggere reponse hotel vacances raconter",
-   tab:[["","Exemple"],["À éviter","« Avez-vous des problèmes pour trouver un bon hôtel pour vos vacances ? »"],["À préférer","« Pouvez-vous me raconter vos dernières vacances ? Comment avez-vous trouvé vos hôtels ? »"]],
-   why:"La première question **suggère déjà la réponse** : elle installe l'idée d'un problème. La seconde laisse la personne raconter son expérience réelle, ce qui peut révéler un problème auquel on n'avait pas pensé. Il faut accepter de se remettre en question : peut-être que le besoin qu'on imaginait n'existe pas.",
-   trap:"« Est-ce que vous aimeriez… ? » invite presque toujours un « oui » poli. Fais raconter des faits passés plutôt que des envies."}
+FIN
+Merci pour votre temps.`]],
+   tip:"La trame est un **complément** pour démarrer : remplace les « … » par ton sujet."},
+  {id:"entretien-piege", t:"Le piège : souffler la réponse", k:"piege orienter question fermee suggere reponse hotel vacances raconter",
+   tab:[["","Exemple"],["À éviter","« Avez-vous du mal à trouver un bon hôtel pour vos vacances ? »"],["Mieux","« Racontez-moi vos dernières vacances. Comment avez-vous choisi l'hôtel ? »"]],
+   why:"La première question met déjà l'idée d'un problème dans la tête de la personne. La seconde la laisse raconter ce qu'elle a vraiment vécu, et peut faire apparaître un problème auquel on n'avait pas pensé. Il faut accepter que le besoin imaginé au départ n'existe peut-être pas.",
+   trap:"« Est-ce que vous aimeriez… ? » obtient presque toujours un « oui » poli. Fais raconter ce qui s'est passé, pas ce qui pourrait plaire."}
  ]},
  {id:"synthese", ic:"users", t:"Le persona et la carte d'empathie", cards:[
-  {id:"persona", u:1, t:"Le persona : un personnage fictif, construit sur du réel", k:"persona personnage fictif type utilisateur objectifs motivations frustrations besoins contexte camille reference commune",
-   ana:"Camille, 34 ans, chargée de projet : veut organiser ses vacances vite et comparer les prix ; agacée par le nombre de sites à consulter ; utilise surtout son mobile, a peu de temps.",
-   lead:"Un **persona** représente un type d'utilisateur·rice. On le construit en regroupant les caractéristiques observées pendant la recherche ; on peut en avoir plusieurs, aux besoins distincts.",
+  {id:"persona", u:1, t:"Le persona : un utilisateur type, inventé à partir du réel", k:"persona personnage fictif type utilisateur objectifs motivations frustrations besoins contexte camille reference commune",
+   ana:"Camille, 34 ans, cheffe de projet : elle veut organiser ses vacances vite et comparer les prix, mais elle en a assez de jongler entre dix sites. Elle fait tout sur son téléphone, entre deux réunions.",
+   lead:"Un **persona** est un personnage inventé qui résume un type d'utilisateur. Il est construit à partir de ce qu'on a appris pendant les entretiens. On peut en avoir plusieurs si les besoins sont très différents.",
    s:[["Fiche persona, à recopier sur ton board", c`PERSONA : [prénom], [âge] ans, [métier]   (photo)
 
-INFOS : lieu de vie, situation, aisance avec le numérique…
+QUI IL EST : lieu de vie, situation, aisance avec le numérique…
 
-OBJECTIFS / MOTIVATIONS
-- …
-- …
-
-FRUSTRATIONS / POINTS DE DOULEUR
-- …
+CE QU'IL VEUT
 - …
 
-BESOINS
+CE QUI L'AGACE
 - …
 
-CONTEXTE (où, quand, avec quel outil)
-- …`],["L'exemple du cours, rempli", c`PERSONA : Camille, 34 ans, chargée de projet
+CE DONT IL A BESOIN
+- …
 
-OBJECTIFS
+DANS QUEL CONTEXTE (où, quand, avec quoi)
+- …`],["L'exemple Camille, rempli", c`PERSONA : Camille, 34 ans, cheffe de projet
+
+CE QU'ELLE VEUT
 - organiser ses vacances vite
-- comparer facilement les prix
+- comparer les prix facilement
 
-FRUSTRATIONS
+CE QUI L'AGACE
 - trop de sites à consulter
-- informations dispersées
+- des informations éparpillées
 
-BESOINS
-- un point d'entrée unique
+CE DONT ELLE A BESOIN
+- un seul endroit pour tout voir
 - une vue claire et rapide
 
 CONTEXTE
-- utilise surtout son mobile
-- a peu de temps libre`]],
-   why:"Le persona est la **référence commune** de tout le monde sur le projet, et la boussole quand on avance seul·e : il rappelle, à chaque décision, **pour qui** on travaille et **dans quel contexte**. Le nom et la photo le rendent concret.",
-   trap:"Un persona inventé au bureau, sans entretiens ni données, n'est qu'un cliché. Il doit venir de la recherche."},
-  {id:"carte-empathie", u:1, fig:"carte", t:"La carte d'empathie : says, thinks, does, feels", k:"carte empathie empathy map says thinks does feels dit pense fait ressent quadrant",
-   tab:[["Case","Ce qu'on y note","Exemple"],["**SAYS** (dit)","les phrases marquantes de l'entretien","« je ne trouve jamais un bon site pour planifier mes vacances »"],["**THINKS** (pense)","ce que la personne pense sans forcément le dire","« c'est pénible, je perds mon temps »"],["**DOES** (fait)","ses actions concrètes","ouvre plusieurs onglets pour comparer les prix"],["**FEELS** (ressent)","son état émotionnel","perdue, agacée, mais curieuse"]],
+- surtout sur son téléphone
+- peu de temps libre`]],
+   why:"Le persona met tout le monde d'accord sur **pour qui on travaille**. Quand on hésite entre deux choix, on se demande : « qu'est-ce qui aiderait Camille ? ». Un prénom et une photo le rendent vivant, donc plus facile à garder en tête.",
+   trap:"Un persona inventé au bureau, sans entretiens ni données, n'est qu'un cliché."},
+  {id:"carte-empathie", u:1, fig:"carte", t:"La carte d'empathie : ce qu'il dit, pense, fait, ressent", k:"carte empathie empathy map says thinks does feels dit pense fait ressent quadrant",
+   tab:[["Case","Ce qu'on y met","Exemple"],["**Dit** (*says*)","ses phrases marquantes","« je ne trouve jamais un bon site pour mes vacances »"],["**Pense** (*thinks*)","ce qu'il pense sans le dire","« je perds mon temps »"],["**Fait** (*does*)","ce qu'il fait vraiment","ouvre dix onglets pour comparer les prix"],["**Ressent** (*feels*)","ses émotions","agacé, perdu, mais curieux"]],
    s:[["Carte d'empathie, à recopier sur ton board", c`PERSONA : …
 
-SAYS (ce qu'il/elle dit) :
+DIT :
 - « … »
 
-THINKS (ce qu'il/elle pense) :
+PENSE :
 - …
 
-DOES (ce qu'il/elle fait) :
+FAIT :
 - …
 
-FEELS (ce qu'il/elle ressent) :
+RESSENT :
 - …`]],
-   why:"La carte résume en un coup d'œil ce qu'on sait d'un type d'utilisateur·rice. Elle sert deux fois : pendant l'empathie pour ranger les observations, et pendant la définition pour voir l'ensemble des problèmes vécus. Les écarts entre ce que la personne **dit** et ce qu'elle **fait** sont souvent les plus intéressants."},
-  {id:"oral-empathie", t:"Questions d'oral : cadrer et comprendre", k:"oral questions revision empathie entretien persona carte",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Que fait-on avant de lancer les étapes ?","On cadre : analyse de la **concurrence**, identification des **parties prenantes** (attentes, indicateurs de réussite), **réunion de lancement** (kick-off)."],["Qualitatif ou quantitatif : la différence, et pourquoi les deux ?","Le qualitatif comprend en profondeur sur peu de personnes (entretiens, observation) et fait naître des hypothèses. Le quantitatif mesure sur beaucoup (enquêtes, analytics, tests A/B) et les **valide ou les invalide**."],["Quels sont les trois niveaux à observer en entretien ?","Le **verbal** (ce qui est dit), le **non verbal** (gestes, visage), le **paraverbal** (ton, rythme, hésitations)."],["Pourquoi « Avez-vous des problèmes pour trouver un hôtel ? » est-elle une mauvaise question ?","Elle **suggère la réponse**. Mieux vaut faire raconter : « Comment avez-vous trouvé vos hôtels la dernière fois ? »"],["Qu'est-ce qu'un persona, et à quoi sert-il ?","Un personnage **fictif construit sur des données réelles**, qui représente un type d'utilisateur·rice. C'est la référence commune pour se rappeler pour qui l'on travaille."],["Que contiennent les quatre cases de la carte d'empathie ?","Ce que la personne **dit**, **pense**, **fait** et **ressent**."]]}
+   why:"La carte range en quatre cases tout ce qu'on sait d'un utilisateur. Les cases les plus intéressantes à comparer : ce qu'il **dit** et ce qu'il **fait**. Quand les deux ne collent pas, il y a souvent un vrai problème caché."}
  ]}
 ]},
 {g:"Définir le problème", col:"orange", sections:[
  {id:"analyser", ic:"filter", t:"Étape 2 : la définition", cards:[
-  {id:"definition", u:1, t:"La définition : du vrac à un problème clair", k:"definition deuxieme etape analyser synthetiser formuler probleme questions",
-   lead:"On analyse et on synthétise ce qu'on a appris, pour **formuler clairement le problème** à résoudre. La méthode n'étant pas linéaire, on revient ici sur l'empathie pour approfondir.",
-   tab:[["Les questions qui guident l'étape"],["Quel problème essaie-t-on de résoudre ?"],["Comment savoir si c'est un vrai problème ?"],["Pourquoi est-il important de le résoudre ?"],["Qui sont les utilisateur·rices, quelles sont leurs motivations ?"],["Comment saura-t-on que le problème est résolu ?"]],
-   why:"La dernière question est la plus utile pour un projet data : elle fixe **l'indicateur** qui dira si ton analyse ou ton tableau de bord a rempli son rôle."},
+  {id:"definition", u:1, t:"La définition : trouver le vrai problème", k:"definition deuxieme etape analyser synthetiser formuler probleme questions",
+   lead:"On fait le tri dans tout ce qu'on a appris pour arriver à **un problème clair**, en une phrase. Si on manque d'informations, on retourne interroger des utilisateurs.",
+   tab:[["Les questions à se poser"],["Quel problème essaie-t-on vraiment de résoudre ?"],["Est-ce un vrai problème, vécu par de vraies personnes ?"],["Pourquoi est-ce important de le résoudre ?"],["Pour qui ? Qu'est-ce qui le motive ?"],["À quoi verra-t-on qu'il est résolu ?"]],
+   why:"La dernière question est la plus utile en data : elle donne **l'indicateur** qui dira si ton analyse ou ton tableau de bord a servi à quelque chose."},
   {id:"cjm", t:"Le parcours client (Customer Journey Map)", k:"customer journey map cjm parcours client etapes points de contact emotions friction chronologique",
-   lead:"La **Customer Journey Map** cartographie toutes les interactions d'un persona avec le produit ou le service, **étape par étape, dans l'ordre**.",
-   tab:[["Pour chaque étape, on note","Exemple (Camille prépare ses vacances)"],["les **points de contact**","comparateur sur mobile, site de l'hôtel, e-mail de confirmation"],["les **émotions**","curieuse au début, agacée en comparant"],["les **points de friction**","les prix diffèrent d'un site à l'autre"]],
+   lead:"On suit le persona **étape par étape**, du début à la fin de son expérience, pour voir **où ça coince**.",
+   tab:[["À chaque étape, on note","Exemple : Camille prépare ses vacances"],["où il est, avec quel outil","un comparateur sur son téléphone, le site de l'hôtel, l'e-mail de confirmation"],["ce qu'il ressent","curieuse au début, agacée ensuite"],["ce qui le bloque","le même hôtel n'a pas le même prix d'un site à l'autre"]],
    s:[["Parcours client, à recopier sur ton board", c`PERSONA : …
 
-ÉTAPE 1 : …        | point de contact : …  | émotion : …  | friction : …
-ÉTAPE 2 : …        | point de contact : …  | émotion : …  | friction : …
-ÉTAPE 3 : …        | point de contact : …  | émotion : …  | friction : …
-ÉTAPE 4 : …        | point de contact : …  | émotion : …  | friction : …
+ÉTAPE 1 : …   | où / avec quoi : …   | ressent : …   | ce qui bloque : …
+ÉTAPE 2 : …   | où / avec quoi : …   | ressent : …   | ce qui bloque : …
+ÉTAPE 3 : …   | où / avec quoi : …   | ressent : …   | ce qui bloque : …
+ÉTAPE 4 : …   | où / avec quoi : …   | ressent : …   | ce qui bloque : …
 
-LE MOMENT OÙ ÇA COINCE LE PLUS : …`]],
-   why:"C'est le meilleur moyen de repérer **où, précisément, ça coince**. Dans ton atelier, c'est le « persona's journey » : les étapes que traverse ton persona face au problème.",
-   tip:"L'exemple Camille et le modèle sont des **compléments** pour t'aider à démarrer."},
-  {id:"cinq-pourquoi", u:1, fig:"pourquoi", t:"Les 5 pourquoi : remonter à la cause racine", k:"5 pourquoi cinq toyota sakichi cause racine symptome panier abandonne paiement compression images",
+LE MOMENT LE PLUS PÉNIBLE : …`]],
+   why:"On repère précisément l'étape où l'expérience se dégrade : c'est là qu'il faut agir. Dans ton atelier, c'est le « persona's journey ».",
+   tip:"L'exemple Camille et le modèle sont des **compléments**."},
+  {id:"cinq-pourquoi", u:1, fig:"pourquoi", t:"Les 5 pourquoi : remonter à la vraie cause", k:"5 pourquoi cinq toyota sakichi cause racine symptome panier abandonne paiement compression images",
    ana:"Un médecin ne soigne pas la fièvre : il cherche ce qui la provoque.",
-   lead:"Inventée par Sakichi Toyoda (fondateur de Toyota) : on se demande « **pourquoi ?** » cinq fois de suite, pour remonter à la **cause racine** au lieu de s'arrêter au symptôme visible.",
+   lead:"Devant un problème, on demande **« pourquoi ? »**, puis encore **« pourquoi ? »** à la réponse, et ainsi de suite, jusqu'à la **cause racine**. La méthode vient de chez Toyota.",
    s:[["Les 5 pourquoi, à recopier", c`PROBLÈME : …
 Pourquoi ? …
 Pourquoi ? …
 Pourquoi ? …
 Pourquoi ? …
 CAUSE RACINE : …`]],
-   why:"Traiter le symptôme (« les gens abandonnent leur panier ») mène à des solutions à côté (une relance par e-mail). Remonter à la cause (« aucune étape ne compresse les images ») donne la vraie action à mener. Cinq n'est pas un chiffre magique : on s'arrête quand la réponse devient une cause sur laquelle on peut agir."}
+   why:"S'arrêter au symptôme (« les clients abandonnent leur panier ») mène à une fausse solution (leur envoyer un e-mail de relance). Remonter à la cause (« les images ne sont jamais compressées ») donne la vraie action. Le chiffre 5 n'est pas une règle : on s'arrête quand on tient une cause sur laquelle on peut agir."}
  ]},
- {id:"formuler", ic:"pencil", t:"Formuler le problème", cards:[
-  {id:"enonce", t:"L'énoncé de problème : centré sur l'utilisateur·rice, sans solution", k:"enonce probleme problem statement formulation centre utilisateur jamais solution",
-   lead:"Après l'analyse, on écrit un **énoncé de problème** (*problem statement*) : une description claire de ce qu'on cherche à résoudre. C'est le point de départ de l'idéation.",
-   tab:[["Règle","Exemple"],["centré sur l'utilisateur·rice","« Camille perd du temps à comparer des prix dispersés »"],["**sans jamais suggérer la solution**","pas « il faut une appli de comparaison »"]],
-   why:"Un énoncé qui contient déjà la solution ferme l'idéation avant qu'elle commence : on ne cherchera plus qu'à construire cette solution-là, peut-être la mauvaise.",
-   trap:"Un bon énoncé de problème **ne contient jamais la solution**. C'est l'un des quatre points clés du cours."},
-  {id:"hmw", t:"« Comment pourrions-nous… ? » (How Might We)", k:"how might we hmw comment pourrions nous question ouverte formulation train billet",
-   s:[["La structure", c`Comment pourrions-nous [action] pour [utilisateur·rice] afin de [résultat souhaité] ?`],["L'exemple du cours", c`Comment pourrions-nous aider nos utilisateur·rices à changer leur billet de train de façon simple et rapide ?`]],
-   tab:[["Mot","Pourquoi il compte"],["**Comment**","sous-entend qu'une solution existe : ça donne confiance"],["**pourrions**","autorise à explorer sans s'engager tout de suite sur la faisabilité"],["**nous**","rappelle que la réponse se construira à plusieurs"]],
-   why:"On reformule le problème en **question ouverte** : elle appelle des idées au lieu d'une seule réponse. C'est exactement ce qu'on écrit dans la zone « Définition » de ton board."},
-  {id:"user-story", t:"La user story : rôle, besoin, bénéfice", k:"user story en tant que je veux afin de role besoin benefice agile backlog voyageur",
-   s:[["La structure", c`En tant que [rôle], je veux [action] afin de [bénéfice].`],["L'exemple du cours", c`En tant que voyageur·se indécis·e, je veux pouvoir changer mes billets de train, afin de gagner en flexibilité et d'adapter mes dates facilement.`]],
-   tab:[["Partie","Question"],["**En tant que** [rôle]","pour qui ?"],["**je veux** [action]","quel besoin ?"],["**afin de** [bénéfice]","pour quel résultat ?"]],
-   why:"La user story décrit un besoin **du point de vue de l'utilisateur·rice final·e**. Elle est aussi très utilisée en gestion de projet **Agile**, pour remplir le **backlog** : la liste ordonnée des tâches du projet.",
-   tip:"Pour un projet data : « En tant que responsable des ventes, je veux voir le chiffre d'affaires par région chaque lundi, afin de réagir avant la fin du mois. » Cet exemple est un complément."},
-  {id:"oral-definir", t:"Questions d'oral : définir le problème", k:"oral questions revision definition 5 pourquoi hmw user story enonce",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["À quoi sert la Customer Journey Map ?","À suivre le persona **étape par étape** (points de contact, émotions, frictions) pour repérer **où ça coince**."],["Explique la méthode des 5 pourquoi avec un exemple.","On demande « pourquoi ? » plusieurs fois pour remonter du symptôme à la **cause racine**. Panier abandonné → paiement qui échoue → page trop lente → images trop lourdes → pas compressées → **aucune étape de compression prévue**."],["Quelle est la règle d'or d'un énoncé de problème ?","Centré sur l'utilisateur·rice, il **ne contient jamais la solution**."],["Donne la structure d'un « Comment pourrions-nous… ? » et explique un des mots.","« Comment pourrions-nous [action] pour [utilisateur·rice] afin de [résultat] ? ». « Pourrions » autorise à explorer sans s'engager sur la faisabilité (ou « nous » : la réponse sera collective)."],["Donne la structure d'une user story et dis où on l'utilise aussi.","« En tant que [rôle], je veux [action] afin de [bénéfice] ». On l'utilise aussi en Agile, pour alimenter le **backlog**."]]}
+ {id:"formuler", ic:"pencil", t:"Écrire le problème", cards:[
+  {id:"enonce", t:"L'énoncé du problème : jamais de solution dedans", k:"enonce probleme problem statement formulation centre utilisateur jamais solution",
+   lead:"Une fois le problème trouvé, on l'écrit en une phrase claire, **centrée sur l'utilisateur**. C'est le point de départ de la recherche d'idées.",
+   tab:[["","Exemple"],["Bien","« Camille perd du temps à comparer des prix éparpillés sur plusieurs sites. »"],["Pas bien","« Il faut créer une appli de comparaison. »"]],
+   why:"Si la phrase contient déjà la solution, on ne cherchera plus d'autres idées : on construira celle-là, même si ce n'est pas la meilleure.",
+   trap:"**Un énoncé de problème ne contient jamais la solution.**"},
+  {id:"hmw", t:"« Comment pourrions-nous… ? »", k:"how might we hmw comment pourrions nous question ouverte formulation train billet",
+   s:[["La phrase à compléter", c`Comment pourrions-nous [action] pour [utilisateur] afin de [résultat] ?`],["Exemple", c`Comment pourrions-nous aider nos clients à changer leur billet de train simplement et rapidement ?`]],
+   tab:[["Mot","Ce qu'il apporte"],["**Comment**","on part du principe qu'une solution existe"],["**pourrions**","on a le droit d'explorer, sans promettre que ce sera faisable"],["**nous**","on cherchera ensemble"]],
+   why:"On transforme le problème en **question ouverte** : elle appelle plusieurs idées au lieu d'une seule réponse. En anglais, on dit *How Might We* (HMW). C'est la phrase à écrire dans la zone « Définition » de ton board."},
+  {id:"user-story", t:"La user story : qui, quoi, pourquoi", k:"user story en tant que je veux afin de role besoin benefice agile backlog voyageur",
+   s:[["La phrase à compléter", c`En tant que [qui], je veux [quoi] afin de [pourquoi].`],["Exemple", c`En tant que voyageur indécis, je veux pouvoir changer mon billet de train, afin de modifier mes dates facilement.`]],
+   tab:[["Morceau","La question"],["**En tant que…**","pour qui ?"],["**je veux…**","quel besoin ?"],["**afin de…**","pour obtenir quoi ?"]],
+   why:"Une user story décrit un besoin **vu par l'utilisateur**, en une phrase. On la retrouve beaucoup dans les méthodes **Agile**, où elles forment le **backlog** : la liste des choses à faire, par ordre d'importance.",
+   tip:"Version data (complément) : « En tant que responsable des ventes, je veux voir le chiffre d'affaires par région chaque lundi, afin de réagir avant la fin du mois. »"}
  ]}
 ]},
 {g:"Trouver des idées", col:"pink", sections:[
  {id:"ideation", ic:"bolt", t:"Étape 3 : l'idéation", cards:[
-  {id:"ideation-principe", u:1, t:"L'idéation : beaucoup d'idées, puis les meilleures", k:"ideation generer idees intelligence collective divergence convergence quantite qualite",
-   lead:"On cherche à **générer le plus d'idées possible** pour résoudre le problème défini, en s'appuyant sur l'**intelligence collective** : plusieurs cerveaux et plusieurs points de vue valent mieux qu'un.",
-   tab:[["Temps","Ce qu'on fait","La règle"],["1. **Divergence**","produire un maximum d'idées","**la quantité prime** ; on ne juge pas, on ne filtre pas"],["2. **Convergence**","regrouper, évaluer la faisabilité, choisir","on garde la ou les idées qui apportent le plus de valeur"]],
-   why:"L'objectif final est de retenir **l'idée qui apporte le plus de valeur**, pour la prototyper ensuite. Mais pour qu'elle existe, il faut d'abord en avoir beaucoup : les premières idées sont souvent les plus évidentes, pas les meilleures."}
+  {id:"ideation-principe", u:1, t:"L'idéation : beaucoup d'idées d'abord, le tri ensuite", k:"ideation generer idees intelligence collective divergence convergence quantite qualite",
+   lead:"On cherche **le plus d'idées possible** pour répondre au « Comment pourrions-nous… ? », à plusieurs. Puis on trie.",
+   tab:[["Temps","Ce qu'on fait","La règle"],["1. **Chercher** (diverger)","sortir un maximum d'idées","la quantité d'abord ; on ne critique rien"],["2. **Choisir** (converger)","regrouper, comparer, voter","on garde celles qui apportent le plus"]],
+   why:"Les premières idées sont souvent les plus évidentes, rarement les meilleures. Il faut en avoir beaucoup pour que les bonnes apparaissent, et plusieurs cerveaux en trouvent plus qu'un seul."}
  ]},
- {id:"diverger", ic:"loop", t:"Diverger", cards:[
-  {id:"brainstorming", t:"Le brainstorming et ses règles d'or", k:"brainstorming facilitateur regles limite temps 45 minutes participants icebreaker brise glace idees folles jugement critique",
-   lead:"L'atelier le plus connu : chacun·e dit tout ce qui lui passe par la tête. Un point essentiel : un·e **facilitateur·rice** pose le cadre, énonce le problème, anime, relance, tempère et reste neutre.",
-   tab:[["Règle d'or","Pourquoi"],["Limiter le temps (**45 minutes maximum**)","garder l'énergie et le rythme"],["**8 à 10 participant·es** aux profils variés","des points de vue différents"],["Commencer par un **icebreaker** (brise-glace)","détendre l'ambiance"],["**Encourager les idées folles**","c'est souvent de là que vient l'innovation"],["**Interdire tout jugement** pendant la divergence","une critique fait taire tout le monde"]],
-   trap:"Dire « ça ne marchera jamais » pendant la divergence, c'est mélanger les deux temps. On trie **après**."},
-  {id:"brainwriting", t:"Le brainwriting, et sa version 6-3-5", k:"brainwriting 6 3 5 ecrire idees silencieux jugement monopoliser parole feuille",
-   lead:"Une variante **silencieuse** du brainstorming : on écrit ses idées au lieu de les dire.",
-   tab:[["Version 6-3-5",""],["**6** personnes","qui écrivent chacune…"],["**3** idées","en…"],["**5** minutes","puis passent leur feuille au voisin, qui rebondit sur les idées déjà écrites"]],
-   why:"Écrire évite la peur du jugement et empêche quelques personnes de **monopoliser la parole**. Les plus discrets produisent autant que les autres."},
+ {id:"diverger", ic:"loop", t:"Chercher des idées", cards:[
+  {id:"brainstorming", t:"Le brainstorming et ses règles", k:"brainstorming facilitateur regles limite temps 45 minutes participants icebreaker brise glace idees folles jugement critique",
+   lead:"Tout le monde lance ses idées à voix haute. Une personne, l'**animateur** (ou *facilitateur*), explique le problème, distribue la parole, relance et veille aux règles.",
+   tab:[["Règle","Pourquoi"],["**45 minutes maximum**","après, l'énergie retombe"],["**8 à 10 personnes**, aux profils variés","des points de vue différents"],["Commencer par un **brise-glace**","détendre l'ambiance"],["**Accueillir les idées folles**","c'est souvent d'elles que vient l'innovation"],["**Aucune critique**","une seule remarque négative suffit à faire taire tout le monde"]],
+   trap:"« Ça ne marchera jamais » pendant qu'on cherche, c'est mélanger les deux temps. On trie **après**."},
+  {id:"brainwriting", t:"Le brainwriting : écrire plutôt que parler (6-3-5)", k:"brainwriting 6 3 5 ecrire idees silencieux jugement monopoliser parole feuille",
+   lead:"Même principe que le brainstorming, mais **par écrit et en silence**. La version la plus connue s'appelle **6-3-5** : 6 personnes écrivent chacune 3 idées en 5 minutes, puis passent leur feuille au voisin, qui s'en inspire pour en écrire 3 nouvelles.",
+   why:"À l'écrit, personne ne coupe la parole et personne n'a peur du regard des autres. Les plus discrets produisent autant que les plus bavards."},
   {id:"crazy-8", t:"Le Crazy 8", k:"crazy 8 huit idees minutes feuille pliee croquis ecrans numerique",
-   lead:"Très utilisé pour le numérique : sur une feuille **pliée en 8 cases**, chacun·e dessine **8 idées (ou écrans) en 8 minutes**, une minute par case. On présente ensuite ses croquis au groupe.",
-   why:"La contrainte de temps empêche de s'attarder sur la première idée : le but est la **quantité**, pas la beauté du dessin."},
-  {id:"mind-map", t:"La carte mentale (mind mapping)", k:"mind mapping carte mentale arborescence ramifications organiser hierarchiser idees",
-   lead:"Un outil visuel : le problème au centre, et tout autour une arborescence de ramifications qui s'y rattachent.",
-   s:[["Une carte mentale en texte, à reproduire sur ton board", c`                [ PROBLÈME AU CENTRE ]
-              /            |             \
-       thème 1          thème 2          thème 3
-       /    \            |   \              |
-   idée   idée        idée  idée          idée`]],
-   why:"Pratique pour **organiser et hiérarchiser** les idées : on voit ce qui se rattache à quoi.",
+   lead:"Une feuille pliée en **8 cases**, **8 minutes** : une idée dessinée par case, une minute chacune. Puis chacun présente ses croquis.",
+   why:"Le chrono empêche de rester bloqué sur la première idée. Personne ne juge les dessins : un croquis à main levée suffit."},
+  {id:"mind-map", t:"La carte mentale", k:"mind mapping carte mentale arborescence ramifications organiser hierarchiser idees",
+   lead:"Le problème au centre, et des branches tout autour : des thèmes, puis des idées rattachées à chaque thème.",
+   s:[["Une carte mentale en texte, à reproduire sur ton board", c`                [ LE PROBLÈME ]
+              /        |        \
+        thème 1     thème 2     thème 3
+        /    \         |           |
+     idée   idée     idée        idée`]],
+   why:"On voit d'un coup d'œil comment les idées se regroupent, et quels thèmes sont encore vides.",
    tip:"Le schéma texte est un complément : sur Miro ou FigJam, on la dessine directement."}
  ]},
- {id:"converger", ic:"target", t:"Converger", cards:[
+ {id:"converger", ic:"target", t:"Choisir", cards:[
   {id:"vote-gommettes", t:"Le vote par gommettes", k:"vote gommettes post it dot voting choisir idees regrouper fusionner",
-   lead:"On commence par **regrouper** les idées (en fusionnant celles qui se ressemblent). Puis chaque participant·e reçoit quelques votes (2 ou 3 gommettes) à placer sur ses idées préférées : les plus votées remontent.",
-   why:"Simple et rapide, le vote fait émerger un choix collectif sans longs débats. Regrouper d'abord évite que deux idées proches se partagent les voix.",
-   tip:"Dans ton atelier : **3 votes chacun·e**, soit 6 gommettes pour le binôme, pour faire ressortir un **top 3**."},
-  {id:"quatre-categories", t:"La méthode des 4 catégories", k:"4 categories rationnel plus grand nombre prefere audacieux classer idees",
-   tab:[["Catégorie","On y met l'idée…"],["**La plus rationnelle**","la plus raisonnable"],["**Celle qui plaira au plus grand nombre**","la plus populaire"],["**La préférée**","le coup de cœur personnel"],["**La plus audacieuse**","la plus risquée, la plus originale"]],
-   why:"On garde **une ou deux idées par catégorie**. Cela évite de ne retenir que des idées sages : la catégorie « audacieuse » protège une piste originale qu'un simple vote aurait éliminée."},
-  {id:"oral-idees", t:"Questions d'oral : trouver des idées", k:"oral questions revision ideation brainstorming brainwriting crazy 8 vote",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Quelles sont les deux phases de l'idéation ?","La **divergence** (un maximum d'idées, sans juger) puis la **convergence** (trier, regrouper, choisir)."],["Cite trois règles d'un brainstorming.","Limiter le temps (45 min max), 8 à 10 participant·es varié·es, commencer par un icebreaker, encourager les idées folles, **interdire toute critique** pendant la divergence (au choix)."],["Que veut dire 6-3-5 ?","**6** personnes écrivent **3** idées en **5** minutes, puis passent leur feuille pour rebondir sur les idées des autres."],["Qu'est-ce que le Crazy 8 ?","**8 idées en 8 minutes** sur une feuille pliée en 8, une minute par case."],["Comment converger ?","Regrouper les idées proches, puis **voter avec des gommettes**, ou classer avec la **méthode des 4 catégories** (rationnelle, populaire, préférée, audacieuse)."]]}
+   lead:"On regroupe d'abord les idées qui se ressemblent. Puis chacun reçoit 2 ou 3 gommettes à coller sur ses idées préférées. Les plus votées gagnent.",
+   why:"Rapide, simple, et tout le monde a la même voix. Regrouper avant de voter évite que deux idées presque identiques se partagent les votes.",
+   tip:"Dans ton atelier : **3 gommettes chacun** (6 pour le binôme) pour garder un **top 3**."},
+  {id:"quatre-categories", t:"Les 4 catégories", k:"4 categories rationnel plus grand nombre prefere audacieux classer idees",
+   lead:"Autre façon de choisir : on range les idées dans quatre cases, puis on en garde une ou deux par case.",
+   tab:[["Case","On y met l'idée…"],["**La plus raisonnable**","la plus simple à réaliser"],["**La plus populaire**","celle qui plaira au plus grand nombre"],["**La préférée**","le coup de cœur"],["**La plus audacieuse**","la plus originale, la plus risquée"]],
+   why:"Un vote simple élimine souvent les idées originales. La case « audacieuse » garde au moins une piste surprenante."}
  ]}
 ]},
 {g:"Prototyper et tester", col:"green", sections:[
  {id:"proto", ic:"tool", t:"Étapes 4 et 5", cards:[
-  {id:"prototype", t:"Le prototype : commencer en basse fidélité", k:"prototype prototypage basse fidelite croquis papier maquette grossiere iterations",
-   lead:"Une fois une idée choisie, on en construit un **prototype** : une version simplifiée de la solution. On commence volontairement en **basse fidélité** (un croquis papier, une maquette grossière).",
-   why:"Un prototype basse fidélité se construit **vite** et coûte **peu** : on peut le tester tôt et le jeter sans regret s'il ne convient pas. Il garde l'attention sur le fonctionnement plutôt que sur les détails ; la fidélité augmente au fil des itérations.",
-   tip:"Pour un projet data, une maquette de tableau de bord dessinée à la main (quels graphiques, quels filtres) est un prototype basse fidélité. Cet exemple est un complément."},
-  {id:"test", t:"Le test : confronter le prototype aux utilisateur·rices", k:"test scenarios penser a voix haute public cible friction retours experience globale boucle amelioration",
-   tab:[["Étape du test","Pourquoi"],["Vérifier que la personne fait partie du **public cible**","ses retours doivent compter"],["Définir **un ou deux scénarios précis**","un prototype n'a jamais toutes les fonctionnalités"],["Lui demander de **penser à voix haute**","repérer les points de friction au moment où ils arrivent"],["Finir par l'**expérience globale**","ce qu'elle a aimé, pas aimé"]],
-   why:"Les retours servent à corriger, puis on **revient aux étapes précédentes** (définition, idéation, prototypage) pour améliorer la solution : c'est la boucle d'amélioration continue. La démarche ressemble à celle de l'empathie, avec un prototype en plus."},
-  {id:"oral-proto", t:"Questions d'oral : prototyper et tester", k:"oral questions revision prototype basse fidelite test voix haute",
-   lead:"Réponds à voix haute, puis ouvre la réponse.",
-   qa:[["Pourquoi commencer par un prototype basse fidélité ?","Il se construit **vite et pour pas cher** : on le teste tôt et on peut le jeter sans regret."],["Que demande-t-on à la personne pendant un test ?","De **penser à voix haute** en utilisant le prototype, sur un ou deux scénarios précis."],["Que fait-on des retours de test ?","On corrige et on **revient aux étapes précédentes** : c'est la boucle d'amélioration continue."]]}
+  {id:"prototype", t:"Le prototype : une version rapide et pas chère", k:"prototype prototypage basse fidelite croquis papier maquette grossiere iterations",
+   lead:"On fabrique une **version simplifiée** de l'idée choisie : un croquis, une maquette en papier. On parle de **basse fidélité** : ça ne ressemble pas encore au produit fini, et c'est voulu.",
+   why:"Une maquette en papier se fait en une heure et se jette sans regret. On peut donc la montrer très tôt à des utilisateurs, avant d'avoir investi des semaines. On la rend plus précise au fil des essais.",
+   tip:"En data (complément) : dessiner à la main le futur tableau de bord (quels graphiques, quels filtres) et le montrer à son utilisateur avant d'ouvrir Power BI."},
+  {id:"test", t:"Le test : faire essayer", k:"test scenarios penser a voix haute public cible friction retours experience globale boucle amelioration",
+   tab:[["Étape","Pourquoi"],["Choisir une personne du **public visé**","ses réactions comptent vraiment"],["Lui donner **une ou deux missions précises**","le prototype ne sait pas tout faire"],["Lui demander de **penser à voix haute**","on entend les blocages au moment où ils arrivent"],["Finir par son **avis général**","ce qu'elle a aimé, ce qui l'a gênée"]],
+   why:"Avec ces retours, on corrige, puis on **revient aux étapes d'avant** : redéfinir, chercher d'autres idées, refaire un prototype. C'est la boucle d'amélioration du design thinking."}
  ]}
 ]},
 {g:"L'atelier en binôme", col:"amberl", sections:[
  {id:"atelier", ic:"users", t:"L'atelier du projet Wild Data Hub", cards:[
-  {id:"atelier-deroule", t:"Le déroulé : un sujet le matin, l'autre l'après-midi", k:"atelier binome projet wild data hub matin apres midi roles facilitateur regard exterieur",
-   lead:"Chacun·e mène son propre projet, sur son propre sujet. L'atelier est le **seul moment à deux** : le matin sur le sujet de l'un·e, l'après-midi sur le sujet de l'autre. Les rôles s'inversent.",
-   tab:[["Rôle","Ce que la personne fait"],["**Celle ou celui dont c'est le projet**","anime l'atelier, en **facilitateur·rice** : présente le contexte, pose le cadre de chaque étape, relance, remplit le board"],["**L'autre**","est le **regard extérieur** : pose des questions pour faire préciser le besoin, propose des idées au brainstorming, participe au vote"]],
-   why:"Le regard extérieur voit ce que la personne qui porte le projet ne voit plus, à force d'avoir le nez dans son sujet. C'est aussi pour ça que l'atelier se fait à deux alors que le projet est individuel."},
+  {id:"atelier-deroule", t:"Le déroulé : ton sujet le matin, celui de ton binôme l'après-midi", k:"atelier binome projet wild data hub matin apres midi roles facilitateur regard exterieur",
+   lead:"Chacun mène son propre projet. L'atelier est le seul moment à deux : le matin sur un sujet, l'après-midi sur l'autre, et on échange les rôles.",
+   tab:[["Rôle","Ce qu'il fait"],["**Celui dont c'est le projet**","anime : présente son sujet, explique chaque étape, relance, remplit le board"],["**L'autre**","apporte un **regard extérieur** : pose des questions naïves, propose des idées, vote"]],
+   why:"Quand on a le nez dans son sujet, on ne voit plus l'évidence. Le binôme sert à ça : poser les questions qu'on ne se pose plus."},
   {id:"atelier-board", t:"Le board : ce que chaque zone doit contenir", k:"board miro figjam stage empathie definition ideation persona parcours comment pourrions nous brainstormer voter gommettes top 3",
-   lead:"Un board partagé (Miro ou FigJam) **par projet**, en trois zones :",
-   tab:[["Zone","À produire"],["**Stage 1 : Empathie**","le **persona** (nom, infos démographiques, points de vue et craintes, besoins et objectifs) et son **parcours** face au problème (*persona's journey*)"],["**Stage 2 : Définition**","le **problème**, formulé en « Comment pourrions-nous… ? »"],["**Stage 3 : Idéation**","un **brainstorming** de solutions, puis un **vote** : 3 gommettes chacun·e (6 pour le binôme) pour un **top 3**. En cas d'égalité, la personne dont c'est le projet tranche"]],
-   s:[["Check-list du board, à cocher avant de partir", c`STAGE 1 : EMPATHIE
-[ ] persona : nom, âge, métier, infos démographiques
-[ ] persona : points de vue et craintes
-[ ] persona : besoins et objectifs
-[ ] parcours du persona face au problème (étapes, frictions)
+   lead:"Un board (Miro ou FigJam) **par projet**, en trois zones.",
+   tab:[["Zone","À produire"],["**1. Empathie**","le **persona** (qui il est, ses craintes, ses besoins, ses objectifs) et son **parcours** face au problème"],["**2. Définition**","le problème, en « **Comment pourrions-nous… ?** »"],["**3. Idéation**","un **brainstorming**, puis un **vote** (3 gommettes chacun) pour garder un **top 3**. En cas d'égalité, celui dont c'est le projet tranche"]],
+   s:[["Check-list du board, à cocher avant de partir", c`1. EMPATHIE
+[ ] persona : prénom, âge, métier, situation
+[ ] persona : ce qui l'inquiète
+[ ] persona : ce dont il a besoin, ce qu'il veut
+[ ] son parcours face au problème (étapes, blocages)
 
-STAGE 2 : DÉFINITION
+2. DÉFINITION
 [ ] « Comment pourrions-nous … pour … afin de … ? »
-[ ] (au besoin) une ou deux autres formulations
 
-STAGE 3 : IDÉATION
+3. IDÉATION
 [ ] brainstorming : beaucoup d'idées, sans juger
-[ ] vote : 3 gommettes chacun·e (6 pour le binôme)
-[ ] top 3 des idées retenues (égalité : le ou la porteur·se du projet tranche)`]],
-   why:"Chacun·e repart avec son board : il est le **point de départ de tout le projet**. Il dit pour qui tu travailles (le persona), quel problème tu traites (le « Comment pourrions-nous… ? ») et quelle piste de solution tu vas explorer avec tes données (le top 3).",
-   tip:"La check-list est un complément construit à partir des consignes du cours."},
-  {id:"dt-retenir", t:"Ce qu'il faut retenir", k:"retenir points cles recapitulatif design thinking",
-   tab:[["Les quatre points clés"],["Le design thinking part **toujours de l'utilisateur·rice**, jamais de la solution."],["C'est un processus **itératif** : les allers-retours entre étapes sont normaux."],["L'idéation alterne **divergence** (produire sans juger) et **convergence** (trier, choisir)."],["Un bon énoncé de problème **ne contient jamais la solution**."]],
-   tip:"Ces quatre phrases font une très bonne conclusion d'oral sur la méthode."}
+[ ] vote : 3 gommettes chacun
+[ ] top 3 des idées retenues`]],
+   why:"Tu repars avec ton board, et il sert de base à tout ton projet : **pour qui** tu travailles (le persona), **quel problème** tu traites (la question), et **quelle piste** tu vas explorer avec tes données (le top 3).",
+   tip:"La check-list est un complément construit à partir des consignes de l'atelier."},
+  {id:"dt-retenir", t:"Les quatre idées à retenir", k:"retenir points cles recapitulatif design thinking",
+   tab:[["À retenir"],["On part **toujours de l'utilisateur**, jamais de la solution."],["Les **retours en arrière** entre les étapes sont normaux."],["Pour trouver des idées : d'abord **chercher sans juger**, ensuite **trier**."],["Un problème bien posé **ne contient jamais la solution**."]],
+   tip:"Ces quatre phrases font une bonne conclusion pour présenter la méthode à l'oral."}
  ]}
 ]}
 ];
@@ -965,7 +947,7 @@ const FIGS = {
 
   /* Les 5 pourquoi */
   pourquoi: () => {
-    const L = ["Les utilisateur·rices abandonnent leur panier", "Le paiement échoue souvent", "La page met trop de temps à charger", "Les images sont trop lourdes", "Elles ne sont pas compressées", "Aucune étape de compression n'est prévue"];
+    const L = ["Les clients abandonnent leur panier", "Le paiement échoue souvent", "La page met trop de temps à charger", "Les images sont trop lourdes", "Elles ne sont pas compressées", "Aucune étape de compression n'est prévue"];
     let h = DEFS;
     L.forEach((t, i) => {
       const y = 6 + i * 50, last = i === 5, first = i === 0;

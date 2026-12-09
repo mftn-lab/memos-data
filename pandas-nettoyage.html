@@ -243,7 +243,8 @@ mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-sha
 .mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
 .mcol>.card{margin-bottom:0}
 .card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.card h3>a{flex:0 1 auto}
+.card h3>a{flex:1 1 calc(100% - 80px);min-width:0}
+.card h3>.comp{order:10}
 .fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
 .card:hover .fav,.fav:focus-visible{opacity:1}
 .fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
@@ -449,7 +450,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   <div class="wrap">
     <div>
       <h1>Pandas : nettoyer et préparer ses données</h1>
-      <p class="sub">Charger, inspecter, nettoyer, transformer, analyser&nbsp;: la méthode du cours, appliquée au vrai Titanic.</p>
+      <p class="sub">Charger, inspecter, nettoyer, transformer, analyser&nbsp;: la méthode pas à pas, appliquée au vrai Titanic.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero" aria-hidden="true">
@@ -505,7 +506,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"lambda": [["python.html", "lambda", "La fonction lambda", "Python"]], "apply": [["python.html", "creer-fonction", "Créer et appeler une fonction", "Python"]], "str-split": [["python.html", "split-join", "Découper et recoller : split / join", "Python"]], "str-base": [["python.html", "methodes-chaine", "Les méthodes à connaître", "Python"]], "filtre-plusieurs": [["python.html", "and-or-not", "Combiner des conditions : and, or, not", "Python"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"]], "map-replace": [["python.html", "creer-dict", "Créer et lire un dictionnaire", "Python"], ["ml.html", "map-binaire", "Deux valeurs : map ou factorize", "Machine Learning"]], "trier": [["python.html", "trier-liste", "Trier : sorted ou sort", "Python"], ["sql.html", "order-by", "Trier le résultat : ORDER BY", "SQL"]], "doublons-compter": [["python.html", "set-doublons", "Enlever les doublons, compter les valeurs différentes", "Python"], ["sql.html", "distinct", "Supprimer les doublons du résultat : DISTINCT", "SQL"]], "types": [["python.html", "types-base", "Créer une variable et connaître son type", "Python"], ["sql.html", "types", "Les types de données", "SQL"]], "astype": [["python.html", "convertir", "Convertir un type", "Python"]], "importer": [["python.html", "importer", "Importer : les quatre formes", "Python"], ["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "lire": [["git.html", "notebook-local", "Ses notebooks en local", "Git & VS Code"], ["git.html", "chemins", "Chemin absolu, chemin relatif", "Git & VS Code"], ["cloud.html", "gcs-challenge", "Challenge : nettoyer avec pandas, envoyer dans clean/", "Cloud & data"]], "to-csv": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "remplir-groupe": [["ml.html", "manquants-ml", "Plus aucune case vide avant le modèle", "Machine Learning"]], "dropna": [["ml.html", "manquants-ml", "Plus aucune case vide avant le modèle", "Machine Learning"], ["sql.html", "null-agregats", "NULL dans les calculs : compter, moyenner, diviser", "SQL"]], "get-dummies": [["ml.html", "get-dummies", "Trois valeurs ou plus : get_dummies", "Machine Learning"]], "drop-colonnes": [["ml.html", "choisir-x", "Garder les colonnes qui décrivent, pas celles qui identifient", "Machine Learning"]], "regarder-colonne": [["ml.html", "equilibre", "Regarder l'équilibre des classes : quand une classe est rare, l'accuracy ment", "Machine Learning"]], "groupby": [["ml.html", "kmeans-decrire", "Le vrai travail : dire qui sont les groupes", "Machine Learning"], ["sql.html", "group-by", "Regrouper : GROUP BY", "SQL"]], "remplir-mediane": [["ml.html", "simple-imputer", "SimpleImputer : remplir les cases vides avec une valeur apprise", "Machine Learning"]], "agg": [["sql.html", "agregats", "Résumer une colonne : COUNT, SUM, AVG, MIN, MAX", "SQL"]], "merge": [["sql.html", "inner-join", "INNER JOIN : seulement ce qui correspond", "SQL"]], "merge-ou-concat": [["sql.html", "full-join", "FULL OUTER JOIN : tout, des deux côtés", "SQL"]], "filtre": [["sql.html", "where-base", "WHERE et les opérateurs", "SQL"]], "vides-compter": [["sql.html", "is-null", "Les valeurs absentes : IS NULL", "SQL"]], "cut": [["sql.html", "case-when", "CASE WHEN : des tranches qui viennent du métier", "SQL"]], "pivot": [["sql.html", "pivot", "L'agrégat conditionnel : un tableau croisé en SQL", "SQL"]], "remplir-choisir": [["cloud.html", "gcs-challenge", "Challenge : nettoyer avec pandas, envoyer dans clean/", "Cloud & data"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"lambda": [["python.html", "lambda", "La fonction lambda", "Python"]], "apply": [["python.html", "creer-fonction", "Créer et appeler une fonction", "Python"]], "str-split": [["python.html", "split-join", "Découper et recoller : split / join", "Python"]], "str-base": [["python.html", "methodes-chaine", "Les méthodes à connaître", "Python"]], "filtre-plusieurs": [["python.html", "and-or-not", "Combiner des conditions : and, or, not", "Python"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"]], "map-replace": [["python.html", "creer-dict", "Créer et lire un dictionnaire", "Python"], ["ml.html", "map-binaire", "Deux valeurs : map ou factorize", "Machine Learning"]], "trier": [["python.html", "trier-liste", "Trier : sorted ou sort", "Python"], ["sql.html", "order-by", "Trier le résultat : ORDER BY", "SQL"]], "doublons-compter": [["python.html", "set-doublons", "Enlever les doublons, compter les valeurs différentes", "Python"], ["sql.html", "distinct", "Supprimer les doublons du résultat : DISTINCT", "SQL"]], "types": [["python.html", "types-base", "Créer une variable et connaître son type", "Python"], ["sql.html", "types", "Les types de données", "SQL"]], "astype": [["python.html", "convertir", "Convertir un type", "Python"]], "importer": [["python.html", "importer", "Importer : les quatre formes", "Python"], ["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "lire": [["git.html", "notebook-local", "Ses notebooks en local", "Git & VS Code"], ["git.html", "chemins", "Chemin absolu, chemin relatif", "Git & VS Code"], ["cloud.html", "gcs-challenge", "Challenge : nettoyer avec pandas, déposer dans clean/", "Cloud & data"]], "to-csv": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "remplir-groupe": [["ml.html", "manquants-ml", "Plus aucune case vide avant le modèle", "Machine Learning"]], "dropna": [["ml.html", "manquants-ml", "Plus aucune case vide avant le modèle", "Machine Learning"], ["sql.html", "null-agregats", "NULL dans les calculs : compter, moyenner, diviser", "SQL"]], "get-dummies": [["ml.html", "get-dummies", "Trois valeurs ou plus : get_dummies", "Machine Learning"]], "drop-colonnes": [["ml.html", "choisir-x", "Garder les colonnes qui décrivent, pas celles qui identifient", "Machine Learning"]], "regarder-colonne": [["ml.html", "equilibre", "Regarder l'équilibre des classes : quand une classe est rare, l'accuracy ment", "Machine Learning"]], "groupby": [["ml.html", "kmeans-decrire", "Le vrai travail : dire qui sont les groupes", "Machine Learning"], ["sql.html", "group-by", "Regrouper : GROUP BY", "SQL"]], "remplir-mediane": [["ml.html", "simple-imputer", "SimpleImputer : remplir les cases vides avec une valeur apprise", "Machine Learning"]], "agg": [["sql.html", "agregats", "Résumer une colonne : COUNT, SUM, AVG, MIN, MAX", "SQL"]], "merge": [["sql.html", "inner-join", "INNER JOIN : seulement ce qui correspond", "SQL"]], "merge-ou-concat": [["sql.html", "full-join", "FULL OUTER JOIN : tout, des deux côtés", "SQL"]], "filtre": [["sql.html", "where-base", "WHERE et les opérateurs", "SQL"]], "vides-compter": [["sql.html", "is-null", "Les valeurs absentes : IS NULL", "SQL"]], "cut": [["sql.html", "case-when", "CASE WHEN : des tranches qui viennent du métier", "SQL"]], "pivot": [["sql.html", "pivot", "L'agrégat conditionnel : un tableau croisé en SQL", "SQL"]], "remplir-choisir": [["cloud.html", "gcs-challenge", "Challenge : nettoyer avec pandas, déposer dans clean/", "Cloud & data"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -546,7 +547,7 @@ import numpy as np`]],
         "valeurs différentes": df.nunique(),
         "exemples": df.apply(lambda col: ", ".join(col.dropna().astype(str).unique()[:3])),
     })`],["L'utiliser", c`resume(df)`],["Les colonnes les plus vides en premier", c`resume(df).sort_values("% vides", ascending=False)`],["Si une colonne contient des listes : remplacer seulement cette ligne", c`        "valeurs différentes": df.astype(str).nunique(),`]],
-   why:"Chaque ligne reprend une méthode du cours (`dtypes`, `isna().sum()`, `nunique()`…), calculée pour toutes les colonnes à la fois. `pd.DataFrame({...})` les range côte à côte, comme un dictionnaire dont chaque clé devient une colonne.",
+   why:"Chaque ligne reprend une méthode de base (`dtypes`, `isna().sum()`, `nunique()`…), calculée pour toutes les colonnes à la fois. `pd.DataFrame({...})` les range côte à côte, comme un dictionnaire dont chaque clé devient une colonne.",
    trap:"Erreur `TypeError: unhashable type: 'list'` ? Au moins une colonne contient des listes dans ses cellules, par exemple `[\"Email\", \"Mot de passe\"]` (fréquent après un `json_normalize` ou une API). Pour compter les valeurs différentes, `nunique()` doit pouvoir comparer les cellules, et une liste ne se compare pas ainsi. `astype(str)` transforme chaque cellule en texte avant de compter : remplace seulement la ligne « valeurs différentes » (dernier bloc ci-dessus). Pour repérer la ou les colonnes fautives (`True` = elle contient des listes) : `df.map(lambda x: isinstance(x, list)).any()`."},
   {id:"check-depart", t:"Les 6 réflexes à l'ouverture d'un fichier", lead:"À lancer chaque fois que tu découvres un nouveau tableau.", k:"explorer check depart head shape dtypes info describe isna apercu taille",
    s:[["Les 5 premières lignes", c`df.head()`],["Le nombre de lignes et de colonnes", c`df.shape`],["Le type de chaque colonne", c`df.dtypes`],["Résumé : types et nombre de cases remplies", c`df.info()`],["Statistiques des colonnes de nombres", c`df.describe()`],["Le nombre de cases vides par colonne", c`df.isna().sum()`]],
@@ -646,13 +647,13 @@ df[condition]`],["Un intervalle, bornes comprises", c`df[df["Age"].between(25, 3
   {id:"remplir-choisir", t:"Choisir comment remplir", lead:"Une question par colonne : que veut dire ce vide ?", k:"remplir strategie choix mediane moyenne mode valeur fixe",
    tab:[["Le vide veut dire…","On remplace par","Exemple"],["« rien » (pas de remise)","`0`","une remise, un bonus"],["« on ne sait pas » (texte)","`\"Inconnu\"`","une ville, un port"],["un nombre oublié","la médiane","un âge, un prix"],["une catégorie oubliée","la valeur la plus fréquente","le port d'embarquement"]],
    why:"Il n'existe pas une bonne méthode pour tout le tableau : on décide colonne par colonne.",
-   tip:"L'exemple du live code « pourboires » : les tables sans pourboire sont supprimées (`dropna(subset=[\"tip\"])`), car on ne peut pas inventer ce qu'on analyse. Les cases vides de `smoker` deviennent « Inconnu », car la table compte quand même."},
+   tip:"Exemple des pourboires : les tables sans pourboire sont supprimées (`dropna(subset=[\"tip\"])`), car on ne peut pas inventer ce qu'on analyse. Les cases vides de `smoker` deviennent « Inconnu », car la table compte quand même."},
   {id:"remplir-fixe", t:"Remplir avec une valeur fixe", k:"fillna remplir valeur fixe zero inconnu texte",
    s:[["Par 0", c`df["Remise"] = df["Remise"].fillna(0)`],["Par « Inconnu »", c`df["Embarked"] = df["Embarked"].fillna("Inconnu")`]],
    why:"Avec « Inconnu », on n'invente rien : on écrit qu'on ne sait pas, et la ligne reste dans les calculs."},
   {id:"remplir-mediane", t:"Remplir un nombre : la médiane", k:"fillna mediane moyenne median mean nombre age",
    s:[["Par la médiane (le choix par défaut)", c`df["Age"] = df["Age"].fillna(df["Age"].median())`],["Par la moyenne (seulement sans valeurs extrêmes)", c`df["Age"] = df["Age"].fillna(df["Age"].mean())`]],
-   why:"La moyenne se laisse tirer par les valeurs extrêmes. Dans le cours, une commande à 3 500 € fait monter la moyenne à 539 € ; la médiane (la valeur du milieu) reste à 92 €."},
+   why:"La moyenne se laisse tirer par les valeurs extrêmes. Exemple : dans une boutique, une seule commande à 3 500 € fait monter la moyenne à 539 € ; la médiane (la valeur du milieu) reste à 92 €."},
   {id:"remplir-mode", t:"Remplir une catégorie : la valeur la plus fréquente", k:"fillna mode valeur plus frequente categorie texte",
    s:[["Trouver la valeur la plus fréquente", c`mode = df["Embarked"].mode()[0]`],["Remplir avec", c`df["Embarked"] = df["Embarked"].fillna(mode)`]],
    why:"`mode()` renvoie une liste, car plusieurs valeurs peuvent être à égalité. `[0]` prend la première."},
@@ -680,9 +681,9 @@ borne_haute = Q3 + 1.5 * IQR`],["Afficher les lignes signalées", c`df[(df["Fare
    why:"Q1 et Q3 encadrent la moitié centrale des données : c'est la boîte, sa largeur s'appelle l'IQR. Au-delà d'une fois et demie cette largeur, une valeur est jugée trop loin des autres.",
    trap:"La méthode signale, c'est toi qui décides. Sur le Titanic, beaucoup de billets de 1re classe sont signalés : ce sont de vrais prix, pas des erreurs."},
   {id:"outliers-decider", t:"Décider quoi faire", lead:"Trois options : on en choisit une selon le cas.", k:"outlier corriger plafonner clip supprimer loc garder decider",
-   s:[["On connaît la bonne valeur : on corrige (exemple du cours, la boutique)", c`df.loc[df["Commande"] == "C08", "Montant_HT"] = 350.0`],["On ne la connaît pas : on ramène aux bornes, sans supprimer de ligne", c`df["Fare"] = df["Fare"].clip(lower=borne_basse, upper=borne_haute)`],["On supprime les lignes hors bornes", c`df = df[(df["Fare"] >= borne_basse) & (df["Fare"] <= borne_haute)]`]],
+   s:[["On connaît la bonne valeur : on corrige (exemple de la boutique)", c`df.loc[df["Commande"] == "C08", "Montant_HT"] = 350.0`],["On ne la connaît pas : on ramène aux bornes, sans supprimer de ligne", c`df["Fare"] = df["Fare"].clip(lower=borne_basse, upper=borne_haute)`],["On supprime les lignes hors bornes", c`df = df[(df["Fare"] >= borne_basse) & (df["Fare"] <= borne_haute)]`]],
    why:"Erreur ou vraie valeur ? On regarde le contexte, et souvent on demande au métier. Une vraie valeur extrême (la directrice, un billet de luxe) se garde.",
-   trap:"Pour corriger une case, c'est toujours `df.loc[condition, colonne] = valeur`. Vu en live code : `df[(df[\"tip\"] == 50).sum()] = 5` crée une nouvelle colonne au lieu de corriger le pourboire. Et pense à recalculer les colonnes qui en dépendent (le pourcentage de pourboire)."},
+   trap:"Pour corriger une case, c'est toujours `df.loc[condition, colonne] = valeur`. Erreur fréquente : `df[(df[\"tip\"] == 50).sum()] = 5` crée une nouvelle colonne au lieu de corriger le pourboire. Et pense à recalculer les colonnes qui en dépendent (le pourcentage de pourboire)."},
   {id:"boxplot", t:"Voir les outliers en graphique", k:"boxplot boite moustaches graphique plot box",
    s:[["La boîte à moustaches", c`df["Fare"].plot.box()`]],
    tip:"Les points isolés au-delà des moustaches sont les valeurs signalées par la méthode IQR."}
@@ -717,7 +718,7 @@ borne_haute = Q3 + 1.5 * IQR`],["Afficher les lignes signalées", c`df[(df["Fare
  ]},
  {id:"calculer", ic:"calc", t:"Calculer : colonnes, apply, lambda", cards:[
   {id:"colonne-calculee", t:"Créer une colonne calculée", k:"nouvelle colonne calcul creer ajouter operation",
-   s:[["La taille de la famille à bord (+1 pour le passager lui-même)", c`df["Famille"] = df["SibSp"] + df["Parch"] + 1`],["Exemple du cours : le montant TTC", c`df["Montant_TTC"] = df["Montant_HT"] * 1.20`]],
+   s:[["La taille de la famille à bord (+1 pour le passager lui-même)", c`df["Famille"] = df["SibSp"] + df["Parch"] + 1`],["Exemple : le montant TTC", c`df["Montant_TTC"] = df["Montant_HT"] * 1.20`]],
    tip:"Le calcul se fait sur toutes les lignes d'un coup, sans boucle. Pour un calcul simple entre colonnes, pas besoin d'`apply`."},
   {id:"apply", t:"Appliquer sa propre fonction (apply)", k:"apply fonction def chaque valeur if ambiguous",
    s:[["La fonction", c`def tranche_age(age):
@@ -730,7 +731,7 @@ borne_haute = Q3 + 1.5 * IQR`],["Afficher les lignes signalées", c`df[(df["Fare
   {id:"lambda", t:"La même chose en une ligne (lambda)", k:"lambda fonction courte une ligne apply x",
    s:[["Enfant / Adulte en une ligne", c`df["Statut"] = df["Age"].apply(lambda x: "Enfant" if x < 18 else "Adulte")`],["Arrondir chaque prix", c`df["Fare"].apply(lambda x: round(x, 2))`]],
    why:"`lambda x:` remplace `def nom(x):`. `x` reçoit chaque valeur de la colonne, l'une après l'autre.",
-   trap:"Vu en live code : `df[\"Montant_HT\"].apply(lambda x: ...)` sans `df[\"Panier\"] =` devant. Le résultat s'affiche puis disparaît : il faut toujours ranger le résultat."},
+   trap:"Erreur fréquente : `df[\"Montant_HT\"].apply(lambda x: ...)` sans `df[\"Panier\"] =` devant. Le résultat s'affiche puis disparaît : il faut toujours ranger le résultat."},
   {id:"apply-axis1", t:"Utiliser plusieurs colonnes à la fois", k:"apply axis=1 ligne plusieurs colonnes lambda",
    s:[["Signaler les enfants de 3e classe", c`df["Alerte"] = df.apply(lambda ligne: "Enfant 3e" if ligne["Pclass"] == 3 and ligne["Age"] < 18 else "OK", axis=1)`]],
    why:"Avec `axis=1`, la fonction reçoit une ligne entière : on lit chaque colonne avec `ligne[\"...\"]`.",
@@ -757,7 +758,7 @@ borne_haute = Q3 + 1.5 * IQR`],["Afficher les lignes signalées", c`df[(df["Fare
    why:"Chaque date est lue avec son format exact : pandas ne devine rien. `errors=\"coerce\"` met une case vide quand la date n'a pas le bon format, et `fillna` la remplace par la lecture avec l'autre format.",
    tip:"S'il reste des cases vides à la fin, un troisième format traîne (par exemple « 3 janvier 2024 ») : ajoute un `d3`, puis `d1.fillna(d2).fillna(d3)`."},
   {id:"dt", t:"Extraire le mois, l'année, le jour", k:"date dt month year day mois annee jour day_name semaine extraire filtrer groupby",
-   s:[["Le mois (1 à 12)", c`df["mois"] = df["date_event"].dt.month`],["L'année", c`df["annee"] = df["date_event"].dt.year`],["Le jour du mois", c`df["jour"] = df["date_event"].dt.day`],["Le nom du jour (en anglais : Monday…)", c`df["nom_du_jour"] = df["date_event"].dt.day_name()`],["Garder seulement les événements de juin", c`df[df["date_event"].dt.month == 6]`],["Exemple du live code : le total d'heures par jour", c`df_sessions.groupby("Jour")["Duree_h"].sum().sort_values(ascending=False)`]],
+   s:[["Le mois (1 à 12)", c`df["mois"] = df["date_event"].dt.month`],["L'année", c`df["annee"] = df["date_event"].dt.year`],["Le jour du mois", c`df["jour"] = df["date_event"].dt.day`],["Le nom du jour (en anglais : Monday…)", c`df["nom_du_jour"] = df["date_event"].dt.day_name()`],["Garder seulement les événements de juin", c`df[df["date_event"].dt.month == 6]`],["Exemple : le total d'heures par jour", c`df_sessions.groupby("Jour")["Duree_h"].sum().sort_values(ascending=False)`]],
    why:"`.dt` donne accès aux morceaux d'une date, comme `.str` pour le texte. Une fois le mois ou le jour extrait, on peut filtrer ou grouper dessus."},
   {id:"strptime", t:"Une date seule : strptime et strftime", lead:"En Python pur, sans pandas, avec le module datetime.", k:"strptime strftime datetime module texte date format parse convertir chaine",
    s:[["Importer", c`from datetime import datetime, timedelta`],["Texte → date : strptime", c`date1 = datetime.strptime("15/06/2024", "%d/%m/%Y")`],["Date → texte mis en forme : strftime", c`date1.strftime("%d/%m/%Y")`],["Avec l'heure", c`event = datetime.strptime("2024-06-15 21:30", "%Y-%m-%d %H:%M")`]],
@@ -843,8 +844,8 @@ print(resultat.pvalue)`]],
  {id:"reflexes", ic:"check", t:"Bons réflexes", cards:[
   {id:"bons-reflexes", t:"Ce qui évite les erreurs", k:"reflexes pieges conseils verifier notebook redemarrer justifier",
    tab:[["Réflexe","Comment"],["Ranger le résultat","`df = df.methode(...)`, sinon il s'affiche puis disparaît"],["Regarder avant de supprimer","afficher les lignes concernées, puis décider"],["Vérifier après chaque étape","`df.shape`, `df.isna().sum()`, `df.head()`"],["Notebook bizarre ?","Redémarrer, puis Exécuter tout"],["Avant un modèle","plus aucune case vide, que des nombres"],["Justifier ses choix","chaque suppression ou remplissage s'explique en une phrase"]],
-   why:"Même code, chiffres faux : dans le cours, sans nettoyage, l'Électronique affiche 3 820 € au lieu de 670 €. C'est le nettoyage qui rend les résultats vrais."},
-  {id:"entretien", t:"Pandas, pour quoi faire ?", lead:"La réponse d'entretien du cours.", k:"entretien pourquoi pandas limites ram sql gros volumes",
+   why:"Même code, chiffres faux : sans nettoyage, l'Électronique de la boutique affiche 3 820 € au lieu de 670 €. C'est le nettoyage qui rend les résultats vrais."},
+  {id:"entretien", t:"Pandas, pour quoi faire ?", lead:"Une réponse toute prête pour un entretien.", k:"entretien pourquoi pandas limites ram sql gros volumes",
    tip:"« J'utilise pandas pour explorer, nettoyer et analyser des données, et préparer des jeux de données pour des modèles. Pour de très gros volumes, je passerais sur SQL. »"}
  ]}
 ]}
@@ -1119,14 +1120,6 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -1565,6 +1558,14 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 }
 </script>
 <script>/*SON*/

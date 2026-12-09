@@ -27,7 +27,6 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 - une étiquette sur chaque bloc (Python, Git Bash, Notebook…) pour savoir où taper la commande ;
 - des encadrés **Pourquoi ?**, **Astuce** et **Piège**, et des liens **Voir aussi** entre les fiches qui se répondent ;
 - une **étoile** pour mettre une fiche en favori, et une **pastille** de couleur (vert, orange, rouge) pour noter où l'on en est ; un drapeau ⚑ marque l'endroit où l'on s'est arrêté, et une réglette résume la progression ;
-- des fiches **Questions d'oral**, réponses repliées, dans les mémos Cloud & data et Gestion de projet ;
 - des mémos **PDF** à télécharger, en version courte (le code, les astuces, les pièges) ou complète (avec les « Pourquoi »), pour tout le mémo ou une seule partie ;
 - Machine Learning : des cartes **Comprendre** (l'idée en mots simples, une image, un schéma, le vocabulaire) ; chaque schéma s'agrandit d'un clic ;
 - un mode clair et sombre, lisible sur téléphone.

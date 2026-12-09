@@ -249,7 +249,8 @@ mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-sha
 .mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
 .mcol>.card{margin-bottom:0}
 .card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.card h3>a{flex:0 1 auto}
+.card h3>a{flex:1 1 calc(100% - 80px);min-width:0}
+.card h3>.comp{order:10}
 .fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
 .card:hover .fav,.fav:focus-visible{opacity:1}
 .fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
@@ -639,7 +640,7 @@ pip install -r requirements.txt`]],
   {id:"ouvrir-terminal", t:"Le bon terminal : Git Bash", k:"terminal ouvrir git bash windows powershell mingw64 invite",
    tab:[["","Sous Windows"],["L'application","Git Bash (menu Démarrer, ou dans VS Code)"],["Le shell","bash"],["L'invite","contient `MINGW64` et se termine par `$`"]],
    s:[["Vérifier que Git est installé", c`git --version`]],
-   why:"Git Bash comprend les commandes Unix (`ls`, `pwd`, `rm`…) utilisées dans tout le cours et dans la plupart des tutoriels. PowerShell et l'invite de commandes ne parlent pas la même langue.",
+   why:"Git Bash comprend les commandes Unix (`ls`, `pwd`, `rm`…) utilisées dans ce mémo et dans la plupart des tutoriels. PowerShell et l'invite de commandes ne parlent pas la même langue.",
    trap:"Sous Windows, si ton invite affiche `PS C:\\Users\\…`, tu es dans PowerShell : change de terminal avec le petit v à côté du + du panneau Terminal.",
    tip:"Après toute installation, ferme et rouvre le terminal : il ne voit pas ce qui a été installé depuis son ouverture."},
   {id:"installer-git", t:"Installer Git sous Windows : les options qui comptent", k:"installer git windows gitforwindows installation options vim vscode editeur credential manager",
@@ -779,7 +780,7 @@ print(os.getcwd())`],["Lire un fichier depuis la racine du projet", c`df = pd.re
    tab:[["Geste","Comment"],["Poser un point d'arrêt","un clic dans la marge, à gauche du numéro de ligne : un point rouge apparaît"],["Lancer en mode débogage","F5 (ou Run and Debug → « Python File »)"],["Avancer d'une ligne","F10 (Step Over)"],["Entrer dans une fonction","F11 (Step Into)"],["Sortir de la fonction","Shift + F11 (Step Out)"],["Arrêter","Shift + F5"]],
    why:"Le programme s'arrête où tu veux, et le panneau de gauche montre toutes les variables à cet instant. Avec des `print`, on relance à chaque fois et on ne voit qu'une variable à la fois.",
    tip:"Vérifie que l'extension **Python Debugger** de Microsoft est installée."},
-  {id:"moyenne-cassee", t:"L'exemple du cours : le script qui ment", k:"moyenne cassee bug debug exemple notes 13.6",
+  {id:"moyenne-cassee", t:"Exemple : le script qui ment", k:"moyenne cassee bug debug exemple notes 13.6",
    s:[["src/moyenne_cassee.py", c`def calculer_moyenne(notes):
     total = 0
     for note in notes[:-1]:
@@ -1123,7 +1124,7 @@ git pull`],["2. Supprimer la branche sur l'ordinateur", c`git branch -d ma-branc
  {id:"messages", ic:"chat", t:"Les messages fréquents", cards:[
   {id:"messages-git", t:"Ce que Git veut dire", k:"messages erreurs not a git repository rejected fetch first ahead behind nothing to commit crlf",
    tab:[["Message","Ce que ça veut dire → quoi faire"],["`not a git repository`","tu n'es pas dans le dossier du projet → `cd`"],["`rejected ... fetch first`","GitHub a des commits que tu n'as pas → `git pull` puis `git push`"],["`'origin' does not appear to be a git repository`","le `remote add` a échoué → `git remote -v`"],["`nothing to commit, working tree clean`","tout est déjà enregistré"],["`LF will be replaced by CRLF`","simple information sur les fins de ligne Windows"],["`Your branch is ahead of 'origin/main'`","tu as des commits non envoyés → `git push`"],["`Your branch is behind`","GitHub a des nouveautés → `git pull`"],["`no changes added to commit`","des fichiers modifiés pas encore ajoutés → `git add`"],["`nothing added to commit but untracked files present`","seulement de nouveaux fichiers, jamais ajoutés → `git add`"],["`Please tell me who you are`","nom et e-mail pas configurés → `git config --global`"]]},
-  {id:"cinq-reflexes", t:"Les cinq réflexes du cours", k:"reflexes regles status branche gitignore diff staged pull",
+  {id:"cinq-reflexes", t:"Les cinq réflexes à garder", k:"reflexes regles status branche gitignore diff staged pull",
    tab:[["#","Réflexe"],["1","`git status` avant et après chaque commande"],["2","vérifier sa branche avant de commiter"],["3","écrire le `.gitignore` avant le premier `add`"],["4","relire avec `git diff --staged` ce qui va partir"],["5","`git pull` avant de travailler, et avant de pousser"]]}
  ]}
 ]}
@@ -1519,14 +1520,6 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -1965,6 +1958,14 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 }
 </script>
 <script>/*SON*/
