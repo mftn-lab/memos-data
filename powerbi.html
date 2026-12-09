@@ -946,6 +946,54 @@ CALCULATE([CA],
     FILTER(fait_vente, fait_vente[montant] > [Valeur Seuil]))`]],
    tip:"Le nom exact de la mesure créée dépend du nom donné au paramètre et de la langue de Power BI : regarde-le dans le volet Données. Ici FILTER est nécessaire, puisque la condition compare chaque ligne à une **mesure**."}
  ]}
+]},
+{g:"DAX pas à pas", col:"orange", sections:[
+ {id:"pas-a-pas", ic:"loop", t:"Comprendre ce que calcule une mesure", cards:[
+  {id:"pap-suivre", u:1, comp:1, t:"Suivre une mesure, filtre par filtre", k:"suivre mesure etape par etape filtre segment composants pc janvier fait_vente propagation calcul",
+   lead:"Quand une mesure semble donner un chiffre bizarre, refais à la main ce que fait Power BI. Exemple : la carte **CA** (`SUM(fait_vente[montant])`), avec deux segments.",
+   tab:[["Ce que tu fais","Ce que fait Power BI","CA affiché"],["rien","prend les 50 lignes de fait_vente, additionne montant","51 371,27"],["clic sur « Composants PC »","le filtre part de **dim_produit**, suit la relation, ne garde que les ventes de cette catégorie","27 257,16"],["clic en plus sur « janvier »","un second filtre part de **dim_date** ; les deux s'appliquent ensemble à fait_vente","10 420,06"],["la même mesure dans un tableau par mois","chaque ligne du tableau ajoute son propre filtre de mois","janvier 32 315,63 ; février 19 055,64"]],
+   why:"La formule ne change jamais ; c'est **la liste des lignes de fait_vente qu'elle voit** qui change. Trois questions suffisent à retrouver n'importe quel résultat : quels filtres sont actifs (segments, ligne du tableau, axe) ? Par quelles relations descendent-ils jusqu'à fait_vente ? Que reste-t-il comme lignes ? La mesure calcule sur ce reste."},
+  {id:"pap-lire-calculate", u:1, comp:1, t:"Lire un CALCULATE à voix haute", k:"lire calculate methode trois questions remplacer retirer ajouter filtre all",
+   lead:"Devant un CALCULATE, lis la formule en trois temps, de l'intérieur vers l'extérieur.",
+   tab:[["Question","Sur la Part du CA, sur la ligne « Services »"],["1. Quel est le contexte de départ ?","catégorie = Services"],["2. Que font les filtres de CALCULATE ? (un filtre sur une colonne déjà filtrée **remplace** ; ALL **retire** ; un filtre sur une autre colonne **s'ajoute**)","`ALL(dim_produit)` retire le filtre Services : il ne reste aucun filtre"],["3. Que calcule l'expression dans ce nouveau contexte ?","[CA] sur toutes les ventes : 51 371,27"]],
+   s:[["La formule lue", c`Part du CA =
+DIVIDE([CA], CALCULATE([CA], ALL(dim_produit)))
+--  numérateur : CA de la ligne (Services : 479,64)
+--  dénominateur : CA sans filtre de produit (51 371,27)
+--  résultat : 0,93 %`]],
+   tip:"Si tu ne sais pas dire à l'étape 2 quel filtre tu remplaces et lequel tu retires, la formule n'est pas encore comprise : reviens-y avant de la mettre dans un rapport."}
+ ]},
+ {id:"corrections", ic:"check", t:"Les cas pratiques, corrigés", cards:[
+  {id:"pap-seuils", comp:1, t:"Le poids des grosses ventes, à trois seuils", k:"seuils 500 1000 2000 grosses ventes pareto concentration nb ventes ca part du total filter",
+   s:[["Trois mesures par seuil (ici 500 €)", c`Nb ventes > 500 =
+CALCULATE([Nb ventes], FILTER(fait_vente, fait_vente[montant] > 500))
+
+CA ventes > 500 =
+CALCULATE([CA], FILTER(fait_vente, fait_vente[montant] > 500))
+
+Part CA ventes > 500 =
+DIVIDE([CA ventes > 500], [CA])`]],
+   tab:[["Seuil","Nb ventes (sur 50)","CA","Part du total"],["plus de 500 €","19","43 259,95","84,21 %"],["plus de 1 000 €","14","39 120,57","76,15 %"],["plus de 2 000 €","7","29 819,17","58,05 %"]],
+   why:"À lire ainsi : 14 % des ventes (7 sur 50) font déjà 58 % du chiffre d'affaires ; 38 % des ventes en font 84 %. L'activité repose sur quelques grosses commandes. La limite à dire aussi : 50 ventes sur deux mois, c'est peu pour en tirer une règle durable.",
+   tip:"La dernière mesure réutilise les deux autres (`[CA ventes > 500]`, `[CA]`) : on ne réécrit jamais une formule déjà écrite. Pour éviter neuf mesures, voir le paramètre numérique plus haut."},
+  {id:"pap-part-client", comp:1, t:"La part de chaque client", k:"part du ca client all dim_client thomas renard poids client",
+   s:[["Retirer le filtre client, pas le filtre produit", c`Part du CA client =
+DIVIDE([CA], CALCULATE([CA], ALL(dim_client)))`]],
+   tab:[["Client","CA","Part du CA client"],["Thomas Renard","7 299,85","14,21 %"],["Damien Lefebvre","6 869,90","13,37 %"],["Julien Moreau","4 530,60","8,82 %"],["Benoît Marchand","3 889,77","7,57 %"],["Clément Rivière","3 709,79","7,22 %"]],
+   why:"Dans un tableau par client, c'est le filtre **client** qu'il faut retirer au dénominateur, donc `ALL(dim_client)`. Avec `ALL(dim_produit)`, le dénominateur garderait le filtre du client : chaque ligne vaudrait 100 %. Deux clients font à eux seuls plus d'un quart du chiffre d'affaires.",
+   trap:"Si on ajoute un segment de catégorie, cette mesure le respecte : elle donne alors la part de chaque client **dans le CA de cette catégorie**. C'est souvent ce qu'on veut ; sinon, il faut retirer aussi ce filtre."},
+  {id:"pap-croise", u:1, comp:1, t:"Le piège du tableau croisé catégorie × mois", k:"tableau croise matrice categorie mois part du ca total ligne colonne all dim_date comparer quel total",
+   lead:"On pose **Part du CA** (avec `ALL(dim_produit)`) dans une matrice : catégories en lignes, mois en colonnes.",
+   tab:[["Catégorie","janvier","février","Total"],["Composants PC","32,24 %","88,36 %","53,06 %"],["Ordinateurs complets","56,94 %","","35,82 %"],["Périphériques","8,97 %","9,13 %","9,03 %"],["Appareils connectés","1,84 %","","1,16 %"],["Services","","2,52 %","0,93 %"],["Total","100 %","100 %","100 %"]],
+   why:"`ALL(dim_produit)` retire le filtre de catégorie, mais **garde le filtre du mois**. Chaque case compare donc la catégorie au **CA de son mois** : chaque colonne fait 100 %. Les Composants PC pèsent 32 % en janvier et 88 % en février : la part a bondi, alors que le CA de février est plus faible. Sans le savoir, on lirait ces chiffres comme des parts du total général.",
+   s:[["Si on veut la part du total général dans chaque case", c`Part du CA total =
+DIVIDE([CA], CALCULATE([CA], ALL(dim_produit), ALL(dim_date)))`]],
+   tip:"Toujours la même question : **par rapport à quel total** ? Part du mois (première mesure) ou part de toute la période (seconde) : les deux sont justes, à condition de le dire dans le titre."},
+  {id:"pap-nb-clients", comp:1, t:"Pourquoi le nombre de clients bouge (ou pas)", k:"nombre de clients segment categorie distinct dim_client fait_vente client_key 23 29 30 sens filtre",
+   lead:"Une carte « nombre de clients » et un segment sur les catégories. On clique sur « Composants PC ». Le chiffre dépend de **ce que la carte compte**.",
+   tab:[["La carte compte…","Sans filtre","Avec « Composants PC »","Pourquoi"],["les clients distincts de **dim_client**","30","30","le filtre descend de dim_produit vers fait_vente et s'arrête là : il ne remonte pas vers dim_client"],["les **client_key** distincts de **fait_vente**","29","23","fait_vente est filtrée : on compte les clients qui ont acheté des Composants PC"]],
+   why:"C'est la différence entre compter les lignes d'une **dimension** (le référentiel, qu'aucun filtre n'atteint dans une étoile à sens unique) et compter les valeurs présentes dans les **faits filtrés**. Pour « combien de clients ont acheté ça ? », c'est la seconde : la mesure `Nb clients actifs`."}
+ ]}
 ]}
 ];
 
