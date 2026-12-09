@@ -3423,6 +3423,14 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -3432,7 +3440,7 @@ function loadF(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } 
 function saveF(f){ mem = f; try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
 const memoA = document.querySelector('.pdfm a[href*="pdf/memo-"]');
 const MEMO = memoA ? memoA.getAttribute("href").match(/memo-([a-z]+)/)[1] : "memo";
-const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html", culture: "culture.html"}[MEMO] || location.pathname.split("/").pop();
+const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html", culture: "culture.html", powerbi: "powerbi.html"}[MEMO] || location.pathname.split("/").pop();
 const TITLE = document.querySelector(".top h1") ? document.querySelector(".top h1").textContent.trim() : document.title;
 const STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 const k = (id) => PAGE + "#" + id;
@@ -3567,7 +3575,7 @@ if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend",
 
 /* ---------- Voir aussi ---------- */
 const SEE = window.SEE || {};
-const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f", "culture.html": "#6d3fd0"};
+const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f", "culture.html": "#6d3fd0", "powerbi.html": "#9c7a00"};
 const LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 Object.keys(SEE).forEach((id) => {
   const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
@@ -3722,6 +3730,7 @@ function langOf(code){
   if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
+  if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
   if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
   if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
@@ -3862,14 +3871,6 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 }
 </script>
 <script>/*MLZOOM*/

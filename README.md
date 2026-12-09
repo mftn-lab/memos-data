@@ -18,6 +18,7 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 | Machine Learning | démarche commune, train / test, encodage, mise à l'échelle, régression, classification (logistique, arbres, forêts, k-NN), métriques, similarité, K-means, NLP | ✅ disponible (complété au fil du module) |
 | Cloud & data | le cloud (IaaS, PaaS, SaaS, déploiement, risques), Big Data, scalabilité, CapEx / OpEx, sécurité, data lake et warehouse, ETL / ELT, médaillon, Google Cloud (projet, budget, IAM, Cloud Shell), Cloud Storage, le pipeline du projet | ✅ disponible (complété avec BigQuery, dbt, Power BI) |
 | Gestion de projet | design thinking : empathie (entretien, persona, carte d'empathie), définition (parcours client, 5 pourquoi, « Comment pourrions-nous… ? », user stories), idéation, prototype et test, atelier en binôme, modèles à copier | ✅ disponible |
+| Power BI | Power Query (sources, types, dépivoter, colonne conditionnelle, fractionner), le rapport (agrégation, segments, filtres), analyser avant de visualiser (types de variables, compartiments, nuage de points), choisir ses visuels, accessibilité WCAG, volet Analyses, modèle en étoile (relations, cardinalité, sens du filtre, table de dates), DAX (colonne calculée ou mesure, contextes, DIVIDE, CALCULATE, ALL, FILTER) | ✅ disponible |
 | Culture data | corrélation et causalité (sens et force, nuage de points, coefficient avec pandas, facteur caché, esprit critique devant une étude), histoire de l'informatique (du calcul à l'IA, en frise) | ✅ disponible |
 
 ## Ce qu'on trouve sur le site

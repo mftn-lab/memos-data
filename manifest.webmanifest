@@ -2,7 +2,7 @@
   "name": "Mémos Data Analyst",
   "short_name": "Mémos Data",
   "lang": "fr",
-  "description": "Mes fiches mémo du bootcamp Data Analyst : Python, Pandas, Terminal, Git et GitHub, SQL, Machine Learning, Cloud et data, gestion de projet, culture data.",
+  "description": "Mes fiches mémo du bootcamp Data Analyst : Python, Pandas, Terminal, Git et GitHub, SQL, Machine Learning, Cloud et data, gestion de projet, Power BI, culture data.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -54,6 +54,10 @@
     {
       "name": "Gestion de projet",
       "url": "./projet.html"
+    },
+    {
+      "name": "Power BI",
+      "url": "./powerbi.html"
     },
     {
       "name": "Culture data",
