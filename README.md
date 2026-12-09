@@ -35,7 +35,6 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 - une recherche dans tous les mémos à la fois ;
 - **Reprendre** : retour à la dernière fiche lue ;
 - **Mes favoris**, avec leur PDF (fiches complètes) et une sauvegarde dans un fichier pour les retrouver sur un autre appareil ;
-- **Révision** : une question d'oral par fiche (377), la réponse, « Je savais » ou « À revoir », et le suivi de la progression.
 
 ## Technique
 
