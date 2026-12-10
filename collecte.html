@@ -565,7 +565,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"js-format": [["python.html", "dict-imbrique", "Des dictionnaires dans un dictionnaire", "Python"]], "js-descendre": [["python.html", "creer-dict", "Créer et lire un dictionnaire", "Python"]], "js-meta": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "sc-fonction": [["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"], ["python.html", "comprehension", "La compréhension de liste", "Python"]], "sc-encoding": [["pandas-nettoyage.html", "astype-str", "Un nombre à mettre en forme : astype(str)", "Pandas"]], "co-selecteurs": [["pandas-nettoyage.html", "filtre", "Garder les lignes qui respectent une condition", "Pandas"]], "sc-installer": [["git.html", "venv-vscode", "Faire reconnaître l'environnement par VS Code", "Git & VS Code"]], "geo-folium": [["streamlit.html", "st-app", "L'application assemblée", "Streamlit"]], "sc-cout": [["collecte.html", "geo-garder", "Garder le résultat", "Collecter la donnée"]], "geo-garder": [["collecte.html", "sc-cout", "Le coût d'une collecte, et la décision qui va avec", "Collecter la donnée"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"js-format": [["python.html", "dict-imbrique", "Des dictionnaires dans un dictionnaire", "Python"]], "js-descendre": [["python.html", "creer-dict", "Créer et lire un dictionnaire", "Python"]], "js-meta": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "sc-fonction": [["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"], ["python.html", "comprehension", "La compréhension de liste", "Python"]], "sc-encoding": [["pandas-nettoyage.html", "astype-str", "Un nombre à mettre en forme : astype(str)", "Pandas"]], "co-selecteurs": [["pandas-nettoyage.html", "filtre", "Garder les lignes qui respectent une condition", "Pandas"]], "sc-installer": [["git.html", "venv-vscode", "Faire reconnaître l'environnement par VS Code", "Git & VS Code"]], "geo-folium": [["streamlit.html", "st-app", "L'application assemblée", "Streamlit"], ["streamlit.html", "gr-carte", "Une carte de points : st.map", "Streamlit"]], "sc-cout": [["collecte.html", "geo-garder", "Garder le résultat", "Collecter la donnée"]], "geo-garder": [["collecte.html", "sc-cout", "Le coût d'une collecte, et la décision qui va avec", "Collecter la donnée"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -1705,8 +1705,9 @@ function langOf(code){
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
   if (PAGE === "collecte.html") { if (/^</.test(t)) return ["HTML", "lfi"]; if (/^document\./.test(t)) return ["Console du navigateur", "lfi"]; if (/^User-agent/.test(t)) return ["robots.txt", "lfi"]; if (/^https?:/.test(t)) return ["Adresse à ouvrir", "lfi"]; if (/^\{/.test(t)) return ["data/restaurants.json", "lfi"]; }
-  if (PAGE === "streamlit.html" && /^(streamlit|cd app)/.test(t)) return ["Terminal", "lsh"];
-  if (PAGE === "streamlit.html" && /^(import streamlit|st\.|[a-z_, ]+= st\.|if st\.|@st|FICHIER|fichier|with st|df = |note_mini|selection|if len|col1|gauche|onglet|recherche)/.test(t)) return ["app.py", "lpy"];
+  if (PAGE === "streamlit.html" && /^streamlit\n/.test(t)) return ["requirements.txt", "lfi"];
+  if (PAGE === "streamlit.html" && /^(streamlit run|cd app)/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "streamlit.html" && !SHELL.test(t) && !/[└├]/.test(t)) return ["app.py", "lpy"];
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];

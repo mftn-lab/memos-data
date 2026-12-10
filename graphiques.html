@@ -565,7 +565,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"lg-correlation": [["culture.html", "corr-idee", "Ce qu'est une corrélation", "Culture data"]], "lg-boxplot": [["pandas-nettoyage.html", "iqr", "Détecter avec la méthode IQR", "Pandas"]], "lg-groupes": [["pandas-nettoyage.html", "boxplot-groupes", "Voir les groupes côte à côte", "Pandas"]], "lg-histogramme": [["powerbi.html", "an-histogramme", "Un vrai histogramme : les compartiments", "Power BI"]], "lg-recap": [["powerbi.html", "viz-quatre", "Les quatre familles de graphiques", "Power BI"]], "acc-gestes": [["powerbi.html", "acc-couleur", "La couleur ne porte jamais seule le sens", "Power BI"]], "sns-heatmap": [["ml.html", "choisir-x", "Garder les colonnes qui décrivent, pas celles qui identifient", "Machine Learning"]], "lg-mediane": [["powerbi.html", "an-indicateurs", "Les indicateurs, sans écrire de formule", "Power BI"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"lg-correlation": [["culture.html", "corr-idee", "Ce qu'est une corrélation", "Culture data"]], "lg-boxplot": [["pandas-nettoyage.html", "iqr", "Détecter avec la méthode IQR", "Pandas"]], "lg-groupes": [["pandas-nettoyage.html", "boxplot-groupes", "Voir les groupes côte à côte", "Pandas"]], "lg-histogramme": [["powerbi.html", "an-histogramme", "Un vrai histogramme : les compartiments", "Power BI"]], "lg-recap": [["powerbi.html", "viz-quatre", "Les quatre familles de graphiques", "Power BI"]], "acc-gestes": [["powerbi.html", "acc-couleur", "La couleur ne porte jamais seule le sens", "Power BI"]], "sns-heatmap": [["ml.html", "choisir-x", "Garder les colonnes qui décrivent, pas celles qui identifient", "Machine Learning"]], "lg-mediane": [["powerbi.html", "an-indicateurs", "Les indicateurs, sans écrire de formule", "Power BI"]], "lg-trois": [["streamlit.html", "gr-choisir", "Intégré, Matplotlib ou Plotly : lequel choisir", "Streamlit"]], "gp-principe": [["streamlit.html", "gr-matplotlib", "Matplotlib et Seaborn : st.pyplot(fig)", "Streamlit"]], "sns-idee": [["streamlit.html", "gr-matplotlib", "Matplotlib et Seaborn : st.pyplot(fig)", "Streamlit"]], "px-interactif": [["streamlit.html", "gr-plotly", "Plotly : un graphique qu'on survole", "Streamlit"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -1357,8 +1357,9 @@ function langOf(code){
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
   if (PAGE === "collecte.html") { if (/^</.test(t)) return ["HTML", "lfi"]; if (/^document\./.test(t)) return ["Console du navigateur", "lfi"]; if (/^User-agent/.test(t)) return ["robots.txt", "lfi"]; if (/^https?:/.test(t)) return ["Adresse à ouvrir", "lfi"]; if (/^\{/.test(t)) return ["data/restaurants.json", "lfi"]; }
-  if (PAGE === "streamlit.html" && /^(streamlit|cd app)/.test(t)) return ["Terminal", "lsh"];
-  if (PAGE === "streamlit.html" && /^(import streamlit|st\.|[a-z_, ]+= st\.|if st\.|@st|FICHIER|fichier|with st|df = |note_mini|selection|if len|col1|gauche|onglet|recherche)/.test(t)) return ["app.py", "lpy"];
+  if (PAGE === "streamlit.html" && /^streamlit\n/.test(t)) return ["requirements.txt", "lfi"];
+  if (PAGE === "streamlit.html" && /^(streamlit run|cd app)/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "streamlit.html" && !SHELL.test(t) && !/[└├]/.test(t)) return ["app.py", "lpy"];
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];

@@ -512,7 +512,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   <div class="wrap">
     <div>
       <h1>Streamlit : de l'analyse à l'application</h1>
-      <p class="sub">Transformer un script Python en page web : afficher des données et des indicateurs, faire choisir l'utilisateur avec des widgets, filtrer, mettre en page, et livrer sur GitHub.</p>
+      <p class="sub">Transformer un script Python en page web : afficher des indicateurs, faire choisir l'utilisateur avec des widgets, filtrer, tracer des graphiques, puis ajouter un menu, une page de connexion, et mettre l'application en ligne.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero" aria-hidden="true">
@@ -560,12 +560,12 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 
 <footer>
   <div class="wrap">
-    <p>Sources : cours de la semaine 9 du parcours Data Analyst (Streamlit : les bases) et son challenge, l'explorateur de catalogue. Les fiches marquées « Complément » ne viennent pas du cours.</p>
+    <p>Sources : cours des semaines 9 à 11 du parcours Data Analyst (Streamlit : les bases ; Streamlit : les graphiques ; Streamlit 3 : menu, connexion, mise en ligne) et leurs challenges. Les fiches marquées « Complément » ne viennent pas du cours.</p>
     <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"st-livrer": [["git.html", "freeze", "Figer, puis réinstaller la liste", "Git & VS Code"]], "st-projet": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"], ["git.html", "creer-venv", "Créer l'environnement", "Git & VS Code"]], "st-app": [["collecte.html", "geo-folium", "Une carte avec Folium", "Collecter la donnée"]], "st-pourquoi": [["powerbi.html", "pbi-idee", "Du tableau Excel au tableau de bord", "Power BI"], ["datastudio.html", "ds-idee", "Data Studio, un outil de visualisation", "Data Studio"]], "st-filtres": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["pandas-nettoyage.html", "str-contains", "Garder les lignes qui contiennent un mot", "Pandas"]], "st-filenotfound": [["git.html", "chemins", "Chemin absolu, chemin relatif", "Git & VS Code"]], "st-colonnes": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "st-saisie": [["pandas-nettoyage.html", "to-datetime", "Transformer une colonne de texte en vraies dates", "Pandas"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"st-livrer": [["git.html", "freeze", "Figer, puis réinstaller la liste", "Git & VS Code"], ["streamlit.html", "en-deployer", "Publier sur Streamlit Community Cloud", "Streamlit"]], "st-projet": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"], ["git.html", "creer-venv", "Créer l'environnement", "Git & VS Code"]], "st-app": [["collecte.html", "geo-folium", "Une carte avec Folium", "Collecter la donnée"]], "st-pourquoi": [["powerbi.html", "pbi-idee", "Du tableau Excel au tableau de bord", "Power BI"], ["datastudio.html", "ds-idee", "Data Studio, un outil de visualisation", "Data Studio"]], "st-filtres": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["pandas-nettoyage.html", "str-contains", "Garder les lignes qui contiennent un mot", "Pandas"]], "st-filenotfound": [["git.html", "chemins", "Chemin absolu, chemin relatif", "Git & VS Code"]], "st-colonnes": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "st-saisie": [["pandas-nettoyage.html", "to-datetime", "Transformer une colonne de texte en vraies dates", "Pandas"]], "gr-choisir": [["graphiques.html", "lg-trois", "Nuage de points, barres, courbe", "Graphiques"]], "gr-matplotlib": [["graphiques.html", "gp-principe", "Le principe : préparer, dessiner, afficher", "Graphiques"], ["graphiques.html", "sns-idee", "Seaborn : Matplotlib en mieux habillé", "Graphiques"]], "gr-plotly": [["graphiques.html", "px-interactif", "Des graphiques interactifs avec Plotly Express", "Graphiques"]], "gr-integres": [["pandas-nettoyage.html", "regarder-colonne", "Regarder une colonne", "Pandas"]], "gr-carte": [["collecte.html", "geo-folium", "Une carte avec Folium", "Collecter la donnée"]], "en-session": [["streamlit.html", "st-modele", "À chaque interaction, tout le script est rejoué", "Streamlit"]], "st-modele": [["streamlit.html", "en-session", "st.session_state : la mémoire de l'application", "Streamlit"]], "en-deployer": [["streamlit.html", "st-livrer", "Livrer sur GitHub", "Streamlit"]], "en-menu": [["streamlit.html", "st-sidebar", "Les filtres à gauche : st.sidebar", "Streamlit"]], "st-sidebar": [["streamlit.html", "en-menu", "Un menu avec Streamlit Option Menu", "Streamlit"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -619,7 +619,7 @@ st.write("Ce script a été exécuté à", datetime.now().strftime("%H:%M:%S"))
 nombre = st.slider("Choisis un nombre", 0, 100, 50)
 st.write("Tu as choisi :", nombre)
 st.write("Son carré vaut :", nombre ** 2)`]],
-   tab:[["Conséquence","Ce que ça donne"],["une variable ne survit pas à une interaction","un compteur `total = total + 1` repart de zéro à chaque clic : la ligne `total = 0` est rejouée juste avant"],["un calcul lourd est refait à chaque interaction","relire un CSV de 100 000 lignes à chaque mouvement rend l'application inutilisable (parade : `st.cache_data`)"],["l'ordre des lignes est l'ordre de la page","le widget doit être écrit avant la ligne qui utilise sa valeur, sinon `NameError`"]],
+   tab:[["Conséquence","Ce que ça donne"],["une variable ne survit pas à une interaction","un compteur `total = total + 1` repart de zéro à chaque clic : la ligne `total = 0` est rejouée juste avant (parade : `st.session_state`, la mémoire qui survit)"],["un calcul lourd est refait à chaque interaction","relire un CSV de 100 000 lignes à chaque mouvement rend l'application inutilisable (parade : `st.cache_data`)"],["l'ordre des lignes est l'ordre de la page","le widget doit être écrit avant la ligne qui utilise sa valeur, sinon `NameError`"]],
    why:"C'est une bonne nouvelle : aucun événement à gérer, aucun « quand l'utilisateur clique, alors… » à écrire. Tu écris un script linéaire, comme une cellule de notebook, et Streamlit le rejoue. C'est ce qui rend l'outil apprenable en une journée, et ces trois conséquences expliquent 90 % des surprises."},
   {id:"st-lancer", t:"Lancer, arrêter, relancer", k:"streamlit run app.py localhost 8501 ctrl c always rerun port already in use python app.py",
    s:[["Depuis la racine du projet", c`streamlit run app.py`],["Si le port 8501 est déjà pris", c`streamlit run app.py --server.port 8502`]],
@@ -773,7 +773,16 @@ st.set_page_config(page_title="Catalogue", page_icon="📚", layout="wide")`]],
    s:[["Trois indicateurs sur une ligne", c`col1, col2, col3 = st.columns(3)
 col1.metric("Livres", len(selection))
 col2.metric("Prix moyen", f"{selection['prix_gbp'].mean():.2f} GBP")
-col3.metric("Note moyenne", f"{selection['note'].mean():.2f} / 5")`],["Avec with, quand une colonne contient plusieurs éléments", c`gauche, droite = st.columns(2)
+col3.metric("Note moyenne", f"{selection['note'].mean():.2f} / 5")`],["Des images côte à côte : un titre et une photo par colonne", c`col1, col2, col3 = st.columns(3)
+with col1:
+    st.header("Un chat")
+    st.image("https://static.streamlit.io/examples/cat.jpg")
+with col2:
+    st.header("Un chien")
+    st.image("https://static.streamlit.io/examples/dog.jpg")
+with col3:
+    st.header("Un hibou")
+    st.image("https://static.streamlit.io/examples/owl.jpg")`],["Avec with, quand une colonne contient plusieurs éléments", c`gauche, droite = st.columns(2)
 with gauche:
     st.subheader("Les mieux notés")
     st.dataframe(selection.nlargest(5, "note")[["titre", "note"]])
@@ -858,11 +867,226 @@ git add .
 git commit -m "Explorateur de catalogue en Streamlit"
 git push`]],
    tab:[["Le dépôt contient","Pourquoi"],["`app.py`, `requirements.txt`","le code, et de quoi recréer l'environnement (`pip install -r requirements.txt`)"],["`data/` avec le CSV","sans lui, personne ne peut lancer l'application, pas même toi depuis une autre machine"],["un `README.md`","ce que fait l'application, et comment la lancer (`streamlit run app.py`)"],["une **capture d'écran** affichée dans le README","un dépôt Streamlit montre `app.py`, pas la page : avec la capture, on comprend le projet en deux secondes"]],
+   tip:"`pip freeze` liste **toutes** les bibliothèques de l'environnement. Pour une mise en ligne, garde seulement celles que ton code importe : un `requirements.txt` de trois lignes s'installe bien plus vite qu'un de cinquante.",
    trap:"L'oubli le plus fréquent : le CSV est sur ton disque, et seulement là. Vérifie qu'il est bien dans `data/` sur le dépôt, et que `.venv/` n'y est pas."},
   {id:"st-erreurs", t:"Les messages d'erreur et leur cause", k:"erreurs streamlitsetpageconfigmustbefirstcommanderror duplicatewidgetid nameerror nan indicateurs figes",
    tab:[["Symptôme","Cause"],["`StreamlitSetPageConfigMustBeFirstCommandError`","`st.set_page_config` n'est pas la première instruction Streamlit : remonte-le après les imports"],["`DuplicateWidgetID`","deux widgets ont le même libellé : change-le, ou ajoute `key=\"nom_unique\"`"],["`NameError: name 'note_mini' is not defined`","la variable est utilisée avant la ligne du widget : dans un script, l'ordre compte"],["les indicateurs ne bougent pas quand on filtre","ils sont calculés sur `df` au lieu de `selection`"],["des `NaN` quand on filtre trop","la sélection est vide : teste `len(selection) == 0` avant les calculs"],["un compteur qui ne dépasse jamais 1","le script entier est rejoué, la ligne `total = 0` aussi"],["`FileNotFoundError`","la commande n'a pas été lancée depuis la racine du projet"]],
    why:"Presque toutes ces erreurs découlent d'une seule phrase : **une application Streamlit est un script Python rejoué du début à la fin à chaque clic.**",
    tip:"Méfie-toi des tutoriels de plus de deux ans : `st.beta_columns` ou `st.cache` n'existent plus. La documentation officielle (en anglais, mais avec un exemple exécutable par fonction) fait foi."}
+ ]}
+]},
+{g:"Les graphiques", col:"pink", sections:[
+ {id:"graph-outils", ic:"chart", t:"Trois façons de dessiner", cards:[
+  {id:"gr-choisir", u:1, t:"Intégré, Matplotlib ou Plotly : lequel choisir", k:"graphique choisir integre matplotlib plotly carte lequel interactif explorer montrer regle commence integre finis plotly",
+   lead:"Un graphique répond à une question que le tableau pose sans y répondre : où se concentrent les valeurs, qu'est-ce qui sort du lot, est-ce que deux colonnes bougent ensemble ? Streamlit offre trois façons de dessiner, et le choix n'est pas une affaire de goût : chacune a un coût d'écriture et un niveau de contrôle différents.",
+   tab:[["Ta situation","L'outil"],["tu explores, tu veux voir vite","les fonctions intégrées : `st.bar_chart`, `st.scatter_chart` (une ligne, interactif mais basique)"],["tu as déjà le graphique dans un notebook","Matplotlib + `st.pyplot(fig)` (une dizaine de lignes, non interactif)"],["la page sera montrée à quelqu'un","Plotly + `st.plotly_chart(fig)` (quelques lignes, interactivité complète)"],["un type rare : violon, treemap, radar","Plotly, ou Matplotlib"],["tu as des coordonnées","`st.map`"],["il te faut la main sur chaque pixel","Matplotlib"]],
+   why:"La règle de travail : **commence intégré, finis en Plotly**. Pendant que tu cherches ce que tes données racontent, une ligne suffit. Une fois que tu sais quel graphique mérite d'être montré, tu le réécris en Plotly, avec des axes nommés et une infobulle utile. Soigner les dix graphiques explorés serait du temps perdu : neuf finiront à la poubelle.",
+   tip:"Avant d'ouvrir la documentation, écris la question à laquelle le graphique doit répondre. Souvent, elle désigne la forme toute seule."},
+  {id:"gr-integres", t:"Les graphiques intégrés : une ligne", k:"st.bar_chart st.line_chart st.area_chart st.scatter_chart integre une ligne index abscisse value_counts sort_index size",
+   s:[["Installer ce qui servira dans cette partie", c`pip install matplotlib plotly`],["Le nombre de livres par note", c`st.subheader("Nombre de livres par note")
+par_note = df["note"].value_counts().sort_index()
+st.bar_chart(par_note)`],["Un DataFrame brut : nommer les axes", c`st.bar_chart(df, x="titre", y="prix_gbp")`],["Deux variables, et une troisième par la taille des points", c`st.scatter_chart(df, x="prix_gbp", y="note", size="stock")`]],
+   tab:[["Fonction","Pour montrer"],["`st.bar_chart`","des quantités, catégorie par catégorie"],["`st.line_chart`","une évolution le long d'un axe ordonné (le temps)"],["`st.area_chart`","la même chose, avec la surface remplie"],["`st.scatter_chart`","la relation entre deux variables numériques"]],
+   why:"Aucune bibliothèque à importer, aucune figure à construire : la fonction prend un DataFrame (ou une Series) et dessine un graphique déjà interactif (survol, zoom, plein écran). Avec `size=\"stock\"`, trois variables tiennent sur un même graphique.",
+   trap:"Ces fonctions mettent **l'index** en abscisse : c'est la source de confusion numéro un. `value_counts()` renvoie une Series dont l'index est la note, donc l'axe affiche 1 à 5, et c'est ce qu'on veut. Un DataFrame brut, lui, met 0, 1, 2, 3… en abscisse, ce qui n'a aucun sens : prépare une Series bien indexée, ou nomme les axes avec `x=` et `y=`.",
+   tip:"Le `.sort_index()` remet les notes dans l'ordre 1, 2, 3, 4, 5 : sans lui, `value_counts()` les range de la plus fréquente à la moins fréquente."},
+  {id:"gr-matplotlib", t:"Matplotlib et Seaborn : st.pyplot(fig)", k:"matplotlib st.pyplot fig ax subplots plt.show seaborn ax=ax figure vide superposent notebook",
+   s:[["Un graphique de notebook, affiché par st.pyplot", c`import matplotlib.pyplot as plt
+
+st.subheader("Répartition des prix")
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(df["prix_gbp"], bins=10, color="#4C72B0", edgecolor="white")
+ax.set_xlabel("Prix (GBP)")
+ax.set_ylabel("Nombre de livres")
+ax.set_title("Distribution des prix du catalogue")
+st.pyplot(fig)`],["Seaborn : dessiner dans ton ax", c`import seaborn as sns
+
+fig, ax = plt.subplots()
+sns.barplot(data=df, x="note", y="prix_gbp", ax=ax)
+st.pyplot(fig)`]],
+   tab:[["Où","Pour afficher la figure"],["en notebook","`plt.show()`, ou rien du tout"],["en Streamlit","`st.pyplot(fig)`"]],
+   why:"Tes graphiques de notebook fonctionnent sans être réécrits : au lieu de laisser le notebook afficher la figure, tu la passes à `st.pyplot`. La forme `fig, ax = plt.subplots()` puis `st.pyplot(fig)` est explicite : une figure, un affichage.",
+   trap:"Passe toujours l'objet `fig`, jamais `plt`. Comme le script est rejoué à chaque interaction, les figures s'accumulent dans la mémoire de Matplotlib : `st.pyplot()` sans argument affiche un avertissement, et deux graphiques finissent par se superposer sans qu'on comprenne pourquoi. Crée un `fig, ax` neuf avant chaque graphique.",
+   tip:"Un graphique Seaborn vide ? Il manque `ax=ax` : sans lui, Seaborn dessine dans sa propre figure, et `st.pyplot(fig)` affiche la tienne, restée vide."},
+  {id:"gr-plotly", t:"Plotly : un graphique qu'on survole", k:"plotly express px scatter bar histogram line pie st.plotly_chart use_container_width hover_name labels update_layout tickangle interactif",
+   s:[["Chaque point est un livre, et son titre apparaît au survol", c`import plotly.express as px
+
+st.subheader("Prix et note, en interactif")
+fig = px.scatter(
+    df,
+    x="prix_gbp",
+    y="note",
+    size="stock",
+    hover_name="titre",
+    labels={"prix_gbp": "Prix (GBP)", "note": "Note sur 5"},
+    title="Chaque point est un livre",
+)
+st.plotly_chart(fig, use_container_width=True)`],["Des barres, colorées selon une autre colonne", c`fig = px.bar(
+    df.sort_values("stock", ascending=False),
+    x="titre",
+    y="stock",
+    color="note",
+    labels={"titre": "", "stock": "Exemplaires", "note": "Note"},
+)
+fig.update_layout(xaxis_tickangle=-45)
+st.plotly_chart(fig, use_container_width=True)`]],
+   tab:[["Étape","Ce qu'on écrit"],["construire la figure","`px.scatter`, `px.bar`, `px.histogram`, `px.line`, `px.pie`…"],["l'afficher","`st.plotly_chart(fig)`"],["l'étirer sur la largeur","`use_container_width=True`"]],
+   why:"Matplotlib produit une image ; Plotly produit un graphique **vivant** : valeurs au survol, zoom, légende cliquable, export en PNG. `hover_name` est le détail qui transforme un nuage de points en outil : on voit un point aberrant, et on sait aussitôt de quel livre il s'agit.",
+   trap:"`labels={...}` n'est pas cosmétique. Sans lui, les axes affichent `prix_gbp` et `note` : des noms de colonnes, pas des mots. Une page destinée à quelqu'un d'autre ne laisse jamais voir les noms techniques : c'est ce qui distingue une page livrée d'un brouillon.",
+   tip:"Reste sur `plotly.express` (importé sous le nom `px`). `plotly.graph_objects` existe aussi : plus de contrôle, mais beaucoup plus de code."},
+  {id:"gr-carte", t:"Une carte de points : st.map", k:"st.map carte lat lon latitude longitude numerique dropna to_numeric size color folium streamlit-folium somalie",
+   s:[["Des colonnes lat et lon : une ligne suffit", c`points = pd.read_csv("data/restaurants_geocodes.csv")
+st.map(points)`],["Des colonnes nommées autrement", c`st.map(points, latitude="latitude", longitude="longitude")`],["La version robuste", c`points = points.dropna(subset=["lat", "lon"])
+points["lat"] = pd.to_numeric(points["lat"])
+points["lon"] = pd.to_numeric(points["lon"])
+st.map(points, size=50, color="#FF4B4B")`]],
+   why:"`st.map` cherche tout seul des colonnes nommées `lat` et `lon`. C'est le prolongement direct du géocodage : le CSV des restaurants géocodés devient une carte en une ligne.",
+   trap:"Trois conditions, et une seule qui manque suffit à ne rien afficher : les colonnes doivent être **numériques** (un `lat` lu comme texte ne trace rien), **sans valeurs manquantes**, et dans les bonnes bornes (latitude entre -90 et 90, longitude entre -180 et 180). Des points au large de la Somalie ? Tu as inversé les deux.",
+   tip:"`st.map` est immédiat mais limité : des points, c'est tout. Pour des infobulles au clic, des marqueurs colorés selon une valeur ou des tracés, il faut Folium, et le paquet `streamlit-folium` pour l'afficher dans une page."}
+ ]},
+ {id:"graph-pilote", ic:"tool", t:"Faire parler les graphiques", cards:[
+  {id:"gr-pilote", t:"Un widget pilote le graphique", k:"widget filtre graphique redessine slider histogram selection st.stop titre dynamique f-string",
+   s:[["Le widget renvoie une valeur, elle filtre, le graphique suit", c`note_mini = st.sidebar.slider("Note minimale", 1, 5, 1)   # 1) le widget
+selection = df[df["note"] >= note_mini]                     # 2) le filtre
+
+if len(selection) == 0:                                     # 3) le cas vide, avant la figure
+    st.warning("Aucun livre ne correspond.")
+    st.stop()
+
+fig = px.histogram(
+    selection,
+    x="prix_gbp",
+    nbins=10,
+    labels={"prix_gbp": "Prix (GBP)"},
+    title=f"{len(selection)} livres notés {note_mini} ou plus",
+)
+st.plotly_chart(fig, use_container_width=True)`]],
+   why:"C'est là que tout se rejoint : le widget renvoie une valeur, la valeur filtre le DataFrame, le DataFrame alimente le graphique. Comme le script est rejoué à chaque interaction, **construction du graphique comprise**, il se redessine tout seul : aucun code de rafraîchissement à écrire.",
+   trap:"Un graphique construit sur une sélection vide lève une erreur ou affiche un cadre blanc : le `st.stop()` après le `st.warning` reste indispensable, **avant** toute construction de figure.",
+   tip:"Le titre en f-string vaut mieux qu'un titre figé : il rappelle ce qu'on est en train de regarder. Sur une page consultée distraitement, c'est ce qui évite les mauvaises lectures."},
+  {id:"gr-nature", t:"Un widget qui change le graphique lui-même", k:"selectbox radio format_func libelle lisible menu choisir axe barres secteurs pie nature graphique",
+   s:[["Choisir la variable de l'axe, avec des libellés lisibles dans le menu", c`NOMS = {"prix_gbp": "Prix (GBP)", "stock": "Exemplaires en stock"}
+
+axe_x = st.selectbox("Variable en abscisse", list(NOMS), format_func=lambda col: NOMS[col])
+fig = px.scatter(selection, x=axe_x, y="note", hover_name="titre",
+                 labels={**NOMS, "note": "Note sur 5"})
+st.plotly_chart(fig, use_container_width=True)`],["Basculer entre deux formes", c`forme = st.radio("Forme", ["Barres", "Secteurs"], horizontal=True)
+par_note = selection["note"].value_counts().sort_index().reset_index()
+if forme == "Barres":
+    fig = px.bar(par_note, x="note", y="count", labels={"note": "Note", "count": "Livres"})
+else:
+    fig = px.pie(par_note, names="note", values="count")
+st.plotly_chart(fig, use_container_width=True)`]],
+   why:"Un filtre change les **données** ; ce widget change la **nature** du graphique : la variable portée en abscisse, ou la forme. `format_func` affiche dans le menu un libellé lisible (« Prix (GBP) ») tout en renvoyant au code le vrai nom de colonne (`prix_gbp`).",
+   tip:"Après `value_counts().reset_index()`, les deux colonnes s'appellent `note` et `count` : ce sont elles que Plotly reçoit."},
+  {id:"gr-lecture", t:"Une phrase de lecture sous chaque graphique", k:"caption phrase lecture legende interpreter correlation egalite idxmax value_counts conclusion",
+   s:[["La phrase suit les filtres, comme le graphique", c`correlation = selection["prix_gbp"].corr(selection["note"])
+st.caption(f"Corrélation prix-note : {correlation:.2f}. Le prix ne dit presque rien de la note.")`],["Une égalité à signaler plutôt qu'à cacher", c`par_note = selection["note"].value_counts()
+en_tete = par_note[par_note == par_note.max()].index.tolist()
+st.caption(f"Note la plus fréquente : {en_tete}, avec {par_note.max()} livres.")`]],
+   why:"Pas « histogramme des prix », mais **ce que l'histogramme montre**. Un graphique sans phrase de lecture oblige chacun à l'interpréter seul, et deux personnes en tireront deux conclusions opposées. Écrire la phrase oblige aussi à vérifier que le graphique dit quelque chose : s'il n'y a rien à écrire, il ne sert à rien, retire-le.",
+   trap:"Sur les 19 livres, six sont notés 4 et six notés 5 : il y a une égalité. `value_counts().idxmax()` n'en retient qu'une, la première rencontrée. Ce n'est pas un bug, c'est le comportement normal de pandas, mais une légende automatique devient alors une affirmation discutable. Pour signaler l'égalité, compare `par_note.max()` au nombre de valeurs qui l'atteignent.",
+   tip:"Un graphique qui ne montre aucune relation est un résultat, à condition de l'écrire. Sur ce catalogue, la corrélation prix-note vaut -0.17, c'est-à-dire presque rien : les prix et les notes du site ont été tirés au hasard. Sans filtre, on lit 19 livres, des prix de 14.19 à 57.31 GBP, une moyenne de 35.97."},
+  {id:"gr-erreurs", t:"Les erreurs qui coûtent le plus de temps", k:"erreurs graphique vide superposes axe 0 1 2 noms techniques selection vide",
+   tab:[["Symptôme","Cause, et remède"],["un graphique Matplotlib **vide**","Seaborn a dessiné dans sa propre figure : ajoute `ax=ax`"],["deux graphiques qui **se superposent**","la même figure est réutilisée, ou `st.pyplot()` est appelé sans figure : un `fig, ax = plt.subplots()` neuf par graphique"],["l'axe horizontal affiche 0, 1, 2, 3…","un DataFrame dont l'index n'a pas de sens : `x=` et `y=`, ou une Series bien indexée"],["`prix_gbp` écrit sur les axes","il manque `labels={...}`"],["une erreur, ou un cadre blanc, quand on filtre trop","la figure est construite sur une sélection vide : `st.stop()` avant"],["`st.map` n'affiche aucun point","`lat` et `lon` en texte, ou avec des valeurs manquantes"]],
+   why:"Un graphique dont on ne peut pas écrire la lecture en une phrase ne sert à rien. C'est vrai dans un notebook, et c'est impitoyable dans une page que quelqu'un d'autre consulte sans toi."}
+ ]}
+]},
+{g:"Menu, connexion, mise en ligne", col:"green", sections:[
+ {id:"menu", ic:"list", t:"Un menu de navigation", cards:[
+  {id:"en-menu", t:"Un menu avec Streamlit Option Menu", k:"menu navigation option_menu streamlit-option-menu module tiers pages sections icons bootstrap default_index orientation horizontal sidebar if elif",
+   s:[["Installer le module (environnement activé)", c`pip install streamlit-option-menu`],["Le menu dans la barre latérale ; il renvoie le texte de l'option cliquée", c`import streamlit as st
+from streamlit_option_menu import option_menu
+
+with st.sidebar:
+    selection = option_menu(
+        menu_title=None,                  # pas de titre au-dessus du menu
+        options=["Accueil", "Photos"],
+        icons=["house", "camera"],        # noms du site Bootstrap Icons
+    )`],["Afficher la section choisie", c`if selection == "Accueil":
+    st.write("Bienvenue sur la page d'accueil !")
+elif selection == "Photos":
+    st.write("Bienvenue sur mon album photo")`]],
+   tab:[["Paramètre","Ce qu'il change"],["`icons`","une icône par option, avec les noms du site Bootstrap Icons : `[\"house\", \"camera\"]`"],["`default_index`","l'option sélectionnée à l'ouverture, `0` pour la première"],["`orientation`","`\"vertical\"` (par défaut) ou `\"horizontal\"`, pour un menu en bandeau"],["`menu_title`","un titre au-dessus du menu, ou `None` pour ne rien afficher"]],
+   why:"Il n'y a pas de « page » au sens d'un site web : c'est **le même script**, qui affiche autre chose. À chaque clic, il est rejoué, `option_menu` renvoie l'option choisie, et le `if` affiche la bonne section. Un menu devient utile dès que l'application contient plusieurs sujets : un accueil, des graphiques, un album, une page d'administration.",
+   trap:"C'est un **module tiers** : écrit par quelqu'un de la communauté, pas par l'équipe de Streamlit. Il s'installe à part, s'importe sous le nom `streamlit_option_menu` (avec des tirets bas), et doit figurer dans le `requirements.txt` pour la mise en ligne."}
+ ]},
+ {id:"connexion", ic:"lock", t:"Une page de connexion", cards:[
+  {id:"en-auth", u:1, t:"Pourquoi un module de connexion", k:"connexion authentification streamlit authenticator securite mot de passe hache cookie force brute session",
+   lead:"Un tableau de bord interne contient souvent des chiffres qui ne regardent pas tout le monde : il lui faut une porte d'entrée. Écrire soi-même une connexion sûre est difficile (ranger les mots de passe sans les exposer, se souvenir de qui est connecté, résister à ceux qui essaient des mots de passe au hasard) : **Streamlit Authenticator**, un module tiers, le fait pour nous.",
+   tab:[["Ce qu'il apporte","En pratique"],["l'authentification","un sas de connexion (nom d'utilisateur, mot de passe) sans lequel on n'accède pas au reste"],["la gestion des sessions","l'application se souvient de la personne connectée pendant sa visite, et peut réserver des parties à un rôle"],["la protection contre la force brute","on limite les essais ratés avec `max_login_attempts` dans `login`"],["le cookie","un petit fichier gardé par le navigateur : pas besoin de se reconnecter à chaque visite, pendant le nombre de jours choisi"],["le hachage des mots de passe","au démarrage, chaque mot de passe est remplacé par une **empreinte** dont on ne peut pas retrouver le mot de passe ; c'est elle qui est comparée à ce que la personne tape"]],
+   why:"Réutiliser un module éprouvé plutôt que réinventer la sécurité : c'est le bon réflexe, et un bon argument à l'oral."},
+  {id:"en-comptes", t:"Décrire les comptes et créer l'authentificateur", k:"comptes dictionnaire usernames name password email failed_login_attempts logged_in roles authenticate cookie cle secrete 32 caracteres",
+   s:[["Installer le module", c`pip install streamlit-authenticator`],["Les comptes, au format exact attendu par le module", c`import streamlit as st
+from streamlit_authenticator import Authenticate
+
+comptes = {
+    "usernames": {
+        "utilisateur": {
+            "name": "utilisateur",
+            "password": "utilisateurMDP",
+            "email": "utilisateur@exemple.fr",
+            "failed_login_attempts": 0,   # géré automatiquement
+            "logged_in": False,           # géré automatiquement
+            "roles": ["utilisateur"],
+        },
+        "root": {
+            "name": "root",
+            "password": "rootMDP",
+            "email": "admin@exemple.fr",
+            "failed_login_attempts": 0,
+            "logged_in": False,
+            "roles": ["administrateur"],
+        },
+    }
+}
+
+authenticator = Authenticate(
+    comptes,                                             # les comptes
+    "nom_du_cookie",                                     # le nom du cookie
+    "une-cle-secrete-longue-d-au-moins-32-caracteres",   # la clé qui signe le cookie
+    30,                                                  # jours avant expiration du cookie
+)`]],
+   why:"Une clé `usernames`, puis un dictionnaire par nom d'utilisateur. La clé secrète **signe** le cookie, pour qu'on ne puisse pas le fabriquer à la main : prends-la longue, sous 32 caractères le module affiche un avertissement.",
+   trap:"Les anciens tutoriels écrivent autrement. Depuis la version 0.4, le champ s'écrit `failed_login_attempts` (avec un t), et le rôle s'appelle `roles` et contient une **liste**, parce qu'une personne peut avoir plusieurs rôles. Si tu lis `failed_login_attemps` ou `role`, c'est une ancienne version.",
+   tip:"Des mots de passe écrits dans le code, c'est seulement pour s'entraîner : le fichier part sur GitHub, où d'autres pourraient le lire. Dans une vraie application, ils se rangent dans les **secrets** de Streamlit Community Cloud (menu Settings, puis Secrets), que le code lit avec `st.secrets`, et qui ne sont jamais publiés."},
+  {id:"en-login", t:"Le formulaire, et ce qu'on affiche ensuite", k:"login fields formulaire francais authentication_status true false none logout deconnexion erreur warning structure application protegee",
+   s:[["Le formulaire de connexion, avec des libellés en français", c`authenticator.login(fields={"Form name": "Connexion", "Username": "Nom d'utilisateur",
+                            "Password": "Mot de passe", "Login": "Se connecter"})`],["Trois cas, trois affichages", c`def accueil():
+    st.title("Bienvenue sur le contenu réservé aux personnes connectées")
+
+if st.session_state["authentication_status"]:
+    accueil()
+    authenticator.logout("Déconnexion")
+elif st.session_state["authentication_status"] is False:
+    st.error("Le nom d'utilisateur ou le mot de passe est incorrect.")
+elif st.session_state["authentication_status"] is None:
+    st.warning("Les champs nom d'utilisateur et mot de passe doivent être remplis.")`]],
+   tab:[["`st.session_state[\"authentication_status\"]`","Ça veut dire"],["`True`","la connexion a réussi"],["`False`","le nom d'utilisateur ou le mot de passe est faux"],["`None`","rien n'a encore été saisi"]],
+   why:"Après `login`, le module range le résultat dans `st.session_state`. Tout le contenu protégé (le menu, les sections, le bouton de déconnexion) se place **dans le premier `if`** : tant que la personne n'est pas connectée, le script n'y entre jamais.",
+   trap:"On écrit `is False` et `is None`, pas `== False` : `False` et `None` sont deux cas différents (mot de passe faux, ou rien saisi), et `is` les distingue sans ambiguïté.",
+   tip:"Pour placer le bouton de déconnexion dans la barre latérale, appelle `authenticator.logout(\"Déconnexion\")` dans un bloc `with st.sidebar:`, comme le menu."},
+  {id:"en-session", t:"st.session_state : la mémoire de l'application", k:"session_state memoire dictionnaire survit interaction name username roles bienvenue administrateur role reserver section",
+   s:[["Un message de bienvenue, et une section réservée à un rôle", c`st.sidebar.write(f"Bienvenue {st.session_state['name']}")
+
+if "administrateur" in st.session_state["roles"]:
+    st.write("Cette partie n'est visible que des comptes administrateur.")`]],
+   tab:[["Clé","Ce qu'elle contient"],["`st.session_state[\"authentication_status\"]`","`True`, `False` ou `None`"],["`st.session_state[\"name\"]`","le nom de la personne connectée"],["`st.session_state[\"username\"]`","son nom d'utilisateur"],["`st.session_state[\"roles\"]`","la liste de ses rôles"]],
+   why:"Streamlit rejoue tout le script à chaque clic : sans précaution, toutes les variables repartiraient de zéro, et l'application oublierait que la personne vient de se connecter. `st.session_state` est un **dictionnaire que Streamlit garde d'une interaction à l'autre**, pendant toute la visite. C'est l'exception au modèle d'exécution, et c'est là que Streamlit Authenticator range ce qu'il sait de la personne.",
+   tip:"`roles` est une liste : on teste l'appartenance avec `in`, pas l'égalité avec `==`."}
+ ]},
+ {id:"en-ligne", ic:"cloud", t:"Mettre en ligne", cards:[
+  {id:"en-deployer", t:"Publier sur Streamlit Community Cloud", k:"deployer mise en ligne streamlit community cloud share.streamlit.io github create app deploy public searchable sharing veille gratuit",
+   s:[["Le requirements.txt de l'application avec menu et connexion", c`streamlit
+streamlit-option-menu
+streamlit-authenticator`]],
+   tab:[["Étape","Le geste"],["1. un compte","sur **share.streamlit.io**, se connecter avec GitHub (une étape de liaison de moins ensuite)"],["2. le dépôt","vérifier d'abord que `streamlit run app.py` marche en local, puis pousser sur GitHub : le `.py`, le `requirements.txt`, et tout fichier nécessaire (CSV, images)"],["3. publier","**Create app** → GitHub → choisir le dépôt, la branche (souvent `main`) et le fichier Python → **Deploy**"],["4. ouvrir à tous","les trois points à droite de l'application → **Settings** → **Sharing** → *This app is public and searchable*"]],
+   why:"Une application qui ne tourne qu'à `localhost:8501`, personne ne s'en sert. Community Cloud fait tourner l'application sur ses serveurs et lui donne une adresse web, gratuitement. Il **ne lit pas ton ordinateur, il lit un dépôt GitHub** : ce qui n'est pas dans le dépôt n'existe pas pour lui. Et ses serveurs partent d'un Python vide : le `requirements.txt` leur dit quoi installer.",
+   trap:"Gratuit veut dire limité : une application gourmande peut être lente, et une application non visitée pendant plusieurs jours se met **en veille** (le premier visiteur la réveille en un clic). Certaines bibliothèques peuvent aussi demander des installations supplémentaires, ou ne pas être compatibles.",
+   tip:"Pour vérifier que l'application est vraiment publique, ouvre son adresse dans une **fenêtre de navigation privée** : c'est ce que verra quelqu'un qui n'est pas connecté à ton compte."},
+  {id:"en-resume", t:"Le résumé : tu veux… tu utilises", k:"resume recap menu connexion mise en ligne graphiques aide-memoire",
+   tab:[["Tu veux…","Tu utilises"],["un graphique immédiat","`st.bar_chart`, `st.line_chart`, `st.area_chart`, `st.scatter_chart`"],["afficher une figure Matplotlib","`st.pyplot(fig)`, jamais `plt.show()`"],["un graphique interactif","`px.…` puis `st.plotly_chart(fig, use_container_width=True)`"],["nommer les axes, afficher un nom au survol","`labels={…}`, `hover_name=\"titre\"`"],["une carte de points","`st.map(points)`, colonnes `lat` et `lon` numériques"],["un libellé lisible dans un menu","`format_func=`"],["un menu et récupérer le choix","`selection = option_menu(menu_title=None, options=[…])`"],["des éléments côte à côte","`col1, col2, col3 = st.columns(3)`, puis `with col1:`"],["un élément dans la barre latérale","`st.sidebar.selectbox(…)` ou `with st.sidebar:`"],["une page de connexion","`Authenticate(comptes, \"nom_du_cookie\", \"cle\", 30)` puis `authenticator.login()`"],["savoir qui est connecté","`st.session_state[\"authentication_status\"]`, `[\"name\"]`, `[\"roles\"]`"],["un bouton de déconnexion","`authenticator.logout(\"Déconnexion\")`"],["mettre en ligne","Create app sur share.streamlit.io, depuis un dépôt GitHub"]],
+   why:"Graphiques, menu, connexion : tout repose encore sur la même idée, le script rejoué à chaque clic. La seule chose qui survit d'un tour à l'autre, c'est `st.session_state`."}
  ]}
 ]}
 ];
@@ -1474,8 +1698,9 @@ function langOf(code){
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
   if (PAGE === "collecte.html") { if (/^</.test(t)) return ["HTML", "lfi"]; if (/^document\./.test(t)) return ["Console du navigateur", "lfi"]; if (/^User-agent/.test(t)) return ["robots.txt", "lfi"]; if (/^https?:/.test(t)) return ["Adresse à ouvrir", "lfi"]; if (/^\{/.test(t)) return ["data/restaurants.json", "lfi"]; }
-  if (PAGE === "streamlit.html" && /^(streamlit|cd app)/.test(t)) return ["Terminal", "lsh"];
-  if (PAGE === "streamlit.html" && /^(import streamlit|st\.|[a-z_, ]+= st\.|if st\.|@st|FICHIER|fichier|with st|df = |note_mini|selection|if len|col1|gauche|onglet|recherche)/.test(t)) return ["app.py", "lpy"];
+  if (PAGE === "streamlit.html" && /^streamlit\n/.test(t)) return ["requirements.txt", "lfi"];
+  if (PAGE === "streamlit.html" && /^(streamlit run|cd app)/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "streamlit.html" && !SHELL.test(t) && !/[└├]/.test(t)) return ["app.py", "lpy"];
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
