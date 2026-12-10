@@ -504,13 +504,105 @@ header.top .hero{background:none;border:0;padding:0}
 header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px),linear-gradient(135deg,#2a0b0a,#8c1a17 52%,#e8453c);background-size:18px 18px,auto}
 /*/HERO*/
 </style>
+<!--CARNET-->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/*CARNET*/
+:root{--paper:#f6f1e7;--panel:#fbf8f1;--strong:#2a2620;--ink2:#4a4338;--acc:#a0522d;--lines:rgba(120,100,70,.07);
+ --bg:#f6f1e7;--bg2:#efe8da;--ink:#2a2620;--mute:#685d4d;--line:#d9cdb6;--amber:#f7ecd2;--red:#f6e1d9;--why:#ebe9dc;--whyl:#4f6b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#16181d;--panel:#1d2027;--strong:#ece5d8;--ink2:#c9c0b0;--acc:#d9a066;--lines:rgba(233,226,212,.035);--bg:#16181d;--bg2:#1f2229;--ink:#ece5d8;--mute:#9a9283;--line:#34353b;--amber:#2a2518;--red:#2d1f1c;--why:#1f2620;--whyl:#a8c48d;--cbg:#0f1014;--cline:#2a2b31}}
+:root[data-theme=dark]{--paper:#16181d;--panel:#1d2027;--strong:#ece5d8;--ink2:#c9c0b0;--acc:#d9a066;--lines:rgba(233,226,212,.035);--bg:#16181d;--bg2:#1f2229;--ink:#ece5d8;--mute:#9a9283;--line:#34353b;--amber:#2a2518;--red:#2d1f1c;--why:#1f2620;--whyl:#a8c48d;--cbg:#0f1014;--cline:#2a2b31}
+body{background:var(--paper)!important;background-image:linear-gradient(var(--lines) 1px,transparent 1px)!important;background-size:100% 30px!important;font-family:"Lora",Georgia,serif!important}
+header.top{background:none!important;color:var(--ink)!important;border-bottom:2px solid var(--strong)}
+header.top .hero,header.top .stats{display:none!important}
+header.top h1{font:700 clamp(36px,5vw,56px)/1.05 "Lora",serif!important;color:var(--strong)!important}
+header.top .sub{color:var(--ink2)!important;font:18px/1.55 "Lora",serif!important;opacity:1!important}
+.bar{background:color-mix(in srgb,var(--paper) 94%,transparent)!important;border-bottom:1px solid var(--line)!important}
+.bar .tb{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:6px!important;font-family:"DM Sans",sans-serif!important}
+.bar .tb:hover{border-color:var(--acc)!important;color:var(--acc)!important}
+.search input{background:transparent!important;border:0!important;border-bottom:1.5px solid var(--strong)!important;border-radius:0!important;font-family:"DM Sans",sans-serif!important}
+.toc a{font-family:"DM Sans",sans-serif;color:var(--ink)}
+.tg h4{font-family:"Lora",serif;font-size:15px!important;letter-spacing:0}
+.toc a .ic{background:transparent!important;border:1px solid var(--line)}
+.regl,.tgall button{background:var(--panel)!important}
+.grp{background:none!important;border:0!important;border-bottom:2px solid var(--strong)!important;border-radius:0!important;padding:0 0 8px!important;font:700 32px/1.15 "Lora",serif!important;color:var(--strong)!important}
+.grp::before{content:"Partie";display:block;font:italic 16px "Lora",serif;color:var(--acc);margin-bottom:2px}
+.sh{border-bottom:1px solid var(--line)!important}
+.sh h2{font:700 26px "Lora",serif!important;color:var(--strong)}
+.sh .ic{background:transparent!important;color:var(--gc)!important;border:1.5px solid var(--gc);box-shadow:none!important;width:34px!important;height:34px!important;border-radius:8px!important}
+.card{background:var(--panel)!important;border:1px solid var(--line)!important;border-top:3px solid var(--gc)!important;border-radius:4px!important;box-shadow:none!important}
+.card:hover{transform:none!important;box-shadow:0 0 0 1px var(--gc)!important}
+.card h3{font:700 19px/1.3 "Lora",serif!important}
+.card h3 a{color:var(--strong)!important}
+.lead,.card p,.why div,.note{font-family:"Lora",serif}
+.lab{font-family:"DM Sans",sans-serif!important;color:var(--ink2)}
+.cl{border-radius:4px!important;box-shadow:none!important}
+.res{border-radius:0 0 4px 4px!important}
+.note{border-radius:4px!important}
+.tip{border-left:3px solid #c08a1e}.trap{border-left:3px solid #b5432f}
+details.why{border-radius:4px!important;border-left:3px solid var(--whyl)}
+table th{font-family:"DM Sans",sans-serif}
+p code,td code,.note code,.lead code,.why code{background:var(--bg2)!important;border-color:var(--line)!important}
+.lrn{background:transparent!important;border:1px solid var(--gc);font-family:"DM Sans",sans-serif}
+.pnav button{border-radius:4px!important;font-family:"Lora",serif!important}
+mark.hl{background:#f3d27a}
+/* Favoris */
+.chips{--blue:var(--acc)}
+.vues button.on{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--paper)!important}
+.memo{background:var(--panel)!important;border-radius:4px!important}
+.memo,.card h3,#ptitle{font-family:"Lora",serif}
+.chips button,.vues button{font-family:"DM Sans",sans-serif}
+:root{--tip:#f7ecd2;--trap:#f6e1d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tip:#2a2518;--trap:#2d1f1c}}
+:root[data-theme=dark]{--tip:#2a2518;--trap:#2d1f1c}
+@media print{body{background:#fff!important;background-image:none!important}header.top{border:0}}
+/* Fil d'Ariane, mémos voisins, badge Nouveau */
+.crumbw{display:block!important;padding-top:22px!important}
+.crumbw+.wrap{padding-top:6px!important}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0 0 6px;font:500 13px "DM Sans",sans-serif;letter-spacing:.02em}
+.crumb a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+.crumb a:hover{color:var(--acc);border-bottom-color:currentColor}
+.crumb a:last-child{color:var(--acc)}
+.crumb span{color:var(--line)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px!important;margin-bottom:10px!important}
+.pager a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.pager a:hover{border-color:var(--acc)}
+.pager .next{text-align:right;align-items:flex-end}
+.pager small{display:inline-flex;align-items:center;gap:4px;font:600 12px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.pager b{font:700 18px/1.2 "Lora",serif}
+.pager i{font-style:normal;font-size:13px;color:var(--mute)}
+@media (max-width:600px){.pager{grid-template-columns:1fr}.pager .vide{display:none}.pager .next{text-align:left;align-items:flex-start}}
+.nouveau{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--acc);border-radius:3px;font:700 10.5px/1.5 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);vertical-align:3px}
+@media print{.crumb,.pager,.nouveau{display:none!important}}
+/* Menu « ⋯ » (sous 1100 px) */
+.has-more .bar .pdfm{display:none!important}
+.more{position:relative}
+.more>summary{list-style:none;cursor:pointer}
+.more>summary::-webkit-details-marker{display:none}
+.more[open]>summary{border-color:var(--acc)!important;color:var(--acc)!important}
+.morep{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:250px;padding:6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:2px}
+.morep .tb{width:100%!important;justify-content:flex-start!important;border:0!important;background:none!important;padding:9px 10px!important;height:auto!important;color:var(--ink)!important;border-radius:3px!important}
+.morep .tb:hover,.morep .tb[aria-pressed=true]{background:var(--bg2)!important;color:var(--acc)!important}
+.morep .tb .tx,.morep .tb .mlab{display:inline!important;font:500 14.5px "DM Sans",sans-serif}
+.moreg{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.morek{padding:2px 10px 4px;font:600 11.5px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.morel{display:flex;flex-direction:column;padding:7px 10px;border-radius:3px;text-decoration:none;color:var(--ink)}
+.morel:hover{background:var(--bg2)}
+.morel b{font:600 14.5px "DM Sans",sans-serif}
+.morel span{font-size:12.5px;color:var(--mute)}
+@media print{.more{display:none!important}}
+/* Lisibilité : contrastes et focus clavier */
+.lang{color:color-mix(in srgb,var(--lc) 70%,var(--strong))!important}
+.see a b{color:color-mix(in srgb,var(--mc) 68%,var(--strong))!important;background:transparent!important;border:1px solid color-mix(in srgb,var(--mc) 60%,transparent)}
+:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+.card :focus-visible,.bar :focus-visible{border-radius:3px}
+input:focus-visible{outline-offset:0}
+/*/CARNET*/</style>
+<!--/CARNET-->
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cpL"><circle cx="17" cy="14" r="11"/></clipPath></defs></svg>
 
-<header class="top">
-  <div class="wrap">
-    <div>
+<header class="top"><!--CRUMB--><div class="wrap crumbw"><nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Mes mémos</a><span aria-hidden="true">/</span><a href="index.html#fam5">Chapitre V · Restituer</a></nav></div><!--/CRUMB-->  <div class="wrap">    <div>
       <h1>Data Studio : des tableaux de bord dans le navigateur</h1>
       <p class="sub">Importer un fichier, construire et rendre interactif un tableau de bord, créer des champs calculés, puis relier des tables en étoile avec BigQuery.</p>
       <div class="stats" id="stats"></div>
@@ -558,6 +650,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 </div>
 <div class="scrim" id="scrim"></div>
 
+<!--PAGER--><nav class="pager wrap" aria-label="Mémos voisins"><a class="prev" href="powerbi.html"><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Mémo précédent</small><b>Power BI</b><i>Chapitre V · Restituer</i></a><a class="next" href="ml.html"><small>Mémo suivant<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></small><b>Machine Learning</b><i>Chapitre VI · Modéliser</i></a></nav><!--/PAGER-->
 <footer>
   <div class="wrap">
     <p>Sources : cours de la semaine 6 du parcours Data Analyst (Data Studio 1 : premier tableau de bord ; Data Studio 2 : champs calculés ; Data Studio 3 : modélisation) et l'exercice du tableau de bord de la boutique. Les fiches marquées « Complément » ne viennent pas du cours.</p>
@@ -1636,6 +1729,55 @@ document.addEventListener("click", (e) => {
   }, true);
 })();
 /*/SON*/</script>
+<!--MORE--><script>/*MORE*/(function(){
+  /* Sous ~1100 px, les boutons moins utilisés passent dans un menu « ⋯ » avec leur nom en clair. */
+  var bar = document.querySelector(".bar .wrap"), theme = document.getElementById("theme");
+  if (!bar || !theme || document.querySelector(".more")) return;
+  var ids = ["whyall", "resall", "son"].map(function (i) { return document.getElementById(i); }).filter(Boolean);
+  var pdf = bar.querySelector(".pdfm");
+  var d = document.createElement("details"); d.className = "more";
+  d.innerHTML = '<summary class="tb" aria-label="Plus d\'options" title="Plus d\'options"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary><div class="morep" role="menu"></div>';
+  var panel = d.querySelector(".morep");
+  var marks = ids.map(function (b) { var m = document.createComment("place"); b.parentNode.insertBefore(m, b); return m; });
+  if (pdf) {
+    var links = pdf.querySelectorAll("a");
+    if (links.length) {
+      var g = document.createElement("div"); g.className = "moreg";
+      g.innerHTML = '<span class="morek">PDF</span>';
+      links.forEach(function (a) { var c = a.cloneNode(true); c.className = "morel"; g.appendChild(c); });
+      panel.appendChild(g);
+    }
+  }
+  function label(b) {
+    if (b.id === "son" && !b.querySelector(".mlab")) {
+      var s = document.createElement("span"); s.className = "mlab"; b.appendChild(s);
+    }
+    var l = b.querySelector(".mlab"); if (l) l.textContent = b.getAttribute("aria-pressed") === "true" ? "Son activé" : "Son coupé";
+  }
+  var mq = matchMedia("(max-width: 1100px)");
+  function place() {
+    if (mq.matches) {
+      if (!d.parentNode) theme.parentNode.insertBefore(d, theme);
+      ids.slice().reverse().forEach(function (b) { panel.insertBefore(b, panel.firstChild); });
+      document.documentElement.classList.add("has-more");
+    } else {
+      ids.forEach(function (b, k) { marks[k].parentNode.insertBefore(b, marks[k].nextSibling); });
+      d.open = false; if (d.parentNode) d.parentNode.removeChild(d);
+      document.documentElement.classList.remove("has-more");
+    }
+    var son = document.getElementById("son"); if (son && mq.matches) label(son);
+  }
+  (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place));
+  place();
+  var son = document.getElementById("son");
+  if (son && window.MutationObserver) new MutationObserver(function () { if (mq.matches) label(son); }).observe(son, {attributes: true, attributeFilter: ["aria-pressed", "title"]});
+  document.addEventListener("click", function (e) {
+    if (!d.open) return;
+    if (!d.contains(e.target)) { d.open = false; return; }
+    if (e.target.closest(".morel")) d.open = false;
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+})();/*/MORE*/</script><!--/MORE-->
 <script>/*PWA*/
 if ("serviceWorker" in navigator && /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
   addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
