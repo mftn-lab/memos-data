@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--PWA-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c3f8f">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mémos Data">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!--/PWA-->
+<title>Mémo Data Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  vif mais lisible : un carnet de recettes de code qu'on a plaisir à ouvrir
+   IDEA   comprendre avant de coder : des cartes « Comprendre » illustrées, puis le code à copier
+   PICTURE en-tête : les quatre lignes communes à tous les modèles
+   COLOUR bleu (commencer), sarcelle (nettoyer), violet (transformer), orange (analyser) ; code sur fond nuit
+   TYPE   Inter 800 pour les titres + JetBrains Mono
+   LAYOUT sommaire coloré à gauche, fiches à droite ; tiroir sur téléphone */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f6fa;--ink:#141922;--mute:#5b6576;--line:#e3e8ef;--blue:#2457c5;--teal:#0f8a7e;--violet:#6d3fd0;--orange:#d4570f;--pink:#c0306a;--green:#2e7d32;--amber:#fff6dc;--amberl:#c38d00;--red:#fdeeee;--redl:#d03a3a;--why:#eaf6f2;--whyl:#0f7d6f;--cbg:#141b2d;--cink:#e6ebf5;--cline:#141b2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--pink:#ff8fbf;--green:#7ed88a;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--pink:#ff8fbf;--green:#7ed88a;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+/* Pas de ligatures : != reste != (et non ≠), >= reste >= */
+pre,code,table.dfr{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+p code,td code,.note code,.lead code,.why code,.gold p code{background:var(--bg2);border:1px solid var(--line);padding:0 5px;border-radius:5px;font-size:.86em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{background:linear-gradient(135deg,#1c3f8f,#2457c5 55%,#0f8a7e);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:20px;padding-bottom:26px}
+.back{color:#fff;opacity:.85;text-decoration:none;font-size:15px}
+.back:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:12px 0 8px;text-wrap:balance}
+.sub{margin:0;opacity:.9;font-size:16.5px;max-width:52ch}
+.sub code{background:rgba(255,255,255,.18);border:0;color:#fff}
+.hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px}
+.mini{display:grid;grid-template-columns:repeat(4,24px);gap:4px}
+.mini i{display:block;height:13px;border-radius:3px;background:rgba(255,255,255,.4)}
+.mini i.h{background:#fff}
+.mini i.v{background:transparent;border:1.5px dashed #ffb3b3}
+.mini i.d{background:#ffd166}
+.mini i.o{background:#ff8f5a}
+.hero figure{margin:0;text-align:center}
+.hero figcaption{font-size:12.5px;opacity:.85;margin-top:6px}
+.hero .arrow{font-size:22px;opacity:.9}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:12.5px;opacity:.95;margin-left:4px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 12px 11px 40px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);min-height:46px}
+.search input:focus{outline:none;border-color:var(--blue);background:var(--bg)}
+.tb{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 12px;min-height:46px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tb:hover{border-color:var(--blue);color:var(--blue)}
+.tb[aria-pressed=true]{background:var(--why);border-color:var(--whyl);color:var(--whyl)}
+#menu{display:none}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:44px;padding-top:28px;padding-bottom:70px}
+.toc{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.tg{margin-bottom:16px}
+.tg h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--gc);margin:0 0 4px 8px}
+.tg h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gc)}
+.gnote{font-size:12.5px;color:var(--mute);margin:0 8px 6px 8px;line-height:1.4}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{position:relative}
+.toc a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3}
+.toc a:hover{background:var(--bg2)}
+.toc a.on{background:color-mix(in srgb,var(--gc) 13%,transparent);color:var(--gc);font-weight:600}
+.toc a .ic{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--gc) 13%,transparent);color:var(--gc)}
+.toc .steps li:not(:last-child)::after{content:"";position:absolute;left:20px;top:31px;bottom:-7px;width:2px;background:color-mix(in srgb,var(--gc) 35%,transparent)}
+.toc .steps a .ic{border-radius:50%;background:var(--gc);color:var(--bg);font-weight:800;font-size:13px}
+.toc li.hide{display:none}
+main{max-width:880px}
+.gold{border-radius:16px;padding:18px 20px 10px;margin-bottom:36px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 10%,var(--bg)),color-mix(in srgb,var(--teal) 10%,var(--bg)));border:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+.gold h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.gold p{margin:0 0 6px;font-size:15px}
+.grp{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--gc);margin:46px 0 14px}
+.grp::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--gc) 25%,transparent)}
+.grp a{order:2;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--gc);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--gc) 40%,transparent);border-radius:999px;padding:2px 10px}
+.grp a:hover{background:color-mix(in srgb,var(--gc) 12%,transparent)}
+a.tb{text-decoration:none}
+.pdfm{position:relative}
+.pdfm summary{list-style:none}.pdfm summary::-webkit-details-marker{display:none}
+.pdfm[open] summary{border-color:var(--blue);color:var(--blue)}
+.pdfm div{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:240px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.pdfm div a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.pdfm div a:hover{background:var(--bg2)}
+.pdfm div b{display:block;font-size:14.5px}
+.pdfm div span{display:block;font-size:13px;color:var(--mute)}
+.grp a + a{margin-left:-2px}
+.grp:first-of-type{margin-top:0}
+section.sec{margin-bottom:32px}
+.sec.hide,.card.hide,.grp.hide{display:none}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.sh .ic{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gc);color:#fff}
+:root[data-theme=dark] .sh .ic{color:#0d1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sh .ic{color:#0d1220}}
+.sh .ic b{font-size:18px}
+.sh h2{font-size:24px;line-height:1.15;margin:0;letter-spacing:-.015em;font-weight:800}
+.sh .step{font-size:12.5px;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,transparent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;margin-bottom:14px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--gc) 45%,var(--line));box-shadow:0 4px 18px -10px color-mix(in srgb,var(--gc) 60%,transparent)}
+.card h3{font-size:17.5px;line-height:1.3;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--gc)}
+.comp{font-size:12px;font-weight:700;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);border-radius:999px;padding:1px 9px}
+.lead{margin:2px 0 4px;color:var(--mute);font-size:15px}
+.snip{margin:12px 0 0}
+.lab{font-size:14.5px;margin:0 0 5px;font-weight:500}
+.cl{display:flex;align-items:stretch;border:1px solid var(--cline);border-radius:10px;background:var(--cbg);color:var(--cink);overflow:hidden}
+.cl pre{flex:1;margin:0;padding:10px 14px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:4}
+.cp{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfd8ea;font:inherit;font-size:13px;font-weight:600;padding:0 13px;min-width:48px;cursor:pointer}
+.cp:hover{background:rgba(255,255,255,.12);color:#fff}
+.cp.ok{color:#6ee7c8}
+.cp span{display:none}.cp.ok span{display:inline}
+.cl[data-r]{cursor:pointer;transition:border-color .15s}
+.cl[data-r]:hover{border-color:#5b6b8c}
+.run{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfd8ea;font:inherit;font-size:13px;font-weight:600;padding:0 13px;min-width:48px;cursor:pointer}
+.run:hover,.cl[data-r]:hover .run{background:rgba(110,231,200,.14);color:#6ee7c8}
+.run[aria-expanded="true"]{color:#6ee7c8;background:rgba(110,231,200,.1)}
+.run svg{transition:transform .15s}.run[aria-expanded="true"] svg{transform:rotate(90deg)}
+.snip.open .cl{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.res{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--bg2);padding:8px 14px 10px;font-size:14px}
+.res[hidden]{display:none}
+.res .rt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.res pre{margin:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.res .ctx{display:flex;gap:8px;align-items:baseline;margin:0 0 8px;padding:0 0 8px;border-bottom:1px dashed var(--line)}
+.res .ctx pre,.res .alt pre{color:var(--mute)}
+.res .ctx pre .ts,.res .ctx pre .tk,.res .ctx pre .tn,.res .ctx pre .tf,.res .alt pre span{color:inherit}
+.res .tag{flex:none;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6}
+.res .alt{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px}
+.res .nv{display:flex;gap:10px;align-items:baseline;margin:2px 0}
+.res .nv b{flex:none;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);border-radius:6px;padding:0 6px}
+.res .nv b::after{content:" vaut"}
+.res .err{color:var(--redl);font-weight:600}
+.res .info{margin:6px 0 0;font-size:13.5px;color:var(--mute);font-style:italic}
+.res pre + pre{margin-top:4px}
+@media (max-width:600px){.res .nv{display:block;margin:4px 0}.res .nv b{display:inline-block;margin-bottom:2px}.res{padding:8px 11px 10px}}
+@media (max-width:600px){.res .nv{display:block;margin:4px 0}.res .nv b{display:inline-block;margin-bottom:2px}.res{padding:8px 11px 10px}}
+.res .tw{overflow-x:auto;margin:2px 0 4px;-webkit-overflow-scrolling:touch}
+.res table.dfr{border-collapse:collapse;font:12.5px/1.4 "JetBrains Mono",monospace;width:auto;color:var(--ink)}
+.res table.dfr th,.res table.dfr td{padding:3px 9px;border:0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+.res table.dfr thead th{font-weight:700;color:var(--ink);font-size:12.5px;border-bottom:1.5px solid var(--mute)}
+.res table.dfr tbody th{font-weight:700;color:var(--mute)}
+.res table.dfr tbody tr:nth-child(odd){background:color-mix(in srgb,var(--line) 35%,transparent)}
+.res .dims{margin:4px 0 0;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.res img{display:block;max-width:100%;height:auto;border-radius:8px;background:#fff;margin:4px 0}
+.ts{color:#9fe3b0}.tk{color:#ff9fd2}.tn{color:#ffc58a}.tf{color:#8cc3ff}
+.tbl{overflow-x:auto;margin:12px 0 2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td svg{display:block}
+.notes{display:grid;gap:8px;margin-top:12px}
+.note{display:flex;gap:9px;align-items:flex-start;border-radius:11px;padding:9px 12px;font-size:15px;line-height:1.5}
+.note svg{flex:none;margin-top:3px}
+.tip{background:var(--amber)}.tip svg{color:var(--amberl)}
+.trap{background:var(--red)}.trap svg{color:var(--redl)}
+details.why{border-radius:11px;background:var(--why);font-size:15px}
+details.why summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--whyl);list-style:none;display:flex;align-items:center;gap:8px}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.why[open] summary::before{transform:rotate(45deg)}
+details.why div{padding:0 12px 10px 27px;line-height:1.55}
+.pt{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pt .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);background:var(--bg2);padding:7px 12px;border-bottom:1px solid var(--line)}
+.pt .cap b{color:var(--ink)}
+.pt table{font-size:13.5px}
+.pt td,.pt th{padding:6px 10px}
+.pt th{background:var(--bg2)}
+.pt td:first-child{font-family:"JetBrains Mono",monospace;font-weight:500}
+.pt .ty{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ty.num{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ty.txt{background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange)}
+.vb{display:flex;align-items:center;gap:8px;min-width:120px}
+.vb s{display:block;flex:1;height:8px;border-radius:9px;background:var(--bg2);text-decoration:none;overflow:hidden}
+.vb s i{display:block;height:100%;border-radius:9px;background:var(--redl)}
+.vb em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.6em;text-align:right}
+.vb.zero em{color:var(--mute)}
+.pt .ex{color:var(--mute);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.pt .nu{text-align:right;font-variant-numeric:tabular-nums}
+.iqr{position:relative;height:104px;margin:14px 6px 4px}
+.iqr .ax{position:absolute;left:0;right:0;top:51px;height:1px;background:var(--line)}
+.iqr .wh{position:absolute;top:51px;height:2px;background:var(--ink)}
+.iqr .tick{position:absolute;top:40px;width:2px;height:24px;background:var(--ink)}
+.iqr .box{position:absolute;top:36px;height:32px;border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:5px}
+.iqr .med{position:absolute;top:36px;width:2px;height:32px;background:var(--teal)}
+.iqr .dot{position:absolute;top:45px;width:12px;height:12px;border-radius:50%;background:var(--redl);transform:translateX(-50%)}
+.iqr .lb{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%);color:var(--mute)}
+.iqr .up{top:6px}.iqr .dn{top:76px}
+.iqr .lb b{color:var(--ink);font-weight:600}
+.figcap{font-size:14px;color:var(--mute);margin:4px 0 0}
+.empty{display:none;padding:34px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute)}
+.empty.show{display:block}
+footer{border-top:1px solid var(--line);padding:22px 0 44px;color:var(--mute);font-size:14px}
+.scrim{display:none}
+@media (max-width:920px){
+ #menu{display:inline-flex}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .toc{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;background:var(--bg);padding:18px 14px;border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .2s}
+ body.tocopen .toc{transform:none}
+ body.tocopen .scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4)}
+ .top .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{justify-self:start}
+}
+@media (max-width:600px){
+ html{scroll-padding-top:130px}
+ .bar .wrap{flex-wrap:wrap;justify-content:flex-end}
+ .search{order:9;flex-basis:100%}
+ #menu{margin-right:auto}
+ .tb .tx{display:none}
+ .legend{display:none}
+ .mini{grid-template-columns:repeat(4,18px)}
+ .sh h2{font-size:21px}
+ .sh .ic{width:36px;height:36px}
+ .card{padding:14px 14px 12px}
+ .tbl thead{display:none}
+ .tbl tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+ .tbl td{display:block;border:0;padding:2px 2px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+ .pt .hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.toc,.cp,.run,.hero{display:none}.layout{display:block}.card{break-inside:avoid}}
+mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px #e0b000}
+/*UX*/
+.grp a{display:none}
+.tb.home{text-decoration:none;color:inherit;flex:none}
+.grp::after{display:none}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.mcol>.card{margin-bottom:0}
+.card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.card h3>a{flex:1 1 calc(100% - 80px);min-width:0}
+.card h3>.comp{order:10}
+.fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
+.card:hover .fav,.fav:focus-visible{opacity:1}
+.fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
+.fav.on{opacity:1;color:#e8a400}
+.fav.on svg{fill:currentColor}
+.fav.pop{transform:scale(1.25)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,#e8a400 55%,transparent)}}
+#favall .fc{font-size:12px;font-weight:800;min-width:18px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,#e8a400 22%,transparent);color:inherit}
+#favall .fc:empty{display:none}
+.tpdf{margin:18px 0 10px;border-top:1px dashed var(--line);padding-top:10px}
+.tpdf summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:8px}
+.tpdf summary::-webkit-details-marker{display:none}
+.tpdf summary:hover{color:var(--ink);background:var(--bg2)}
+.tpdf summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;transition:transform .15s;opacity:.7}
+.tpdf[open] summary::after{transform:rotate(45deg)}
+.tpdf .tpb{margin:6px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.prow{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px}
+.prow .pn{flex:1;min-width:0;color:var(--mute);display:flex;align-items:center;gap:7px}
+.prow .pn::before{content:"";flex:none;width:8px;height:8px;border-radius:3px;background:var(--gc)}
+.prow.all .pn{color:var(--ink);font-weight:700}
+.prow.all .pn::before{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.prow a{flex:none;font-size:12px;font-weight:700;text-decoration:none;color:var(--gc);border:1.5px solid color-mix(in srgb,var(--gc) 35%,transparent);border-radius:999px;padding:1px 8px}
+.prow.all a{--gc:var(--blue)}
+.prow a:hover{background:color-mix(in srgb,var(--gc) 12%,transparent)}
+footer .fpdf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+footer .fpdf .prow{padding:12px 14px;border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:14px;background:var(--bg);font-size:14px}
+footer .fpdf .prow.all{border-top-color:var(--blue)}
+footer h2{font-size:20px;margin:0 0 4px;color:var(--ink)}
+footer .fsub{margin:0 0 16px}
+.see{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.see>span{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--mute);margin-right:2px}
+.see a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:color-mix(in srgb,var(--gc) 6%,var(--bg));border-radius:999px;padding:3px 10px 3px 4px;font-weight:600}
+.see a:hover{border-color:var(--gc);color:var(--gc)}
+.see a b{font-size:11px;font-weight:800;color:#fff;background:var(--mc);border-radius:999px;padding:1px 7px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px -10px rgba(15,25,50,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{color:var(--blue);border-color:var(--blue)}
+@media (max-width:700px){.totop{right:14px;bottom:14px;width:42px;height:42px}}
+.tg h4{cursor:pointer;user-select:none;border-radius:8px;padding:5px 8px;margin:0 0 4px;transition:background .15s}
+.tgall{display:flex;gap:6px;margin:0 0 12px;padding:0 2px}
+.tgall button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:5px 8px;cursor:pointer;transition:color .15s,border-color .15s}
+.tgall button:hover{color:var(--ink);border-color:var(--mute)}
+.tgall svg{flex:none}
+.tg h4:hover{background:color-mix(in srgb,var(--gc) 10%,transparent)}
+.tg h4 .tgn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--mute);display:none}
+.tg h4::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .15s;opacity:.7}
+.tg.shut h4::after{transform:rotate(-45deg);margin-top:0}
+.tg.shut h4 .tgn{display:inline}
+.tg.shut ol,.tg.shut .gnote{display:none}
+.tg.shut{margin-bottom:4px}
+.tg.empty{display:none}
+.lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lab .lang{margin-left:auto;flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:4px 8px;border-radius:6px;color:var(--lc);background:color-mix(in srgb,var(--lc) 13%,transparent);white-space:nowrap}
+.lang.lpy{--lc:#2f6fd6}.lang.lsh{--lc:#c25410}.lang.lnb{--lc:#7a4cc9}.lang.lfi{--lc:#5a6475}.lang.lsq{--lc:#2e7d32}
+.sh{padding-bottom:12px;border-bottom:2px solid color-mix(in srgb,var(--gc) 30%,transparent);margin-bottom:18px}
+.favbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:12px 16px;border:1px solid color-mix(in srgb,#e8a400 45%,var(--line));border-left:5px solid #e8a400;border-radius:14px;background:color-mix(in srgb,#e8a400 9%,var(--bg))}
+.favbar b{font-size:16px}
+.favbar span{color:var(--mute);font-size:14px}
+.favbar a{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;text-decoration:none;color:var(--bg);background:var(--blue);border-radius:10px;padding:8px 14px}
+.favbar a:hover{filter:brightness(1.1)}
+.bar .tb{--tc:var(--blue);color:var(--tc);border-color:color-mix(in srgb,var(--tc) 35%,var(--line));background:color-mix(in srgb,var(--tc) 9%,var(--bg));box-shadow:0 1px 2px rgba(15,25,50,.06);transition:background .15s,border-color .15s,color .15s}
+.bar .tb:hover{color:var(--tc);border-color:var(--tc);background:color-mix(in srgb,var(--tc) 17%,var(--bg))}
+.bar .tb[aria-pressed=true],.bar .pdfm[open] summary.tb{background:var(--tc);border-color:var(--tc);color:var(--bg)}
+.bar .tb[aria-pressed=true] .fc{background:color-mix(in srgb,var(--bg) 30%,transparent)}
+.bar .tb.home,#menu{--tc:var(--blue)}
+#whyall{--tc:var(--whyl)}
+#resall{--tc:var(--violet)}
+#favall{--tc:var(--amberl)}
+.bar .pdfm summary.tb{--tc:var(--redl)}
+#theme{--tc:var(--orange)}
+#son{--tc:var(--teal)}
+#favall[aria-pressed=true] svg{fill:currentColor}
+.pnav{display:flex;align-items:center;gap:12px;margin:34px 0 10px;padding:14px 0 0;border-top:1px solid var(--line)}
+.pnav .pc{flex:1;text-align:center;font-size:13.5px;font-weight:600;color:var(--mute)}
+.pnav button{font:inherit;font-size:15px;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--gc) 35%,var(--line));border-radius:12px;padding:10px 16px;cursor:pointer;max-width:42%;text-align:left}
+.pnav button.nx{text-align:right}
+.pnav button:hover{background:color-mix(in srgb,var(--gc) 17%,var(--bg));border-color:var(--gc)}
+.pnav button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.partoff{display:none!important}
+.gold{display:none!important}
+.grp.gfirst{margin-top:0}
+.nopart{display:none;margin:10px 0;padding:22px;border:1.5px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center;font-size:16px}
+.nopart.show{display:block}
+.backquiz{position:fixed;left:22px;bottom:22px;z-index:45;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--bg);background:var(--blue);border-radius:999px;padding:11px 18px;box-shadow:0 10px 26px -10px rgba(15,25,50,.6)}
+.backquiz:hover{filter:brightness(1.1)}
+.backcard{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:46;display:flex;align-items:center;max-width:calc(100vw - 120px);background:var(--ink);color:var(--bg);border-radius:999px;box-shadow:0 10px 26px -10px rgba(15,25,50,.6)}
+.backcard a{display:inline-flex;align-items:center;gap:8px;min-width:0;color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:11px 6px 11px 18px}
+.backcard a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.backcard button{flex:none;border:0;background:none;color:inherit;opacity:.7;font-size:15px;cursor:pointer;padding:11px 16px 11px 8px}
+.backcard button:hover,.backcard a:hover{opacity:1}
+@media (max-width:700px){.backcard{bottom:76px;max-width:calc(100vw - 28px)}.backcard a{font-size:14px;padding:10px 4px 10px 14px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-height:500px){header.top .hero{display:none}header.top .wrap{padding-top:14px;padding-bottom:18px}}
+@media (max-width:1100px){.bar .tb .tx{display:none}.bar .tb{padding:0 12px}}
+@media (max-width:600px){.bar .wrap{gap:5px}.bar .tb{padding:0 9px;min-height:42px}}
+@media (max-width:380px){.bar .wrap{gap:4px}.bar .tb{padding:0 7px;min-height:40px}}
+@media (max-width:700px){.backquiz{left:14px;bottom:14px;font-size:14px;padding:10px 14px}}
+.pas{order:8;flex:none;position:relative;width:26px;height:32px;margin-top:-4px;margin-left:auto;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.pas+.fav{margin-left:0}
+.pas>i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);opacity:.32;transition:opacity .15s,transform .15s}
+.card:hover .pas>i,.pas:focus-visible>i{opacity:.7}
+.pas:hover>i{transform:scale(1.2)}
+.pas[data-e]>i{opacity:1;border:0;width:13px;height:13px}
+.pas[data-e=v]>i,.pasm .v i{background:#2e9d5a}
+.pas[data-e=o]>i,.pasm .o i{background:#e8930c}
+.pas[data-e=r]>i,.pasm .r i{background:#d93a3a}
+.favbar .fsel{display:inline-flex;gap:5px;margin-right:6px}
+.favbar .fsel button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:700;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.favbar .fsel button.on{color:var(--ink);border-color:var(--ink)}
+.favbar .fsel button[data-z]{opacity:.5}
+.favbar .fsel i{display:block;width:10px;height:10px;border-radius:50%}
+.favbar .fsel .v i{background:#2e9d5a}.favbar .fsel .o i{background:#e8930c}.favbar .fsel .r i{background:#d93a3a}
+.pasm{position:absolute;z-index:30;right:0;top:34px;display:flex;flex-direction:row;align-items:center;gap:2px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 14px 30px -14px rgba(15,25,50,.5);font-size:14px;font-weight:500;text-align:left}
+.pasm button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:transparent;color:var(--ink);font:inherit;padding:0;border-radius:8px;cursor:pointer}
+.pasm button:hover{background:var(--bg2)}
+.pasm button.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px currentColor}
+.pasm .v{color:#2e9d5a}.pasm .o{color:#e8930c}.pasm .r{color:#d93a3a}
+.pasm i{display:block;width:16px;height:16px;border-radius:50%;flex:none}
+.pasm .mk{color:var(--mute);font-size:16px;line-height:1;border-left:1px solid var(--line);border-radius:0 8px 8px 0}
+.pasm .mk.on{color:var(--blue);background:var(--bg2)}
+.pas[data-m]::before{content:"⚑";position:absolute;left:-12px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1;color:var(--blue)}
+.pasm .x{color:var(--mute);font-size:15px;line-height:1;border-left:1px solid var(--line);border-radius:0}
+.regl{margin:0 2px 12px;padding:9px 10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--bg2);font-size:12.5px;color:var(--mute)}
+.regl .rh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.regl .rh b{color:var(--ink);font-weight:650}
+.rbar{position:relative;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--mute) 22%,transparent);cursor:pointer}
+.rbar .rf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--blue) 55%,transparent)}
+.rbar .rm{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.rbar .rt{position:absolute;top:0;bottom:0;min-width:2px}
+.rbar .rt.v{background:#2e9d5a}.rbar .rt.o{background:#e8930c}.rbar .rt.r{background:#d93a3a}
+.regl .rgo{display:block;margin-top:7px;color:var(--ink);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.regl .rgo:hover{text-decoration:underline}
+.regl .rc{display:flex;gap:10px;margin-top:5px}
+.regl .rc a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none}.regl .rc a:hover{color:var(--ink)}
+.regl .rc i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.regl .rc .v{background:#2e9d5a}.regl .rc .o{background:#e8930c}.regl .rc .r{background:#d93a3a}
+footer{display:none}
+/*/UX*/
+/*SKIN*/
+/* Pleine largeur sur grand écran */
+.wrap{max-width:2400px}
+@media (min-width:921px){.layout{grid-template-columns:300px minmax(0,1fr);gap:40px}}
+main{max-width:none}
+/* Fond légèrement teinté */
+body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at 100% 0,color-mix(in srgb,var(--teal) 8%,transparent),transparent 70%),radial-gradient(900px 600px at 0 40%,color-mix(in srgb,var(--blue) 6%,transparent),transparent 70%);background-attachment:fixed}
+/* En-tête : motif de points */
+.top{background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px),linear-gradient(135deg,#1c3f8f,#2457c5 55%,#0f8a7e);background-size:18px 18px,auto}
+/* Chaque partie : un bandeau coloré */
+.grp{font-size:21px;letter-spacing:-.01em;padding:14px 18px;border-radius:16px;border-left:6px solid var(--gc);background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 16%,var(--bg)),color-mix(in srgb,var(--gc) 3%,var(--bg)) 70%);margin:52px 0 20px}
+.grp:first-of-type{margin-top:0}
+.grp::after{opacity:.6}
+/* Titres de section */
+.sh .ic{box-shadow:0 6px 16px -8px var(--gc)}
+.sh h2{font-size:25px}
+/* Les fiches : bande de couleur, ombre douce */
+.card{border-top:4px solid color-mix(in srgb,var(--gc) 40%,var(--line));background:var(--bg);box-shadow:0 1px 2px rgba(15,25,50,.05),0 8px 22px -18px rgba(15,25,50,.3);transition:border-color .18s,box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gc) 55%,var(--line));border-top-color:var(--gc);box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 30%,transparent),0 18px 38px -16px color-mix(in srgb,var(--gc) 55%,transparent)}
+.card h3{font-size:18px}
+.cl{box-shadow:0 6px 18px -12px rgba(0,0,0,.6)}
+.gold{box-shadow:0 12px 30px -22px rgba(15,25,50,.5)}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+/*/SKIN*/
+
+/*MLCSS*/
+.mfw{margin:12px 0 6px}
+.mfw.wide{margin-left:-4px;margin-right:-4px}
+.mf{display:block;width:100%;height:auto;max-height:330px;font-family:Inter,system-ui,sans-serif;overflow:visible}
+.mf text{fill:var(--ink);font-size:14.5px}
+.mf .s{font-size:14px}.mf .xs{font-size:12.8px}.mf .big{font-size:24px}
+.mf .b{font-weight:700}.mf .m{fill:var(--mute)}.mf .w{fill:#fff}
+.mf .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:12px}
+.mf .acc{fill:var(--violet)}.mf .acc2{fill:var(--orange)}
+.mf .fb{fill:var(--blue)}.mf .ft{fill:var(--teal)}.mf .fo{fill:var(--orange)}.mf .fp{fill:var(--pink)}.mf .fg{fill:var(--green)}.mf .fr{fill:var(--redl)}.mf .fa{fill:var(--amberl)}.mf .fv{fill:var(--violet)}.mf .fm{fill:var(--mute)}
+.mf .o1{fill-opacity:.1}.mf .o2{fill-opacity:.18}.mf .o3{fill-opacity:.3}
+.mf .sb{stroke:var(--blue)}.mf .st{stroke:var(--teal)}.mf .so{stroke:var(--orange)}.mf .sp{stroke:var(--pink)}.mf .sg{stroke:var(--green)}.mf .sr{stroke:var(--redl)}.mf .sv{stroke:var(--violet)}.mf .sk{stroke:var(--ink)}.mf .sm{stroke:var(--mute)}.mf .sa{stroke:var(--amberl)}
+.mf .sb,.mf .so,.mf .sp,.mf .sg,.mf .sr,.mf .sv,.mf .sk,.mf .sm,.mf .sa,.mf .st{stroke-width:1.5}
+.mf .w2{stroke-width:2}.mf .w3{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mf .w4{stroke-width:4;stroke-linecap:round}
+.mf .nf{fill:none}
+.mf .card0{fill:var(--bg2,var(--bg));stroke:var(--line);stroke-width:1.2}
+.mf .dash{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 5}
+.mf .dash2{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
+.mf .dash.so{stroke:var(--orange)}.mf .dash.sk{stroke:var(--ink)}.mf .sr.dash{stroke:var(--redl)}.mf .sv.dash2{stroke:var(--violet)}
+.mf .ar{stroke:var(--mute);stroke-width:1.6;fill:none}.mf .ar.sp{stroke:var(--pink)}.mf .ar.sv{stroke:var(--violet)}
+.mf .ah{fill:var(--mute)}
+.mf .gs1{stop-color:var(--redl)}.mf .gs2{stop-color:var(--amberl)}.mf .gs3{stop-color:var(--green)}
+.card.learn{background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 7%,var(--bg)),var(--bg) 320px)}
+.lrn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);background:color-mix(in srgb,var(--gc) 13%,transparent);border-radius:999px;padding:3px 10px 3px 8px;margin-bottom:8px}
+.lrn svg{width:14px;height:14px}
+.ana{position:relative;margin:10px 0 12px;padding:10px 14px 10px 14px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--gc) 55%,var(--line));background:color-mix(in srgb,var(--gc) 5%,var(--bg));font-size:15px;line-height:1.55}
+.ana span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:3px}
+.card.learn .why[open] summary{color:var(--gc)}
+.but{margin:10px 0 10px;padding:9px 13px;border-radius:12px;border-left:4px solid var(--gc);background:color-mix(in srgb,var(--gc) 7%,var(--bg));font-size:15px;line-height:1.55}
+.but span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:2px}
+.but svg{width:14px;height:14px}
+.lire{margin:10px 0 4px;padding:10px 14px 8px;border-radius:12px;background:color-mix(in srgb,var(--green) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--green) 35%,var(--line))}
+.lire>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.dep{margin:12px 0 4px;border:1px dashed var(--line);border-radius:12px;padding:0 12px;background:var(--bg2)}
+.dep>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--mute)}
+.dep>summary::-webkit-details-marker{display:none}
+.dep>summary::before{content:"▸";font-size:12px;transition:transform .15s}
+.dep[open]>summary::before{transform:rotate(90deg)}
+.dep>summary b{color:var(--ink);font-weight:700}
+.dep>summary svg{width:14px;height:14px}
+.dep>summary:hover{color:var(--ink)}
+.dep .snip{margin-top:0}
+a.xref{color:var(--gc);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.lire ul{margin:0;padding-left:18px}.lire li{margin:0 0 5px;font-size:14.5px;line-height:1.5}
+.mfw{cursor:zoom-in}
+.mfz{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;padding:64px 12px 24px;cursor:zoom-out;-webkit-overflow-scrolling:touch}
+.mfz svg.mf{display:block;margin:0 auto;width:clamp(720px,94vw,1200px);max-height:none;max-width:none}
+.mfz p{max-width:70ch;text-align:center;color:var(--mute);font-size:15px;margin:14px auto 0}
+.mfz .mfh{display:none;margin:0 0 10px;font-size:13px}
+@media (max-width:760px){.mfz .mfh{display:block;position:sticky;left:0}}
+.mfz .x{position:fixed;top:12px;right:14px;font:700 15px Inter,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (max-width:640px){.mfw{overflow-x:auto;-webkit-overflow-scrolling:touch}.mfw svg.mf{min-width:500px}.mfw .figcap{position:sticky;left:0}}
+/*NEWCSS*/
+.qa{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.qa details{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:0 13px}
+.qa summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;line-height:1.45}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary b{color:var(--gc);margin-right:4px}
+.qa summary::after{content:"Voir la réponse";float:right;margin-left:10px;font-size:12px;font-weight:700;color:var(--gc);opacity:.85}
+.qa details[open] summary::after{content:"Masquer"}
+.qa details>div{padding:0 0 11px;font-size:15px;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px}
+/*HERO*/
+header.top .wrap{padding-top:22px;padding-bottom:30px}
+.sub{max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stats span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:5px 12px 5px 10px;backdrop-filter:blur(4px)}
+.stats b{font-size:15px;font-weight:800}
+.stats svg{opacity:.85}
+header.top .hero{background:none;border:0;padding:0}
+.win{min-width:420px;background:rgba(11,16,32,.82);border:1px solid rgba(255,255,255,.22);border-radius:14px;overflow:hidden;color:#e6eaf2;box-shadow:0 28px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.15)}
+.wbar{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 12px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#c3cce0}
+.wdot{width:9px;height:9px;border-radius:3px;background:var(--hc,#7aa7ff)}
+.wc{margin-left:auto;display:flex}
+.wc i{font-style:normal;width:30px;text-align:center;opacity:.6;font-size:12px}
+.wcode{margin:0;padding:12px 16px 10px;font:13.5px/1.75 "DejaVu Sans Mono",ui-monospace,monospace;font-variant-ligatures:none;white-space:pre;background:none;border:0;color:#e6eaf2}
+.wcode .ln{display:inline-block;width:22px;color:#5d6987;user-select:none}
+.cv{color:#e6eaf2}.cn{color:#ffb86b}.cf{color:#7fd6ff}.ck{color:#c792ea}.cs{color:#9fe3b0}
+.wout{display:flex;align-items:center;gap:10px;padding:9px 16px 11px;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.22);font:13.5px "DejaVu Sans Mono",ui-monospace,monospace;color:#9fe3b0}
+.wl{font:700 11px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8b95b0}
+.caret{display:inline-block;width:8px;height:16px;background:#9fe3b0;margin-left:-6px}
+.pdhero{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.ggraph{display:block;margin:6px 4px 2px}
+.gl{fill:none;stroke-width:4;stroke-linecap:round}
+.gm{stroke:#7aa7ff}.gb{stroke:#ffa45c}
+.gc circle{fill:#0b1020;stroke:#7aa7ff;stroke-width:3.5}
+.gc.b circle{stroke:#ffa45c}
+.gc circle.mg{fill:#7aa7ff}
+.gt1{font:700 13px Inter,system-ui,sans-serif;fill:#7aa7ff}.gt1.tb{fill:#ffa45c}
+.gt2{font:600 11px "DejaVu Sans Mono",monospace;fill:#aab4cc;text-anchor:middle}.gt2.tb{fill:#ffcfa6}
+.push path{fill:none;stroke:#9fe3b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.push text{fill:#9fe3b0;text-anchor:start}
+@media (max-width:1100px){.win{min-width:0}}
+@media (max-width:600px){header.top .hero{display:none}.stats span{font-size:12.5px}}
+header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px),linear-gradient(135deg,#2a0b0a,#8c1a17 52%,#e8453c);background-size:18px 18px,auto}
+/*/HERO*/
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cpL"><circle cx="17" cy="14" r="11"/></clipPath></defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Data Studio : des tableaux de bord dans le navigateur</h1>
+      <p class="sub">Importer un fichier, construire et rendre interactif un tableau de bord, créer des champs calculés, puis relier des tables en étoile avec BigQuery.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <div class="win">
+        <div class="wbar"><span class="wdot"></span>champ calculé<span class="wc"><i>&#8212;</i><i>&#9633;</i><i>&#10005;</i></span></div>
+        <pre class="wcode"><span class="ln">1</span><span class="cv">Date_propre</span>
+<span class="ln">2</span><span class="cf">PARSE_DATE</span>(<span class="cs">"%Y-%m-%d"</span>, Date)
+<span class="ln">3</span><span class="cv">Ecart objectif</span>  <span class="cf">SUM</span>(CA) - <span class="cf">MIN</span>(Objectif)</pre>
+        <div class="wout"><span class="wl">Avril</span>+1 575 € au-dessus de l'objectif<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="tb home" href="index.html" title="Retour à l'accueil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/></svg><span class="tx">Accueil</span></a>
+    <button class="tb" id="menu" type="button" aria-label="Ouvrir le sommaire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tx">Sommaire</span></button>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Je veux… (PARSE_DATE, sélecteur, CASE, combiner)" autocomplete="off" aria-label="Rechercher">
+    </div>
+    <button class="tb" id="whyall" type="button" aria-pressed="false" title="Afficher ou masquer toutes les explications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="tx">Tous les pourquoi</span></button>
+    <button class="tb" id="resall" type="button" aria-pressed="false" title="Afficher ou masquer tous les résultats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l11 7-11 7z"/></svg><span class="tx">Tous les résultats</span></button>
+    <button class="tb" id="favall" type="button" aria-pressed="false" title="N'afficher que mes fiches favorites"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tx">Favoris</span><span class="fc" id="favcount"></span></button>
+    <details class="pdfm"><summary class="tb" title="Télécharger le mémo en PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="tx">PDF</span></summary>
+      <div><a href="pdf/memo-datastudio-court.pdf" download><b>Version courte</b><span>le code, les astuces, les pièges</span></a><a href="pdf/memo-datastudio.pdf" download><b>Version complète</b><span>avec tous les « Pourquoi ? »</span></a></div></details>
+    <button class="tb" id="theme" type="button" aria-label="Changer de thème" title="Clair / sombre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <button class="tb" id="son" type="button"></button>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" id="toc" aria-label="Sommaire"></nav>
+  <main id="main">
+    <div class="gold">
+      <h2>★ Les trois formules à connaître</h2>
+      <p>Réparer une date, calculer ce que le fichier ne contient pas, comparer à un objectif. Chacune se crée comme champ calculé, au niveau de la source.</p>
+      <div id="goldsnips"></div>
+    </div>
+    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « date », « carte », « sélecteur », « champ calculé », « MIN », « jointure »…</div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<footer>
+  <div class="wrap">
+    <p>Sources : cours de la semaine 6 du parcours Data Analyst (Data Studio 1 : premier tableau de bord ; Data Studio 2 : champs calculés ; Data Studio 3 : modélisation) et l'exercice du tableau de bord de la boutique. Les fiches marquées « Complément » ne viennent pas du cours.</p>
+    <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
+  </div>
+</footer>
+
+<script>/*SEE*/window.SEE={"mo-etoile": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"], ["powerbi.html", "mod-relation", "Créer les relations de l'étoile", "Power BI"]], "mo-dim-dates": [["powerbi.html", "mod-dates", "Marquer la table de dates", "Power BI"]], "ds-date": [["pandas-nettoyage.html", "to-datetime", "Transformer une colonne de texte en vraies dates", "Pandas"]], "cc-case": [["sql.html", "case-when", "CASE WHEN : des tranches qui viennent du métier", "SQL"]], "mo-combiner": [["sql.html", "left-join", "LEFT JOIN : tout à gauche, peut-être à droite", "SQL"]], "ds-idee": [["powerbi.html", "pbi-idee", "Du tableau Excel au tableau de bord", "Power BI"]], "ds-filtres": [["powerbi.html", "rap-filtres", "Le volet Filtres : trois niveaux", "Power BI"]]};/*/SEE*/</script>
+<script>
+{
+const c = String.raw;
+const GOLD = [["Transformer un texte en vraie date", c`PARSE_DATE("%Y-%m-%d", Date)`], ["Un indicateur qui n'existe pas dans le fichier", c`SUM(Chiffre_affaires) / COUNT(Produit)`], ["Comparer à un objectif : MIN() rend l'objectif agrégé", c`SUM(Chiffre_affaires) - MIN(Objectif_mensuel)`]];
+const GROUPS = [
+{g:"Premier tableau de bord", col:"blue", sections:[
+ {id:"decouvrir", ic:"compass", t:"Découvrir Data Studio", cards:[
+  {id:"ds-idee", u:1, t:"Data Studio, un outil de visualisation", k:"data studio looker studio google gratuit dataviz tableau de bord source connecte stockage nom",
+   lead:"**Data Studio** est l'outil gratuit de Google pour transformer des données en **tableaux de bord interactifs** : graphiques, cartes, indicateurs, filtres. On l'ouvre dans le navigateur, sur datastudio.google.com, avec un compte Google.",
+   tab:[["À savoir","Pourquoi c'est important"],["Il s'est appelé **Looker Studio** de 2022 à avril 2026","beaucoup de tutoriels utilisent encore ce nom : c'est le même outil (l'ancienne adresse redirige)"],["Il **ne stocke pas** les données","il se connecte à une source (fichier, Google Sheets, BigQuery…) et l'affiche : si la source change, le rapport suit"],["Il **ne transforme pas** les données","pas de tableur ni d'équivalent de Power Query : c'est uniquement un outil d'affichage"]],
+   why:"Ce dernier point explique beaucoup de gestes du mémo : on ne peut pas « ouvrir » les données pour les regarder, et chaque réparation passe par un champ calculé. Le nettoyage lourd se fait avant, dans un tableur, en Python ou en SQL."},
+  {id:"ds-importer", t:"Importer un fichier CSV", k:"importer csv connecteur importation de fichiers ensemble de donnees autoriser google cloud storage ajouter au rapport",
+   tab:[["Étape","Le geste"],["1","**Créer → Rapport** ; la fenêtre « Ajouter des données au rapport » s'ouvre. Renomme tout de suite le « Rapport sans nom », en haut à gauche"],["2","dans la recherche, tape **fichier** et choisis **Importation de fichiers CSV**"],["3","la première fois, **Autoriser** : les fichiers sont stockés dans Google Cloud Storage (2 Go gratuits)"],["4","**+ Ajouter un fichier**, crée un **ensemble de données** (nom libre)"],["5","quand la liste des colonnes s'affiche, **Ajouter**, puis **Ajouter au rapport**"]],
+   why:"Un **ensemble de données** est comme un classeur : on peut y déposer plusieurs CSV. S'ils ont les mêmes en-têtes, Data Studio les combine en une seule table. Le jour où arrivent les ventes de juillet, on ajoute le fichier au même ensemble, et tous les graphiques se mettent à jour sans rien reconstruire.",
+   tip:"Contrôle tout de suite un total que tu connais (ici, le chiffre d'affaires du fichier : 24 853,3). S'il est juste, l'import est bon."},
+  {id:"ds-interface", u:1, t:"Se repérer dans l'éditeur", k:"interface barre d'outils toile page panneau proprietes configuration style donnees dimension verte metrique bleue afficher modifier",
+   tab:[["Zone","Rôle"],["**Barre d'outils** (en haut)","ajouter une page, des données, un graphique, un sélecteur"],["**La page** (au centre)","le rapport, où l'on pose les éléments comme dans un logiciel de présentation"],["Panneau **Propriétés**","deux onglets : **Configuration** (quelles données afficher) et **Style** (à quoi ça ressemble)"],["Panneau **Données** (à droite)","les champs de la source : **ABC** du texte, **123** un nombre"]],
+   why:"Dans la liste des champs, les **dimensions** sont en **vert** (de quoi découper : région, produit, date) et les **métriques** en **bleu** (ce qu'on mesure : chiffre d'affaires, quantité). Une métrique doit être un nombre : c'est l'erreur n° 1 quand un graphique affiche n'importe quoi.",
+   tip:"En haut à droite, **Modifier** pour construire, **Afficher** pour voir le rendu final. Les sélecteurs ne réagissent qu'en mode Afficher."}
+ ]},
+ {id:"premiers-graphiques", ic:"chart", t:"Les premiers graphiques", cards:[
+  {id:"ds-scorecard", t:"Un indicateur clé (scorecard)", k:"scorecard valeur de reference indicateur cle kpi chiffre affaires masquer le nom du champ titre",
+   tab:[["Étape","Le geste"],["créer","glisser **Chiffre_affaires** sur la page, ou **Ajouter un graphique** → valeur de référence (scorecard)"],["vérifier","Configuration : métrique **SUM Chiffre_affaires** ; on doit lire 24 853,3"],["masquer le nom technique","Style → Libellés → **Masquer le nom du champ**"],["donner un vrai titre","Style → Titre du graphique → **Afficher le titre**"]],
+   tip:"Le panneau « Types de graphiques », en haut de la Configuration, change le type d'un graphique existant sans le refaire."},
+  {id:"ds-date", u:1, t:"Une date lue comme du texte : la réparer", k:"date texte abc parse_date parse_datetime date_propre champ calcule format date de debut incorrecte tableau inspecter",
+   lead:"À l'import, la colonne **Date** porte l'icône **ABC** : Data Studio l'a lue comme du texte, et aucun graphique dans le temps ne marchera. Changer son type ne suffit pas toujours : le graphique affiche alors « Date de début incorrecte ».",
+   s:[["Des dates AAAA-MM-JJ (2026-06-12)", c`PARSE_DATE("%Y-%m-%d", Date)`],["Des dates JJ/MM/AAAA (12/06/2026)", c`PARSE_DATE("%d/%m/%Y", Date)`],["Avec l'heure (2026-06-12 14:30:00)", c`PARSE_DATETIME("%Y-%m-%d %H:%M:%S", Date)`]],
+   tab:[["Étape","Le geste"],["1. Regarder les vraies valeurs","créer un **Tableau** temporaire, dimension Date : on y lit 2026-03-31, donc AAAA-MM-JJ"],["2. Créer le champ","**Ressource → Gérer les nouvelles sources de données → Modifier → + Ajouter un champ**, nom **Date_propre**, la formule adaptée"],["3. Enregistrer","**Enregistrer** puis **Terminé** : Date_propre a une icône de calendrier"],["4. L'utiliser","partout à la place de Date"]],
+   why:"Le réflexe à retenir : **quand le changement de type échoue, on ne force pas, on calcule**. Et pour voir ses données dans Data Studio, on crée un tableau : l'outil ne lit le fichier que pour dessiner, il n'a pas d'aperçu des lignes.",
+   tip:"Tape le nom de la colonne avec sa majuscule exacte (`Date`) : reconnu, il devient une pastille verte dans la formule. Ce sont les mêmes codes `%Y`, `%m`, `%d` qu'avec `strptime` en Python."},
+  {id:"ds-serie", t:"L'évolution dans le temps (série temporelle)", k:"serie temporelle granularite afficher le detail mois de l'annee jour courbe dents de scie zoom",
+   tab:[["Étape","Le geste"],["créer","**Ajouter un graphique → Série temporelle** ; dimension **Date_propre**, métrique Chiffre_affaires"],["changer de granularité","Dimensions - Axe X → **Afficher le détail** ; Niveau par défaut : **Mois de l'année**"]],
+   why:"Avec un point par jour, la courbe est en dents de scie : impossible de voir une tendance. Par mois, six points suffisent, et la bosse d'avril (environ 5 575 €) saute aux yeux. **Choisir la bonne granularité, c'est déjà de l'analyse.** En mode Afficher, les flèches du graphique permettent au lecteur de zoomer dans le temps."},
+  {id:"ds-repartition", t:"Camembert et classement en barres", k:"camembert graphique a secteurs barres classement tri decroissant categorie produit quantite",
+   tab:[["Graphique","Configuration","Ce qu'on lit"],["**Graphique à secteurs**","dimension Categorie, métrique Chiffre_affaires","Vêtements 55 %, Accessoires 23,1 %, Maison 16,3 %, Papeterie 5,7 %"],["**Graphique à barres**","dimension Produit, métrique Quantite, **tri** sur Quantite décroissant","du Sweat à capuche (216) au Stylo gel (119)"]],
+   tip:"Un classement se lit toujours trié : la barre la plus grande d'abord."},
+  {id:"ds-carte", t:"Une carte des régions", k:"carte geographique region sous-division du pays zone de zoom france accents google maps donnees geographiques",
+   tab:[["Étape","Le geste"],["1. Dire que Region est un lieu","dans la source, ligne Region → Type → **Données géographiques → Sous-division du pays (1er niveau)** (c'est ainsi que Data Studio appelle les régions)"],["2. Créer la carte","**Carte géographique**, dimension Region, métrique Chiffre_affaires"],["3. Centrer","Configuration → **Zone de zoom : France**"]],
+   s:[["Réparer les noms sans accents dans un champ Region_carte", c`CASE
+  WHEN Region = "Ile-de-France" THEN "Île-de-France"
+  WHEN Region = "Auvergne-Rhone-Alpes" THEN "Auvergne-Rhône-Alpes"
+  ELSE Region
+END`]],
+   trap:"Deux régions restent grises, dont l'Île-de-France, qui fait pourtant le plus gros chiffre d'affaires. Le fichier écrit « Ile-de-France » sans accent : Data Studio compare chaque nom à sa liste officielle, lettre par lettre, et ignore ce qu'il ne reconnaît pas. Quand un lieu manque sur une carte, vérifie d'abord son orthographe.",
+   tip:"Donne au champ Region_carte le même type géographique, puis remplace Region par Region_carte. Il existe aussi la **Carte Google Maps** : des bulles sur un vrai fond de carte, capable de placer des villes et des adresses."}
+ ]},
+ {id:"interactivite", ic:"filter", t:"Rendre le rapport interactif", cards:[
+  {id:"ds-selecteurs", t:"Les sélecteurs : liste déroulante et plage de dates", k:"selecteur liste deroulante plage de dates periode fixe glissante champ de controle dimension plage de dates automatique",
+   tab:[["Sélecteur","Réglage"],["**Liste déroulante**","Ajouter un sélecteur → Liste déroulante ; **Champ de contrôle : Region**"],["**Plage de dates**","Ajouter un sélecteur → Sélecteur de plage de dates ; **Période fixe** (du 12 au 14 juin 2026, par exemple)"],["Pour chaque graphique","Configuration → **Dimension « Plage de dates » : Date_propre**, et **Filtre de plage de dates par défaut : Automatique**"]],
+   why:"Un graphique ne réagit à la plage de dates que s'il sait quelle colonne est sa date : sans la dimension Date_propre, il ignore le sélecteur. Test : Hauts-de-France du 12 au 14 juin donne 109,2 € dans la scorecard, et deux parts dans le camembert.",
+   trap:"Une période **glissante** (« 7 derniers jours ») se cale sur la date du jour. Si les données s'arrêtent en juin 2026, tous les graphiques seront vides. Une période relative change de sens selon le jour où l'on ouvre le rapport."},
+  {id:"ds-qui-reagit", t:"Choisir qui réagit à quoi", k:"regrouper organisation groupe selecteur graphique fixe reference personnalise verrouiller periode ignorer les commandes",
+   lead:"Par défaut, un sélecteur agit sur **tous les graphiques de sa page**. Pour garder une scorecard « CA total de la période » qui ne bouge pas :",
+   tab:[["Méthode","Le geste"],["**Regrouper**","sélectionne ensemble le sélecteur et les graphiques qui doivent réagir (cadre à la souris ou Maj + clic) → **Organisation → Regrouper**. Le sélecteur ne pilote plus que son groupe"],["**Verrouiller la période** (pour les dates)","Configuration du graphique → Filtre de plage de dates par défaut → **Personnalisé**, avec sa propre période"]],
+   trap:"Certains tutoriels (et certaines IA) parlent d'une case « Ignorer les commandes de filtrage » : elle n'existe plus. Le regroupement fait ce travail.",
+   tip:"Pour qu'un élément (un sélecteur de dates, un logo) apparaisse sur toutes les pages : **Organisation → Placer au niveau du rapport**."},
+  {id:"ds-filtres", t:"Filtre ou sélecteur, et la part « Aucune donnée »", k:"filtre createur selecteur lecteur aucune donnee part fantome exclure valeur nulle gerer les filtres",
+   tab:[["","Sélecteur","Filtre"],["Qui l'utilise","le **lecteur**, en mode Afficher","le **créateur**, invisible pour le lecteur"],["Pour","explorer","retirer pour de bon : lignes de test, commandes annulées"]],
+   lead:"Un camembert affiche une part « Aucune donnée », alors que le fichier n'a aucune case vide. D'abord, **rafraîchis la page (F5)** : souvent, c'est un simple bug d'affichage.",
+   s:[["Si elle reste : un filtre d'exclusion nommé filtre_vide (Configuration → Filtrer → Créer un filtre)", c`Exclure   Categorie   Égal(e) à   Aucune donnée
+OU
+Exclure   Categorie   Est une valeur nulle`]],
+   why:"Le verdict : si la part disparaît et que les totaux ne bougent pas d'un centime, c'était un fantôme d'affichage. S'ils changent, il y a de vraies lignes vides dans la source : direction le nettoyage.",
+   tip:"Tous les filtres se retrouvent dans **Ressource → Gérer les filtres**. Un filtre bien nommé est un filtre qu'on retrouve."}
+ ]},
+ {id:"finir", ic:"brush", t:"Mettre en forme et partager", cards:[
+  {id:"ds-mise-en-forme", t:"Titres, étiquettes, thème", k:"mise en forme titre libelles des donnees renommer champ crayon axes legende theme aligner meme taille grille",
+   tab:[["Je veux…","Le geste"],["un titre de rapport","barre d'outils → **Texte**"],["les valeurs sur le graphique","Style → **Afficher les libellés des données** (précision décimale, « Compresser les nombres » : 12,4 k)"],["un nom lisible à la place de « Chiffre_affaires »","Configuration → le **crayon** à gauche de la métrique (pour ce graphique) ; ou renommer le champ dans la source (pour tout le rapport)"],["des noms d'axes, une légende","Style → **Afficher le titre des axes** ; section **Légende**"],["des étiquettes coupées sous les barres","attraper la zone de tracé (cadre en pointillés) et la remonter"],["un habillage cohérent","**Thème et mise en page** → Thème (ou « Extraire un thème depuis une image »)"],["aligner des éléments","les sélectionner (Maj + clic) → **Organisation → Aligner**"]],
+   trap:"Il n'y a **aucune option** « même taille » : inutile de la chercher. Trois techniques : les guides bleus qui apparaissent quand deux tailles sont égales, **copier-coller** un graphique déjà à la bonne taille puis changer son type, et **Vue → Afficher la grille**."},
+  {id:"ds-partager", t:"Pages, partage et travail à plusieurs", k:"pages gerer les pages partager lien lecteur editeur pdf telecharger historique des versions collaboration",
+   tab:[["Je veux…","Le geste"],["plus de place","**Ajouter une page** ; renommer dans **Page → Gérer les pages** (vue globale, puis pages de détail)"],["partager","**Partager** : une adresse e-mail précise, ou un lien « Tous les utilisateurs disposant du lien » en **Lecteur**"],["travailler à plusieurs","rôle **Éditeur** : chacun voit les modifications des autres presque en direct"],["revenir en arrière","**Fichier → Historique des versions**"],["un PDF","**Fichier → Télécharger → PDF**"]],
+   trap:"Partager un rapport peut donner accès aux **données qui sont derrière**. Avec de vraies données (clients, salaires), on réfléchit avant de partager.",
+   tip:"À plusieurs, répartissez-vous les pages et mettez-vous d'accord sur qui touche à quoi."},
+  {id:"ds-csv-francais", t:"Un CSV exporté d'Excel en français", k:"csv francais point-virgule separateur virgule decimale 19,90 1990 dates jj/mm/aaaa excel google sheets",
+   tab:[["Problème","Symptôme","Solution"],["séparateur **point-virgule**","tout arrive dans une seule colonne","corriger **avant** l'import : ouvrir dans Google Sheets puis Télécharger en CSV, ou Excel → Enregistrer sous → CSV UTF-8"],["dates **JJ/MM/AAAA**","dates en texte","`PARSE_DATE(\"%d/%m/%Y\", Date)` dans un champ calculé"],["montants avec **virgule** (« 19,90 »)","**aucun** : Data Studio lit 1990","corriger **avant** l'import (rechercher-remplacer la virgule par un point)"]],
+   trap:"La virgule décimale est le piège le plus dangereux : Data Studio la prend pour un séparateur de milliers et importe 1990 au lieu de 19,90, sans le moindre message, et la valeur est irrécupérable ensuite. Après chaque import, vérifie un total que tu connais ; un total cent fois trop grand, c'est la virgule."},
+  {id:"ds-depannage", t:"Dépannage express", k:"depannage probleme connecteur dates vides graphique faux filtre ne change rien aucune donnee",
+   tab:[["Problème","Solution"],["le connecteur CSV est introuvable","chercher « fichier » ou « upload » dans la liste des connecteurs"],["les dates ne s'affichent pas, le graphique est vide","utiliser **Date_propre** à la place de Date"],["le graphique affiche n'importe quoi","vérifier la dimension et la métrique : une métrique doit être un nombre (bleu)"],["le sélecteur ne change rien","passer en mode **Afficher** ; vérifier la Dimension « Plage de dates » et les groupes"],["une part « Aucune donnée »","F5, puis un filtre d'exclusion si elle reste"]]}
+ ]}
+]},
+{g:"Les champs calculés", col:"violet", sections:[
+ {id:"champ-calcule", ic:"fx", t:"Créer un champ calculé", cards:[
+  {id:"cc-creer", u:1, t:"Le geste : un champ au niveau de la source", k:"champ calcule ajouter un champ source nom formule enregistrer panier moyen fx modifier",
+   lead:"Un **champ calculé** est une nouvelle colonne fabriquée à partir des autres : pour réparer une donnée mal importée, calculer ce que le fichier ne contient pas (une marge, un panier moyen), ou rendre le rapport vivant. Date_propre en était déjà un.",
+   s:[["Le panier moyen (nom du champ : Panier_moyen)", c`SUM(Chiffre_affaires) / COUNT(Produit)`]],
+   tab:[["Étape","Le geste"],["1","**Ressource → Gérer les nouvelles sources de données → Modifier** (le crayon) sur la ligne de la source"],["2","**+ Ajouter un champ** ; le nom dans la case **Nom du champ**, la formule dans la zone **Formule**"],["3","**Enregistrer** (une coche verte si la formule est correcte), puis **Terminé**"],["4","le champ apparaît dans le panneau Données : on le pose dans un graphique (ici une scorecard : environ 54,50 €)"]],
+   why:"Créé au niveau de la source, le champ sert dans **tous** les graphiques du rapport. Pour le corriger, même chemin, puis le bouton **fx** au bout de sa ligne : rien n'est définitif.",
+   trap:"Le nom et la formule vont dans **deux cases différentes** : n'écris jamais `Panier_moyen =` devant la formule, elle serait refusée.",
+   tip:"Un chiffre te semble faux ? Vérifie d'abord les **filtres et sélecteurs** actifs, pas la formule : un champ calculé respecte la plage de dates choisie, et 57 € peut être le panier moyen d'un seul mois."},
+  {id:"cc-couleur", u:1, t:"Dimension verte, métrique bleue", k:"dimension metrique vert bleu decouper mesurer formule decide type champ",
+   tab:[["","Dimension (verte)","Métrique (bleue)"],["Question","par quoi je découpe ?","qu'est-ce que je mesure ?"],["Exemples","Region, Categorie, Produit, Date_propre","Chiffre_affaires, Quantite, Prix_unitaire"],["Un champ calculé le devient si sa formule…","produit du texte ou une date : `CASE`, `PARSE_DATE`, `CONCAT`","produit un nombre **agrégé** : `SUM`, `AVG`"]],
+   why:"Cette distinction évite la plupart des erreurs de débutant. Dans « CA par catégorie », Categorie est la dimension, Chiffre_affaires la métrique. Et c'est elle qui explique pourquoi certaines formules sont refusées : on ne fait pas la somme d'un texte."}
+ ]},
+ {id:"nettoyer-champs", ic:"tool", t:"Nettoyer et calculer", cards:[
+  {id:"cc-nettoyer", t:"Réparer un nombre, des espaces, des vides", k:"cast replace trim upper lower coalesce nettoyer nombre texte virgule euro espaces casse vide null",
+   s:[["Un prix arrivé en texte (« 19,90 € ») : en vrai nombre", c`CAST(REPLACE(REPLACE(Prix_unitaire, " €", ""), ",", ".") AS NUMBER)`],["Des espaces et des majuscules incohérentes", c`UPPER(TRIM(Canal))`],["Remplacer les cases vides par une étiquette", c`COALESCE(Region, "Non renseignée")`]],
+   tab:[["Fonction","Rôle"],["`REPLACE(texte, a, b)`","remplace a par b"],["`CAST(… AS NUMBER)`","transforme un texte en nombre"],["`TRIM(texte)`","enlève les espaces au début et à la fin"],["`UPPER` / `LOWER`","majuscules / minuscules"],["`COALESCE(a, b)`","la première valeur non vide"]],
+   why:"Ces formules se lisent **de l'intérieur vers l'extérieur** : le REPLACE intérieur retire « € », l'extérieur change la virgule en point, CAST convertit. Sans TRIM, « Boutique », « boutique » et « Boutique  » seraient trois canaux différents."},
+  {id:"cc-agregations", t:"Les fonctions d'agrégation", k:"sum avg min max count count_distinct agregation moyenne nombre valeurs uniques ratio",
+   tab:[["Fonction","Calcule","Sur les ventes de la boutique"],["`SUM`","la somme","SUM(Chiffre_affaires) = 24 853,30 €"],["`AVG`","la moyenne","AVG(Prix_unitaire) ≈ 14,08 €"],["`MIN` / `MAX`","le plus petit / le plus grand","2,50 € / 39,90 €"],["`COUNT`","le nombre de lignes","COUNT(Produit) = 456 ventes"],["`COUNT_DISTINCT`","le nombre de valeurs uniques","COUNT_DISTINCT(Produit) = 10 produits"]],
+   why:"Le plus souvent, pas besoin de formule : dans un graphique, on clique sur « SUM » sous le champ et on choisit Moyenne, Minimum ou Maximum. Pour un ratio comme le panier moyen, on divise **deux agrégats** (une somme par un comptage), jamais deux colonnes ligne à ligne.",
+   tip:"Trois scorecards côte à côte (prix minimum, moyen, maximum) montrent l'étendue d'une gamme en un coup d'œil."},
+  {id:"cc-case", t:"Ranger avec CASE", k:"case when then else end gamme de prix contains_text categorie maison condition ordre",
+   s:[["Une gamme de prix (nom du champ : Gamme de prix)", c`CASE
+  WHEN Prix_unitaire < 10 THEN "Petit prix"
+  WHEN Prix_unitaire < 25 THEN "Gamme moyenne"
+  ELSE "Premium"
+END`],["Regrouper d'après un mot du nom", c`CASE
+  WHEN CONTAINS_TEXT(Produit, "shirt") THEN "Textile"
+  WHEN CONTAINS_TEXT(Produit, "Mug") THEN "Maison"
+  ELSE "Autre"
+END`]],
+   why:"Les conditions sont testées **dans l'ordre**, la première vraie gagne, et ELSE ramasse le reste. Un article à 19,90 € n'est pas sous 10, mais sous 25 : « Gamme moyenne ». Le résultat est une nouvelle dimension pour découper les graphiques.",
+   trap:"Va toujours **du plus restrictif au plus large**. Si `< 25` venait en premier, les petits prix tomberaient dedans. Et pour compter les produits par gamme, choisis l'agrégation « Nombre de valeurs distinctes » sur Produit : sinon tu comptes des lignes de vente."},
+  {id:"cc-part", t:"La part de chaque catégorie, sans formule", k:"pourcentage du total calcul de comparaison part categorie",
+   lead:"Dans un graphique, clique sur la métrique Chiffre_affaires, puis **Calcul de comparaison → Pourcentage du total**. Vêtements affiche alors environ 55 %.",
+   tip:"Pour un vrai taux entre deux sous-ensembles filtrés (la part des ventes en boutique, par exemple), un champ calculé ne suffit pas : on passe par la **combinaison de données** (partie suivante)."},
+  {id:"cc-objectif", t:"Un objectif et un écart", k:"objectif ecart what-if min agregat non agrege periode fixe mois parametre",
+   s:[["Un champ Objectif_mensuel", c`4000`],["Un champ Ecart objectif", c`SUM(Chiffre_affaires) - MIN(Objectif_mensuel)`]],
+   tab:[["Mois 2026","Chiffre d'affaires","Écart à l'objectif"],["janvier","3 432,90 €","−567,10"],["février","3 795,10 €","−204,90"],["mars","4 069,70 €","+69,70"],["avril","5 575,00 €","+1 575,00"],["mai","4 077,70 €","+77,70"],["juin","3 902,90 €","−97,10"]],
+   why:"Pourquoi `MIN(Objectif_mensuel)` et pas `Objectif_mensuel` ? `SUM(Chiffre_affaires)` est un agrégat (un seul nombre pour plusieurs lignes), alors qu'Objectif_mensuel est une valeur répétée sur chaque ligne : Data Studio refuse de mélanger les deux. MIN la transforme en agrégat, et comme elle vaut 4000 partout, son minimum vaut 4000.",
+   trap:"L'objectif est mensuel : l'écart n'a de sens que sur **un mois complet**, choisi en période fixe. Avec « Depuis le début du mois », sur des données qui s'arrêtent en juin 2026, on obtiendrait −4 000 : un mois sans vente.",
+   tip:"Pour que le lecteur règle lui-même l'objectif, Data Studio propose des **paramètres** (Ajouter un paramètre, en bas du panneau Données) : un curseur ou une zone de saisie."}
+ ]},
+ {id:"dynamique", ic:"bolt", t:"Titres et couleurs qui réagissent", cards:[
+  {id:"cc-titre", t:"Un titre qui se réécrit selon les filtres", k:"titre dynamique concat min max dimension metrique agregat cast text round count_distinct if apostrophe guillemets",
+   s:[["Un champ Titre dynamique", c`CONCAT(
+  "Chiffre d'affaires en ",
+  IF(COUNT_DISTINCT(Region) > 1, "France", MIN(Region)),
+  " du ", CAST(MIN(Date_propre) AS TEXT),
+  " au ", CAST(MAX(Date_propre) AS TEXT),
+  " : ", CAST(ROUND(SUM(Chiffre_affaires), 2) AS TEXT), " €"
+)`],["Un message selon le résultat", c`CASE
+  WHEN SUM(Chiffre_affaires) >= 4000 THEN "Objectif atteint"
+  ELSE "Sous l'objectif"
+END`]],
+   why:"On ne peut pas mélanger dans un même CONCAT une dimension (non agrégée) et un SUM (agrégé). L'astuce : envelopper chaque dimension dans **MIN()** ou MAX(). Sur du texte, MIN(Region) donne la première région par ordre alphabétique ; si le lecteur a filtré sur la Bretagne, il n'en reste qu'une, et le titre affiche « Bretagne ». Résultat : « Chiffre d'affaires en Hauts-de-France du 2026-01-02 au 2026-06-25 : 4719 € ».",
+   trap:"Un texte entre apostrophes ne peut pas contenir d'apostrophe : Data Studio croit qu'il s'arrête là. Pour « d'affaires » ou « l'objectif », entoure le texte de **guillemets doubles**. Si une formule est refusée, c'est souvent ça.",
+   tip:"Pose ce champ dans une scorecard en haut de page, nom du champ masqué : le titre suit les sélecteurs. Il n'est jamais vide, car un sélecteur de dates a toujours une période par défaut."},
+  {id:"cc-couleurs", t:"Colorer un chiffre selon sa valeur", k:"mise en forme conditionnelle couleur vert rouge regle superieur inferieur feu tricolore",
+   tab:[["Étape","Le geste"],["1","sélectionner la scorecard ou le tableau → Style → **Mise en forme conditionnelle → Ajouter une mise en forme**"],["2","Valeurs **SUPÉRIEUR À 0** → police verte"],["3","une seconde règle : **INFÉRIEUR À 0** → police rouge"]],
+   why:"L'écart à l'objectif s'affiche en rouge quand il manque du chiffre d'affaires, en vert sinon, sans aucun calcul en plus : le réflexe « feu tricolore » des bons tableaux de bord. Sur tout le mois d'avril, l'écart (+1 575) passe au vert.",
+   trap:"La couleur seule ne suffit pas pour un daltonien : garde le signe (+ ou −) bien visible, ou ajoute un mot comme « Objectif atteint »."},
+  {id:"cc-memo", t:"Les fonctions à garder sous la main", k:"memo fonctions cast replace trim upper coalesce sum avg min max count round case concat contains_text if parse_date",
+   tab:[["Fonction","À quoi elle sert","Exemple"],["`CAST(X AS NUMBER)`","texte → nombre","`CAST(Prix AS NUMBER)`"],["`REPLACE(t, a, b)`","remplacer un texte","`REPLACE(Prix, \",\", \".\")`"],["`TRIM` / `UPPER` / `LOWER`","espaces, casse","`UPPER(TRIM(Canal))`"],["`COALESCE(a, b)`","remplacer les vides","`COALESCE(Region, \"N/R\")`"],["`SUM` / `AVG` / `MIN` / `MAX`","agréger","`AVG(Prix_unitaire)`"],["`COUNT` / `COUNT_DISTINCT`","compter / compter les uniques","`COUNT_DISTINCT(Produit)`"],["`ROUND(X, n)`","arrondir","`ROUND(SUM(CA), 2)`"],["`CASE WHEN … END`","conditions","gammes de prix"],["`IF(cond, a, b)`","si… alors a, sinon b","`IF(COUNT_DISTINCT(Region) > 1, \"France\", MIN(Region))`"],["`CONCAT(a, b, …)`","coller des textes","titres dynamiques"],["`CONTAINS_TEXT(t, m)`","le texte contient-il le mot ?","`CONTAINS_TEXT(Produit, \"Mug\")`"],["`PARSE_DATE(format, t)`","texte → date","`PARSE_DATE(\"%Y-%m-%d\", Date)`"]]}
+ ]}
+]},
+{g:"Modéliser avec BigQuery", col:"green", sections:[
+ {id:"pourquoi-modeliser", ic:"layers", t:"Pourquoi modéliser", cards:[
+  {id:"mo-pourquoi", u:1, t:"Du fichier plat au modèle en étoile", k:"modeliser fichier plat repetition oltp olap transactionnel analytique etoile entrepot",
+   lead:"Dans le fichier de ventes, chaque ligne répète le nom du produit, sa catégorie et son prix. Si le prix change, il faut le corriger partout ; le fichier gonfle ; et un produit jamais vendu ne peut pas exister.",
+   tab:[["","Transactionnel (OLTP)","Analytique (OLAP)"],["Image","la caisse du magasin","le tableau de bord du patron"],["Travail","écrire vite et juste, une vente à la fois","lire et agréger beaucoup d'historique"],["Organisation","normalisée","**schéma en étoile**, alimenté par un ETL"],["Sa question","« enregistre cette vente, maintenant »","« analyse toutes les ventes dans le temps »"]],
+   why:"On sépare les deux mondes pour que les gros calculs ne ralentissent pas la caisse pendant que les clients paient, et pour donner aux analystes une structure stable. Sur 456 lignes, le gain de vitesse est invisible : le vrai bénéfice est la **clarté** (un prix écrit à un seul endroit). La performance devient décisive à partir de millions de lignes."},
+  {id:"mo-etoile", u:1, fig:"etoile", t:"Faits, dimensions, clés", k:"table de faits fact dimension dim cle de jointure etoile flocon fact_ventes dim_produits dim_dates",
+   tab:[["Mot","Ce que c'est","Ici"],["**Table de faits** (`fact_`)","les événements : longue, surtout des nombres et des clés","fact_ventes : une ligne par vente (456)"],["**Table de dimension** (`dim_`)","ce qui décrit : courte, du texte","dim_produits (10 lignes), dim_dates (un jour par ligne)"],["**Clé de jointure**","la colonne commune qui relie les deux","id_produit, id_date"]],
+   why:"La table de faits au centre, les dimensions autour, reliées par les clés : on dirait une étoile, d'où le nom. C'est le modèle de référence de la BI, le même que dans le mémo SQL et dans Power BI. Quand des dimensions ont elles-mêmes des dimensions, on parle de **flocon**."}
+ ]},
+ {id:"bigquery", ic:"cloud", t:"Lire les données dans BigQuery", cards:[
+  {id:"mo-sandbox", t:"Ouvrir BigQuery Sandbox", k:"bigquery sandbox bac a sable console google cloud validation en deux etapes my first project api requete sql gratuit",
+   tab:[["Étape","Le geste"],["1","console.cloud.google.com/bigquery avec son compte Google"],["2","si l'écran « Accès à Google Cloud bloqué » s'affiche : activer la **validation en deux étapes**, attendre une minute, actualiser"],["3","accepter les conditions : un projet **My First Project** est créé (avec un identifiant unique)"],["4","si une page « BigQuery API » propose **Activer** : activer (c'est gratuit)"],["5","dans BigQuery Studio : **Requête SQL** ouvre l'éditeur"]],
+   s:[["Vérifier l'accès à la table partagée", c`SELECT SUM(Chiffre_affaires)
+FROM ${"`"}data-quest-tiphaine.simplon_data_studio.vente_boutique${"`"}`]],
+   why:"Le **Sandbox** est gratuit, sans carte bancaire : 1 To de requêtes par mois et 10 Go de stockage. La table vit dans un autre projet : elle n'apparaît pas dans ton arborescence, on la lit par son chemin complet **projet.dataset.table**. Ton projet sert à « payer » la requête (gratuitement), le projet de la formation fournit les données. Résultat attendu : 24 853,30.",
+   trap:"La table s'appelle **vente_boutique**, au singulier, alors que le fichier s'appelait ventes_boutique. Recopie le chemin tel quel, avec ses accents graves autour."},
+  {id:"mo-identifiant", t:"Pas d'identifiant ? On en fabrique un", k:"identifiant cle dense_rank fabriquer id produit rattrapage regle d'or cle primaire",
+   lead:"La table contient le nom du produit, mais aucun identifiant. Pour relier proprement les tables, il faut une clé : on la fabrique en SQL avec **DENSE_RANK**, qui numérote les produits par ordre alphabétique (1 = Carnet A5, 2 = Casquette…).",
+   why:"C'est un cas de **rattrapage**. En entreprise, les tables ont presque toujours leurs identifiants (les clés primaires de la base). La règle d'or : **si un identifiant existe, on le garde ; sinon seulement, on en crée un.** En recréer un à chaque import serait risqué : il pourrait changer d'une fois sur l'autre et casser les liens."}
+ ]},
+ {id:"trois-tables", ic:"key", t:"Construire l'étoile en SQL", cards:[
+  {id:"mo-dim-produits", t:"La dimension produits", k:"dim_produits requete personnalisee connecteur bigquery select distinct dense_rank renommer source",
+   s:[["Requête personnalisée dans Data Studio", c`SELECT
+  DENSE_RANK() OVER (ORDER BY Produit) AS id_produit,
+  Produit AS nom_produit,
+  Categorie AS categorie,
+  Prix_unitaire AS prix_unitaire
+FROM (
+  SELECT DISTINCT Produit, Categorie, Prix_unitaire
+  FROM ${"`"}data-quest-tiphaine.simplon_data_studio.vente_boutique${"`"}
+)`]],
+   tab:[["Étape","Le geste"],["1","Data Studio : **Ajouter des données → BigQuery → REQUÊTE PERSONNALISÉE** (pas une table directement)"],["2","projet de facturation : **My First Project** ; coller la requête ; Ajouter, Ajouter au rapport"],["3","renommer la source **dim_produits** : Ressource → Gérer les sources de données ajoutées → Modifier → clic sur le nom en haut à gauche"]],
+   why:"`SELECT DISTINCT` garde une ligne par produit (10 au lieu de 456), `DENSE_RANK` donne le numéro, `AS` renomme proprement. Rien n'est copié chez toi : Data Studio garde la requête et relit les données quand il en a besoin."},
+  {id:"mo-dim-dates", t:"La dimension dates : un vrai calendrier", k:"dim_dates calendrier generate_date_array unnest extract dayofweek isoweek est_weekend nom du mois table de dates",
+   s:[["Un jour par ligne, de la première vente à aujourd'hui", c`SELECT
+  d AS id_date,
+  EXTRACT(YEAR FROM d) AS annee,
+  EXTRACT(QUARTER FROM d) AS trimestre,
+  EXTRACT(MONTH FROM d) AS mois,
+  CASE EXTRACT(MONTH FROM d)
+    WHEN 1 THEN 'janvier' WHEN 2 THEN 'février' WHEN 3 THEN 'mars'
+    WHEN 4 THEN 'avril' WHEN 5 THEN 'mai' WHEN 6 THEN 'juin'
+    WHEN 7 THEN 'juillet' WHEN 8 THEN 'août' WHEN 9 THEN 'septembre'
+    WHEN 10 THEN 'octobre' WHEN 11 THEN 'novembre' WHEN 12 THEN 'décembre'
+  END AS nom_mois,
+  EXTRACT(DAY FROM d) AS jour,
+  EXTRACT(DAYOFWEEK FROM d) AS jour_semaine,   -- 1 = dimanche … 7 = samedi
+  EXTRACT(ISOWEEK FROM d) AS num_semaine,
+  CASE WHEN EXTRACT(DAYOFWEEK FROM d) IN (1, 7) THEN 1 ELSE 0 END AS est_weekend
+FROM (
+  SELECT GENERATE_DATE_ARRAY(MIN(Date), GREATEST(MAX(Date), CURRENT_DATE()), INTERVAL 1 DAY) AS jours
+  FROM ${"`"}data-quest-tiphaine.simplon_data_studio.vente_boutique${"`"}
+), UNNEST(jours) AS d`]],
+   tab:[["Power BI (DAX)","BigQuery (SQL)"],["`CALENDARAUTO()`","`GENERATE_DATE_ARRAY(MIN, MAX)` + `UNNEST`"],["`ADDCOLUMNS(…)`","les colonnes du SELECT"],["`YEAR` / `MONTH` / `DAY`","`EXTRACT(YEAR / MONTH / DAY FROM d)`"],["`WEEKDAY`","`EXTRACT(DAYOFWEEK FROM d)`"]],
+   why:"`GENERATE_DATE_ARRAY` fabrique **tous les jours** entre la première et la dernière date, pas seulement ceux où il y a eu une vente : aucun trou dans les analyses. `UNNEST` transforme cette liste en lignes. La date est unique : elle sert directement de clé.",
+   tip:"En entreprise, ce calendrier est une **vraie table**, calculée une fois et stockée (`CREATE TABLE`), à laquelle on ajoute les jours fériés ou les vacances. Ici c'est une requête recalculée à chaque fois, parce que le Sandbox est en lecture seule."},
+  {id:"mo-fact", t:"La table de faits", k:"fact_ventes table de faits mesures cles dense_rank meme numerotation",
+   s:[["Les mesures, les axes et les clés", c`SELECT
+  Date AS id_date,
+  DENSE_RANK() OVER (ORDER BY Produit) AS id_produit,
+  Region AS region,
+  Canal AS canal,
+  Quantite AS quantite,
+  Chiffre_affaires AS chiffre_affaires
+FROM ${"`"}data-quest-tiphaine.simplon_data_studio.vente_boutique${"`"}`]],
+   why:"Toujours 456 lignes, mais allégées : le nom du produit et son prix vivent maintenant dans dim_produits. Source à nommer **fact_ventes**.",
+   trap:"L'id_produit doit être calculé avec **exactement le même** `DENSE_RANK() OVER (ORDER BY Produit)` que dans dim_produits : même produit, même numéro des deux côtés. Sinon, les clés ne correspondent plus."}
+ ]},
+ {id:"combiner", ic:"link", t:"Relier les tables dans Data Studio", cards:[
+  {id:"mo-combiner", fig:"combiner", t:"Combiner les données (une jointure gauche)", k:"combiner les donnees fusion blending jointure externe gauche left join cle table 1 table 3 dimensions",
+   tab:[["Étape","Le geste"],["1","**Ressource → Gérer les combinaisons → Ajouter une combinaison**"],["2","Table 1 **fact_ventes** : dimensions id_date, id_produit, region, canal ; métriques quantite, chiffre_affaires"],["3","**Joindre une autre table** : dim_produits (id_produit, nom_produit, categorie), en **dimensions**"],["4","configurer : **Externe gauche**, id_produit = id_produit"],["5","Table 3 **dim_dates** (id_date, annee, mois, nom_mois, est_weekend en dimensions), reliée à la **Table 1** sur id_date"],["6","nommer la combinaison **Ventes enrichies** ; vérifier une scorecard : 24 853,30"]],
+   why:"Une **jointure externe gauche** garde toutes les lignes de la table de gauche (les ventes) et y accroche les descriptions des dimensions. La clé doit exister des deux côtés avec les mêmes valeurs (les noms de colonnes peuvent différer), et Data Studio ne relie que par égalité. Si une vente porte un identifiant absent de la dimension, elle est gardée mais ses descriptions restent vides : d'où le contrôle du total, qui ne doit pas bouger.",
+   trap:"Une clé comme id_produit est une **étiquette**, pas un nombre à additionner : mets-la en dimension. Data Studio propose les colonnes numériques de dim_dates en métriques bleues : glisse-les en dimensions, sinon « CA par mois » ne marchera pas. Et relie dim_dates à la **Table 1** (les faits), pas à dim_produits : c'est ce qui fait l'étoile."},
+  {id:"mo-exploiter", t:"Ce que le modèle permet", k:"exploiter modele ca par categorie par mois week-end semaine enrichir dimension dbt data engineer analyste",
+   tab:[["Graphique","Possible parce que…"],["CA par catégorie (Vêtements ≈ 55 %)","la catégorie vient de dim_produits, le CA de fact_ventes"],["CA par mois ou par trimestre","le mois vient de dim_dates (trier par le numéro du mois)"],["week-end ou semaine","est_weekend : impossible dans le fichier plat d'origine"]],
+   why:"Pour ajouter une marque ou un fournisseur aux produits, on modifie seulement dim_produits, sans toucher aux 456 ventes : c'est toute la force du modèle. Séparer puis recombiner peut sembler tourner en rond ; dans la vraie vie, soit l'étoile existe déjà (construite par des data engineers, souvent avec dbt) et l'analyste la combine et la visualise, soit il relie lui-même les tables."}
+ ]}
+]}
+];
+
+
+/* ---------------- Outils ---------------- */
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt0 = (s) => esc(s).split(/(`[^`]+`)/).map((p) => p.startsWith("`") && p.endsWith("`") && p.length > 1 ? "<code>" + p.slice(1, -1) + "</code>" : p.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")).join("");
+const fmt = (s) => fmt0(s).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a class="xref" href="#$1" data-go="$1">$2</a>');
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function hl(src){
+  const re = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(from|import|as|def|return|if|else|and|or|not|in|lambda|True|False|None)\b|\b(\d+(?:\.\d+)?)\b|\b(pd|np|df)\b/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    out += '<span class="' + (m[1] ? "ts" : m[2] ? "tk" : m[3] ? "tn" : "tf") + '">' + esc(m[0]) + "</span>";
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const P = {file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 4v16"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',dots:'<circle cx="5" cy="16" r="1.8"/><circle cx="9" cy="13" r="1.8"/><circle cx="13" cy="15" r="1.8"/><circle cx="20" cy="5" r="2"/>',cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>',pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h1M14 12h1M9 16h1M14 16h1"/>',tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',group:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/>',check:'<path d="M4 12l5 5L20 6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',scale:'<path d="M12 3v18M5 21h14M4 8h16"/><path d="M4 8l-2 6a3 3 0 0 0 4 0zM20 8l-2 6a3 3 0 0 0 4 0z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/>',loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',venn:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',fx:'<path d="M14 4c-3 0-4 2-4 5v11M7 10h7M15 13l5 6M20 13l-5 6"/>',bolt:'<path d="M13 3L4 14h7l-1 7 9-11h-7z"/>',pkg:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',brush:'<path d="M4 20c3 0 5-1 5-4a3 3 0 0 1 3-3l8-8-2-2-8 8a3 3 0 0 1-3-3"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19l-3 1 1-3 7.5-7.5a4 4 0 0 1-3-3z"/><path d="M5 5l4 4"/>',braces:'<path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/>',terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',window:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',cloud:'<path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4.2 1.5 4.5 4"/>',refresh:'<path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',rocket:'<path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 13l2 2M14.5 4.5c3-1.5 5-1.5 5-1.5s0 2-1.5 5L12 14l-4-4z"/><circle cx="15" cy="9" r="1.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',split:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 15h18"/>',chart:'<path d="M4 20V4M4 20h16"/><circle cx="8" cy="15" r="1.3"/><circle cx="12" cy="11" r="1.3"/><circle cx="17" cy="8" r="1.3"/><path d="M6 17L19 6"/>',ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'};
+const icon = (k, s) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (P[k] || "") + "</svg>";
+const ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const ICON_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const ICON_TIP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+const ICON_TRAP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
+/*OUT*/const OUT = {};
+/*/OUT*/
+const SNIPS = [];
+const ICON_RUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+function result(key){
+  const r = OUT[key]; if (!r) return "";
+  let h = '<p class="rt">Résultat</p>';
+  if (r.ctx) h += '<div class="ctx"><span class="tag">Avec</span><pre>' + hl(r.ctx) + "</pre></div>";
+  r.out.forEach((o) => {
+    if (o[0] === "o" || o[0] === "v") h += "<pre>" + esc(o[1]) + "</pre>";
+    else if (o[0] === "t") h += '<div class="tw">' + o[1] + "</div>";
+    else if (o[0] === "img") h += '<img src="' + o[1] + '" alt="' + esc(o[2] || "Graphique du résultat") + '">';
+    else if (o[0] === "e") h += '<pre class="err">' + esc(o[1]) + "</pre>";
+    else if (o[0] === "a") h += '<div class="alt"><span class="tag">Puis</span><pre>' + hl(o[1]) + "</pre></div>";
+    else if (o[0] === "i") h += '<p class="info">' + fmt(o[1]) + "</p>";
+    else if (o[0] === "l") h += '<div class="lire"><span>Comment lire ce résultat</span><ul>' + o[1].split("\n").map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ul></div>";
+  });
+  return h;
+}
+let nRes = 0;
+function snip([lab, code], key){
+  SNIPS.push(code);
+  const id = "r" + (nRes++), has = !!OUT[key];
+  return '<div class="snip"><p class="lab">' + fmt(lab) + '</p><div class="cl"' + (has ? ' data-r="' + id + '"' : "") + '><pre><code>' + hl(code) + "</code></pre>"
+    + (has ? '<button class="run" type="button" aria-expanded="false" aria-controls="' + id + '" title="Voir le résultat" aria-label="Voir le résultat : ' + esc(lab) + '">' + ICON_RUN + "</button>" : "")
+    + '<button class="cp" type="button" data-i="' + (SNIPS.length - 1) + '" title="Copier" aria-label="Copier : ' + esc(lab) + '">' + ICON_COPY + "<span>Copié</span></button></div>"
+    + (has ? '<div class="res" id="' + id + '" hidden>' + result(key) + "</div>" : "") + "</div>";
+}
+function venn(kind){
+  const L = '<circle cx="17" cy="14" r="11"', R = '<circle cx="31" cy="14" r="11"', f = ' fill="var(--teal)" fill-opacity=".45"', o = ' fill="none" stroke="var(--teal)" stroke-width="1.6"/>';
+  const fill = kind === "left" ? L + f + "/>" : kind === "right" ? R + f + "/>" : kind === "inner" ? R + f + ' clip-path="url(#cpL)"/>' : L + f + "/>" + R + f + "/>";
+  return '<svg width="48" height="28" viewBox="0 0 48 28" aria-label="' + kind + '">' + fill + L + o + R + o + "</svg>";
+}
+const cell = (v) => v.startsWith("@venn:") ? venn(v.slice(6)) : fmt(v);
+const table = (rows) => '<div class="tbl"><table><thead><tr>' + rows[0].map((h) => "<th>" + fmt(h) + "</th>").join("") + "</tr></thead><tbody>"
+  + rows.slice(1).map((r) => "<tr>" + r.map((v, j) => '<td data-l="' + esc(rows[0][j].replace(/`/g, "")) + '">' + cell(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+
+/* Schémas du mémo : SVG en ligne, couleurs du thème (clair / sombre). */
+const SV = (vb, body, cap, cls) => '<figure class="mfw' + (cls ? " " + cls : "") + '"><svg class="mf" viewBox="' + vb + '" role="img" aria-label="' + cap.replace(/<[^>]+>/g, "").replace(/"/g, "") + '">' + body + '</svg><figcaption class="figcap">' + cap + "</figcaption></figure>";
+const TX = (x, y, s, cls, anc) => '<text x="' + x + '" y="' + y + '"' + (cls ? ' class="' + cls + '"' : "") + (anc ? ' text-anchor="' + anc + '"' : "") + ">" + s + "</text>";
+const BOX = (x, y, w, h, cls, r) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 10 : r) + '" class="' + cls + '"/>';
+const AR = (x1, y1, x2, y2, cls) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + (cls || "ar") + '" marker-end="url(#mfa)"/>';
+const DEFS = '<defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>';
+const DOT = (x, y, cls, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 6) + '" class="' + cls + '"/>';
+const SQ = (x, y, cls) => '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="12" rx="2" class="' + cls + '"/>';
+const TRI = (x, y, cls) => '<path d="M' + x + " " + (y - 7) + "L" + (x + 7) + " " + (y + 6) + "L" + (x - 7) + " " + (y + 6) + 'z" class="' + cls + '"/>';
+
+const FIGS = {
+  /* L'étoile de la boutique */
+  etoile: () => SV("0 0 620 210", DEFS
+    + BOX(230, 70, 160, 70, "fa o2 sa", 10) + TX(310, 98, "fact_ventes", "b", "middle") + TX(310, 117, "456 ventes", "xs m", "middle") + TX(310, 132, "id_date, id_produit…", "xs m", "middle")
+    + BOX(20, 80, 160, 50, "fb o1 sb", 10) + TX(100, 103, "dim_dates", "s b", "middle") + TX(100, 120, "un jour par ligne", "xs m", "middle")
+    + BOX(440, 80, 160, 50, "fb o1 sb", 10) + TX(520, 103, "dim_produits", "s b", "middle") + TX(520, 120, "10 produits", "xs m", "middle")
+    + '<line x1="180" y1="105" x2="230" y2="105" class="ar"/><line x1="390" y1="105" x2="440" y2="105" class="ar"/>'
+    + TX(205, 97, "id_date", "xs m", "middle") + TX(415, 97, "id_produit", "xs m", "middle")
+    + TX(310, 175, "les faits au centre, les dimensions autour", "xs m", "middle"),
+    "Le prix et la catégorie ne sont plus répétés : ils vivent une seule fois dans dim_produits."),
+
+  /* La combinaison = jointure gauche */
+  combiner: () => {
+    let h = DEFS;
+    const F = [["vente 1", "id 3"], ["vente 2", "id 1"], ["vente 3", "id 3"], ["vente 4", "id 9"]];
+    const P = { "id 1": "Carnet A5", "id 3": "Casquette" };
+    h += TX(90, 18, "fact_ventes (gauche)", "xs b", "middle") + TX(300, 18, "dim_produits", "xs b", "middle") + TX(510, 18, "Ventes enrichies", "xs b", "middle");
+    F.forEach(([v, k], i) => {
+      const y = 30 + i * 30, nom = P[k];
+      h += BOX(20, y, 140, 24, "card0", 4) + TX(90, y + 16, v + " · " + k, "xs", "middle");
+      h += BOX(420, y, 180, 24, nom ? "fg o1 sg" : "fo o1 so", 4) + TX(510, y + 16, v + " · " + (nom || "(vide)"), "xs", "middle");
+    });
+    h += BOX(240, 45, 120, 24, "fb o1 sb", 4) + TX(300, 61, "id 1 · Carnet A5", "xs", "middle") + BOX(240, 75, 120, 24, "fb o1 sb", 4) + TX(300, 91, "id 3 · Casquette", "xs", "middle");
+    h += AR(165, 80, 232, 80) + AR(368, 80, 414, 80);
+    h += TX(310, 168, "toutes les ventes sont gardées ; « id 9 » n'a pas de produit : sa description reste vide", "xs m", "middle");
+    return SV("0 0 620 180", h, "Une jointure externe gauche garde toutes les lignes de gauche et y accroche ce qu'elle trouve à droite.");
+  }
+};
+
+
+/* ---------------- Rendu ---------------- */
+const main = document.getElementById("main"), tocEl = document.getElementById("toc");
+document.getElementById("goldsnips").innerHTML = GOLD.map((p, i) => snip(p, "gold#" + i)).join("");
+let html = "", toc = "";
+const ALL = [];
+GROUPS.forEach((G, gi) => {
+  const gc = "--gc:var(--" + G.col + ")";
+  const isSteps = G.sections.some((s) => s.step);
+  const pdf = "pdf/memo-datastudio-" + (gi + 1) + "-" + norm(G.g).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
+  (window.PDFP = window.PDFP || []).push([G.g, pdf, G.col]);
+  html += '<p class="grp" data-g="' + gi + '" style="' + gc + '">' + esc(G.g) + "</p>";
+  toc += '<div class="tg" style="' + gc + '"><h4>' + esc(G.g) + "</h4>" + (G.note ? '<p class="gnote">' + esc(G.note) + "</p>" : "") + '<ol class="' + (isSteps ? "steps" : "") + '">';
+  G.sections.forEach((s) => {
+    s.g = gi;
+    const badge = s.step ? "<b>" + s.step + "</b>" : icon(s.ic, 20);
+    html += '<section class="sec" id="' + s.id + '" style="' + gc + '"><div class="sh"><span class="ic">' + badge + "</span><h2>" + esc(s.t) + "</h2>" + "" + "</div>";
+    s.cards.forEach((cd) => {
+      cd.hay = norm([cd.t, cd.k, cd.lead || "", cd.ana || "", cd.but || "", (cd.s || []).map((x) => x.join(" ")).join(" "), cd.why || "", cd.tip || "", cd.trap || "", (cd.qa || []).map((x) => x.join(" ")).join(" "), (cd.tab || []).map((x) => x.join(" ")).join(" "), s.t].join(" "));
+      html += '<article class="card' + (cd.u ? " learn" : "") + '" id="' + cd.id + '">' + (cd.u ? '<span class="lrn">' + icon("book", 14) + "Comprendre</span>" : "") + '<h3><a href="#' + cd.id + '">' + esc(cd.t) + "</a>" + (cd.comp ? '<span class="comp">Complément</span>' : "") + "</h3>"
+        + (cd.lead ? '<p class="lead">' + fmt(cd.lead) + "</p>" : "")
+        + (cd.ana ? '<div class="ana"><span>L’image</span>' + fmt(cd.ana) + "</div>" : "")
+        + (cd.fig ? FIGS[cd.fig]() : "")
+        + (cd.u && cd.tab ? table(cd.tab) : "")
+        + (cd.but ? '<div class="but"><span>' + icon("target", 14) + "Ce qu’on cherche</span>" + fmt(cd.but) + "</div>" : "")
+        + (cd.dep ? '<details class="dep"><summary>' + icon("rocket", 14) + "<b>Point de départ</b> · " + fmt(cd.dep.lab) + "</summary>" + snip(["Le code à lancer avant cette fiche", cd.dep.code], cd.id + "#dep") + "</details>" : "")
+        + (cd.s || []).map((p, i) => snip(p, cd.id + "#" + i)).join("")
+        + (!cd.u && cd.tab ? table(cd.tab) : "")
+        + (cd.qa ? '<div class="qa">' + cd.qa.map((p, i) => '<details><summary><b>' + (i + 1) + ".</b> " + fmt(p[0]) + "</summary><div>" + fmt(p[1]) + "</div></details>").join("") + "</div>" : "")
+        + ((cd.why || cd.tip || cd.trap) ? '<div class="notes">'
+          + (cd.tip ? '<div class="note tip">' + ICON_TIP + "<div><strong>Astuce.</strong> " + fmt(cd.tip) + "</div></div>" : "")
+          + (cd.trap ? '<div class="note trap">' + ICON_TRAP + "<div><strong>Piège.</strong> " + fmt(cd.trap) + "</div></div>" : "")
+          + (cd.why ? '<details class="why"' + (cd.u ? " open" : "") + '><summary>Pourquoi ?</summary><div>' + fmt(cd.why) + "</div></details>" : "")
+          + "</div>" : "")
+        + "</article>";
+    });
+    html += "</section>";
+    toc += '<li data-s="' + s.id + '"><a href="#' + s.id + '"><span class="ic">' + (s.step ? s.step : icon(s.ic, 15)) + "</span><span>" + esc(s.t) + "</span></a></li>";
+    ALL.push(s);
+  });
+  toc += "</ol></div>";
+});
+main.insertAdjacentHTML("beforeend", html);
+tocEl.innerHTML = toc;
+
+/* ---------------- Copier ---------------- */
+function fallbackCopy(txt){
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); return ok;
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".cp"); if (!b) return;
+  const txt = SNIPS[+b.dataset.i];
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (err) { ok = fallbackCopy(txt); }
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+  b.innerHTML = ICON_OK + "<span>Copié</span>"; b.classList.add("ok");
+  setTimeout(() => { b.innerHTML = ICON_COPY + "<span>Copié</span>"; b.classList.remove("ok"); }, 1400);
+});
+
+/* ---------------- Menu PDF ---------------- */
+const pdfm = document.querySelector(".pdfm");
+document.addEventListener("click", (e) => { if (pdfm.open && !pdfm.contains(e.target)) pdfm.open = false; });
+pdfm.addEventListener("click", (e) => { if (e.target.closest("a")) pdfm.open = false; });
+
+/* ---------------- Résultats : un clic sur le code ---------------- */
+function toggleRes(cl, on){
+  const res = document.getElementById(cl.dataset.r), b = cl.querySelector(".run");
+  if (on === undefined) on = res.hidden;
+  res.hidden = !on; b.setAttribute("aria-expanded", on); cl.parentElement.classList.toggle("open", on);
+}
+document.addEventListener("click", (e) => {
+  const cl = e.target.closest(".cl[data-r]"); if (!cl || e.target.closest(".cp")) return;
+  if (!e.target.closest(".run") && String(getSelection()).trim()) return;
+  toggleRes(cl);
+});
+const resBtn = document.getElementById("resall");
+resBtn.addEventListener("click", () => {
+  const on = resBtn.getAttribute("aria-pressed") !== "true";
+  resBtn.setAttribute("aria-pressed", on);
+  document.querySelectorAll(".cl[data-r]").forEach((cl) => toggleRes(cl, on));
+});
+
+/* ---------------- Surligner les mots cherchés (comme Ctrl + F) ---------------- */
+const fold1 = (ch) => ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function clearMarks(){
+  document.querySelectorAll("mark.hl").forEach((m) => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+  document.querySelectorAll("details.why[data-auto]").forEach((d) => { d.open = false; d.removeAttribute("data-auto"); });
+}
+function markIn(root, words){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: (n) => n.parentElement.closest("button, .res[hidden], .comp") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  let found = 0;
+  nodes.forEach((node) => {
+    const t = node.nodeValue; let f = ""; const map = [];
+    for (let i = 0; i < t.length; i++) { const c = fold1(t[i]); for (let k = 0; k < c.length; k++) { f += c[k]; map.push(i); } }
+    let r = [];
+    words.forEach((w) => { let i = f.indexOf(w); while (i !== -1) { r.push([map[i], map[i + w.length - 1] + 1]); i = f.indexOf(w, i + w.length); } });
+    if (!r.length) return;
+    r.sort((a, b) => a[0] - b[0]);
+    const merged = [r[0]]; r.slice(1).forEach((x) => { const l = merged[merged.length - 1]; if (x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else merged.push(x); });
+    const frag = document.createDocumentFragment(); let last = 0;
+    merged.forEach(([a, b]) => { frag.append(t.slice(last, a)); const m = document.createElement("mark"); m.className = "hl"; m.textContent = t.slice(a, b); frag.append(m); last = b; });
+    frag.append(t.slice(last)); node.replaceWith(frag); found += merged.length;
+  });
+  return found;
+}
+function highlight(words){
+  clearMarks();
+  words = words.filter((w) => w.length >= 2);
+  if (!words.length) return;
+  document.querySelectorAll(".card:not(.hide)").forEach((cd) => {
+    markIn(cd, words);
+    cd.querySelectorAll("details.why:not([open])").forEach((d) => { if (d.querySelector("mark.hl")) { d.open = true; d.setAttribute("data-auto", ""); } });
+  });
+}
+
+/* ---------------- Recherche ---------------- */
+const q = document.getElementById("q"), emptyEl = document.getElementById("empty");
+const gold = document.querySelector(".gold");
+function search(){
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  let shown = 0; const gCount = {};
+  ALL.forEach((s) => {
+    let inSec = 0;
+    s.cards.forEach((cd) => {
+      const ok = words.every((w) => cd.hay.includes(w));
+      document.getElementById(cd.id).classList.toggle("hide", !ok);
+      if (ok) inSec++;
+    });
+    document.getElementById(s.id).classList.toggle("hide", !inSec);
+    tocEl.querySelector('li[data-s="' + s.id + '"]').classList.toggle("hide", !inSec);
+    gCount[s.g] = (gCount[s.g] || 0) + inSec;
+    shown += inSec;
+  });
+  document.querySelectorAll(".grp").forEach((el) => el.classList.toggle("hide", !gCount[el.dataset.g]));
+  gold.style.display = words.length ? "none" : "";
+  emptyEl.classList.toggle("show", shown === 0);
+  highlight(words);
+}
+let wasSearching = false;
+q.addEventListener("input", () => {
+  search();
+  const s = q.value.trim() !== "";
+  if (s && !wasSearching) window.scrollTo({top: document.querySelector(".bar").offsetTop});
+  wasSearching = s;
+});
+q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; search(); wasSearching = false; } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === "Escape") document.body.classList.remove("tocopen");
+});
+
+/* ---------------- Tous les pourquoi ---------------- */
+const whyBtn = document.getElementById("whyall");
+whyBtn.addEventListener("click", () => {
+  const on = whyBtn.getAttribute("aria-pressed") !== "true";
+  whyBtn.setAttribute("aria-pressed", on);
+  document.querySelectorAll("details.why").forEach((d) => { d.open = on; });
+});
+
+/* ---------------- Sommaire : tiroir sur téléphone, section active ---------------- */
+document.getElementById("menu").addEventListener("click", () => document.body.classList.add("tocopen"));
+document.getElementById("scrim").addEventListener("click", () => document.body.classList.remove("tocopen"));
+tocEl.addEventListener("click", (e) => { if (e.target.closest("a")) document.body.classList.remove("tocopen"); });
+const secObserver = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) tocEl.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, {rootMargin: "-90px 0px -65% 0px"});
+document.querySelectorAll("section.sec").forEach((s) => secObserver.observe(s));
+
+/* ---------------- Thème ---------------- */
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+try { const t = localStorage.getItem("memo-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+themeBtn.addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("memo-theme", root.dataset.theme); } catch (e) {}
+});
+
+/* ---------------- PDF dans la version Claude ----------------
+   Sur GitHub Pages, les liens « download » marchent tout seuls.
+   Dans la version Claude, la page passe par la fenêtre de confirmation de téléchargement. */
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then((dl) => {
+    if (!dl) return;
+    document.addEventListener("click", async (e) => {
+      const a = e.target.closest("a[download]"); if (!a) return;
+      e.preventDefault();
+      try {
+        const blob = await (await fetch(a.href)).blob();
+        await dl.save({filename: a.getAttribute("href").split("/").pop(), data: blob});
+      } catch (err) { /* refusé ou indisponible : rien à faire */ }
+    });
+  }).catch(() => {});
+}
+/*UXJS*/
+(function(){
+/* ---------- Favoris (communs à tous les mémos) ---------- */
+const KEY = "memos-favoris";
+let mem = {};
+function loadF(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }
+function saveF(f){ mem = f; try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
+const memoA = document.querySelector('.pdfm a[href*="pdf/memo-"]');
+const MEMO = memoA ? memoA.getAttribute("href").match(/memo-([a-z]+)/)[1] : "memo";
+const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html", culture: "culture.html", powerbi: "powerbi.html", graphiques: "graphiques.html", datastudio: "datastudio.html"}[MEMO] || location.pathname.split("/").pop();
+const TITLE = document.querySelector(".top h1") ? document.querySelector(".top h1").textContent.trim() : document.title;
+const STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+const k = (id) => PAGE + "#" + id;
+const secOf = {};
+ALL.forEach((s) => s.cards.forEach((cd) => { secOf[cd.id] = s; }));
+document.querySelectorAll(".card").forEach((cd) => {
+  const h = cd.querySelector("h3"); if (!h || h.querySelector(".fav")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "fav"; b.innerHTML = STAR;
+  h.appendChild(b);
+});
+document.querySelectorAll(".comp").forEach((c) => { c.title = "Ne vient pas de mes cours : ajout utile"; });
+let favMode = false, favSel = "f";
+function paint(){
+  const f = loadF(); let n = 0;
+  document.querySelectorAll(".card").forEach((cd) => {
+    const on = !!f[k(cd.id)]; if (on) n++;
+    const b = cd.querySelector(".fav"); if (!b) return;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    b.title = on ? "Retirer des favoris" : "Ajouter aux favoris";
+  });
+  const fc = document.getElementById("favcount"); if (fc) fc.textContent = n || "";
+  return f;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".fav"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const cd = b.closest(".card"), f = loadF(), key = k(cd.id);
+  if (f[key]) delete f[key];
+  else { const s = secOf[cd.id]; f[key] = {page: PAGE, memo: TITLE, id: cd.id, t: cd.querySelector("h3 a").textContent, sec: s ? s.t : "", at: Date.now()}; }
+  saveF(f); paint();
+  b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 180);
+  if (favMode) search();
+}, true);
+
+/* ---------- Filtre « Favoris » branché sur la recherche ---------- */
+const emptyP = document.getElementById("empty"), emptyTxt = emptyP ? emptyP.innerHTML : "";
+const baseSearch = search;
+search = function(){
+  baseSearch();
+  if (favMode) {
+    const f = loadF(), EM = loadE(), gCount = {}; let shown = 0;
+    ALL.forEach((s) => {
+      let inSec = 0;
+      s.cards.forEach((cd) => {
+        const el = document.getElementById(cd.id);
+        if (favSel === "f" ? !f[k(cd.id)] : (EM[k(cd.id)] !== favSel)) el.classList.add("hide");
+        if (!el.classList.contains("hide")) inSec++;
+      });
+      document.getElementById(s.id).classList.toggle("hide", !inSec);
+      const li = tocEl.querySelector('li[data-s="' + s.id + '"]'); if (li) li.classList.toggle("hide", !inSec);
+      gCount[s.g] = (gCount[s.g] || 0) + inSec; shown += inSec;
+    });
+    document.querySelectorAll(".grp").forEach((el) => el.classList.toggle("hide", !gCount[el.dataset.g]));
+    gold.style.display = "none";
+    if (emptyP) {
+      emptyP.innerHTML = favSel !== "f" ? "Aucune fiche de cette couleur dans ce mémo" + (q.value.trim() ? " pour ta recherche." : " : clique sur le petit rond d'une fiche pour lui donner une couleur.") : Object.keys(f).some((x) => x.indexOf(PAGE + "#") === 0) ? "Aucun favori ne correspond à ta recherche." : "Pas encore de favori dans ce mémo : clique sur l'étoile en haut à droite d'une fiche.";
+      emptyP.classList.toggle("show", shown === 0);
+    }
+  } else if (emptyP) emptyP.innerHTML = emptyTxt;
+  applyPart();
+  layout();
+  if (typeof openG !== "undefined") { openG = null; if (typeof spy === "function") spy(); }
+  tocEl.querySelectorAll(".tg").forEach((g) => g.classList.toggle("empty", !g.querySelector("li[data-s]:not(.hide)")));
+  favBar();
+};
+const favBtn = document.getElementById("favall");
+/* Le bouton Favoris ouvre la page qui regroupe tout (★ et couleurs, tous mémos) */
+if (favBtn) {
+  const a = document.createElement("a");
+  a.id = favBtn.id; a.className = favBtn.className; a.innerHTML = favBtn.innerHTML;
+  a.href = "favoris.html?memo=" + PAGE; a.title = "Mes favoris ★ et mes fiches de couleur, tous mémos";
+  a.addEventListener("click", () => { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} });
+  favBtn.replaceWith(a);
+}
+
+/* ---------- Mode Favoris : bandeau avec le PDF de ce mémo ---------- */
+function favBar(){
+  let bar = document.getElementById("favbar");
+  if (!favMode) { if (bar) bar.remove(); return; }
+  const f = loadF(), n = Object.keys(f).filter((x) => x.indexOf(PAGE + "#") === 0).length;
+  if (!bar) { bar = document.createElement("div"); bar.id = "favbar"; bar.className = "favbar"; main.insertBefore(bar, main.firstChild); }
+  const EM = loadE(), nc = {v: 0, o: 0, r: 0}; Object.keys(EM).forEach((x) => { if (x.indexOf(PAGE + "#") === 0 && nc[EM[x]] !== undefined) nc[EM[x]]++; });
+  const NOMS = {f: ["fiche favorite", "fiches favorites"], r: ["fiche rouge", "fiches rouges"], o: ["fiche orange", "fiches orange"], v: ["fiche verte", "fiches vertes"]};
+  const cur = favSel === "f" ? n : nc[favSel];
+  bar.innerHTML = '<span class="fsel">' + ["f", "r", "o", "v"].map((x) => '<button type="button" data-fsel="' + x + '" class="' + x + (x === favSel ? " on" : "") + '"' + (x !== "f" && !nc[x] && x !== favSel ? " data-z" : "") + '>' + (x === "f" ? "★ " + n : "<i></i>" + nc[x]) + "</button>").join("") + "</span>"
+    + "<b>" + cur + " " + NOMS[favSel][cur > 1 ? 1 : 0] + "</b><span>dans ce mémo</span>" + (favSel === "f" && n ? '<a href="favoris.html?memo=' + PAGE + '" data-favpdf="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Ces favoris en PDF</a>' : "");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fsel]"); if (!b) return;
+  favSel = b.dataset.fsel; search();
+});
+function voirCouleur(c){
+  favSel = c; if (!favMode) { favMode = true; if (favBtn) favBtn.setAttribute("aria-pressed", true); }
+  search(); document.body.classList.remove("tocopen"); window.scrollTo({top: document.querySelector(".bar").offsetTop});
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-favpdf]")) { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
+
+/* ---------- Fiches en colonnes sans trous ---------- */
+const mq = matchMedia("(min-width:1400px)");
+function layout(){
+  const two = mq.matches;
+  document.querySelectorAll("section.sec").forEach((sec) => {
+    if (!sec._cards) sec._cards = Array.from(sec.querySelectorAll(".card"));
+    const old = sec.querySelector(".mcols");
+    if (!two || sec._cards.length < 2) {
+      if (old) { sec._cards.forEach((c) => sec.appendChild(c)); old.remove(); }
+      return;
+    }
+    const box = document.createElement("div"); box.className = "mcols";
+    const cols = [document.createElement("div"), document.createElement("div")];
+    cols.forEach((c) => { c.className = "mcol"; box.appendChild(c); });
+    if (old) old.replaceWith(box); else sec.appendChild(box);
+    sec._cards.forEach((c) => {
+      const t = c.classList.contains("hide") ? cols[0] : (cols[1].offsetHeight < cols[0].offsetHeight ? cols[1] : cols[0]);
+      t.appendChild(c);
+    });
+  });
+}
+let rt; let lastW = innerWidth;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40 || mq.matches !== (lastW >= 1400)) { lastW = innerWidth; layout(); } }, 200); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+/* ---------- PDF : en bas du sommaire et en bas de page ---------- */
+const parts = window.PDFP || [];
+const whole = document.querySelector('.pdfm a[href$="-court.pdf"]') ? document.querySelector('.pdfm a[href$="-court.pdf"]').getAttribute("href").replace("-court.pdf", ".pdf") : null;
+const DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const row = (name, pdf, col, all) => '<div class="prow' + (all ? " all" : "") + '" style="--gc:var(--' + col + ')"><span class="pn">' + name + '</span><a href="' + pdf.replace(".pdf", "-court.pdf") + '" download title="Version courte">court</a><a href="' + pdf + '" download title="Version complète, avec les « Pourquoi ? »">complet</a></div>';
+const rows = (whole ? row("Tout le mémo", whole, "blue", true) : "") + parts.map((p) => row(esc(p[0]), p[1], p[2])).join("");
+if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend", '<details class="tpdf"><summary>' + DL + "Télécharger en PDF</summary><div class=\"tpb\">" + rows + "</div></details>");
+
+
+/* ---------- Voir aussi ---------- */
+const SEE = window.SEE || {};
+const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f", "culture.html": "#6d3fd0", "powerbi.html": "#9c7a00", "graphiques.html": "#0e7490", "datastudio.html": "#c5221f"};
+const LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+Object.keys(SEE).forEach((id) => {
+  const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
+  cd.insertAdjacentHTML("beforeend", '<div class="see"><span>' + LINK + "Voir aussi</span>" + SEE[id].map((l) => '<a href="' + (l[0] === PAGE ? "#" + l[1] : l[0]) + '" data-page="' + l[0] + '" data-go="' + l[1] + '" style="--mc:' + (MC[l[0]] || "var(--blue)") + '">' + (l[0] === PAGE ? "" : "<b>" + esc(l[3]) + "</b>") + esc(l[2]) + "</a>").join("") + "</div>");
+});
+function flashTo(el){
+  reveal(el);
+  const go = (how) => { const bar = document.querySelector(".bar"); window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 14), behavior: how}); };
+  requestAnimationFrame(() => { go("smooth"); setTimeout(() => go("instant"), 900); setTimeout(() => go("instant"), 1150); });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700);
+}
+window.flashTo = flashTo; window.showBack = (...a) => showBack(...a);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".see a"); if (!a) return;
+  if (a.dataset.page === PAGE) {
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.go);
+    if (el && el.classList.contains("hide")) { q.value = ""; if (favMode) favBtn.click(); else search(); }
+    if (el) flashTo(el);
+  } else { try { sessionStorage.setItem("memos-goto", a.dataset.go); } catch (x) {} }
+  const from = a.closest("article.card"), h = from && from.querySelector("h3");
+  if (from) { try { sessionStorage.setItem("memos-from", JSON.stringify({p: PAGE, id: from.id, t: h ? h.textContent.trim() : ""})); } catch (x) {} }
+  if (a.dataset.page === PAGE) showBack();
+});
+/* ---------- Retour à la fiche d'où l'on vient (après un « Voir aussi ») ---------- */
+function showBack(){
+  let o = null; try { o = JSON.parse(sessionStorage.getItem("memos-from") || "null"); } catch (x) {}
+  const old = document.getElementById("backcard"); if (old) old.remove();
+  if (!o || !o.id) return;
+  const t = o.t.length > 42 ? o.t.slice(0, 40) + "…" : o.t;
+  document.body.insertAdjacentHTML("beforeend", '<div class="backcard" id="backcard"><a href="' + (o.p === PAGE ? "#" + o.id : o.p) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Retour à « ' + esc(t) + ' »</span></a><button type="button" aria-label="Fermer" title="Fermer">✕</button></div>');
+  const bc = document.getElementById("backcard");
+  const clear = () => { try { sessionStorage.removeItem("memos-from"); } catch (x) {} bc.remove(); };
+  bc.querySelector("button").addEventListener("click", clear);
+  bc.querySelector("a").addEventListener("click", (e) => {
+    if (o.p === PAGE) { e.preventDefault(); const el = document.getElementById(o.id); clear(); if (el) flashTo(el); }
+    else { try { sessionStorage.setItem("memos-goto", o.id); sessionStorage.removeItem("memos-from"); } catch (x) {} }
+  });
+}
+showBack();
+
+/* ---------- Dernière fiche vue + bouton haut de page ---------- */
+const topBtn = document.createElement("button");
+topBtn.className = "totop"; topBtn.type = "button"; topBtn.title = "Haut de page"; topBtn.setAttribute("aria-label", "Revenir en haut de la page");
+topBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+topBtn.addEventListener("click", () => { pinned = null; window.scrollTo({top: 0, behavior: "instant"}); });
+document.body.appendChild(topBtn);
+let st = null;
+function saveLast(){
+  let best = null, bt = 1e9;
+  document.querySelectorAll(".card:not(.hide)").forEach((cd) => {
+    const r = cd.getBoundingClientRect();
+    if (r.bottom > 120 && r.top < innerHeight * 0.6 && r.top < bt) { bt = r.top; best = cd; }
+  });
+  if (!best) return;
+  const s = secOf[best.id];
+  try { localStorage.setItem("memos-derniere", JSON.stringify({page: PAGE, memo: TITLE, id: best.id, t: best.querySelector("h3 a").textContent, sec: s ? s.t : "", at: Date.now()})); } catch (x) {}
+}
+addEventListener("scroll", () => {
+  topBtn.classList.toggle("show", scrollY > 250);
+  clearTimeout(st); st = setTimeout(() => { if (scrollY > 300) saveLast(); }, 700);
+}, {passive: true});
+
+/* ---------- Pastille de suivi sur chaque fiche (vert / orange / rouge) ---------- */
+const EKEY = "memos-etat", LKEY = "memos-repere";
+const LAB = {v: "Vert", o: "Orange", r: "Rouge"};
+function loadE(){ try { return JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (x) { return {}; } }
+function saveE(o){ try { localStorage.setItem(EKEY, JSON.stringify(o)); } catch (x) {} }
+const ORDERIDS = ALL.flatMap((s) => s.cards.map((c) => c.id));
+function paintPas(){
+  const E = loadE();
+  document.querySelectorAll(".card .pas").forEach((b) => {
+    const v = E[k(b.closest(".card").id)];
+    if (v) b.dataset.e = v; else delete b.dataset.e;
+    b.title = v ? "Pastille " + LAB[v].toLowerCase() + " (cliquer pour changer)" : "Mettre une pastille de couleur";
+    const M = loadL()[PAGE]; if (M && M.id === b.closest(".card").id) { b.dataset.m = "1"; b.title += " · je me suis arrêté ici"; } else delete b.dataset.m;
+  });
+  regl();
+}
+document.querySelectorAll(".card").forEach((cd) => {
+  const h = cd.querySelector("h3"); if (!h || h.querySelector(".pas")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "pas"; b.innerHTML = "<i></i>"; b.setAttribute("aria-label", "Pastille de suivi");
+  const f = h.querySelector(".fav"); h.insertBefore(b, f);
+});
+function closePas(){ document.querySelectorAll(".pasm").forEach((m) => m.remove()); }
+document.addEventListener("click", (e) => {
+  const opt = e.target.closest(".pasm button");
+  if (opt) {
+    const cd = opt.closest(".card");
+    if (opt.classList.contains("mk")) {
+      const all = loadL(); if (all[PAGE] && all[PAGE].id === cd.id) delete all[PAGE];
+      else { const sec = ALL.find((x) => x.cards.some((c) => c.id === cd.id)); all[PAGE] = {id: cd.id, t: cd.querySelector("h3 a").textContent, sec: sec ? sec.t : "", at: Date.now()}; }
+      try { localStorage.setItem(LKEY, JSON.stringify(all)); } catch (x) {}
+      closePas(); paintPas(); return;
+    }
+    const E = loadE(), key = k(cd.id);
+    if (opt.dataset.v) E[key] = opt.dataset.v; else delete E[key];
+    saveE(E); closePas(); paintPas(); if (favMode) search(); return;
+  }
+  const b = e.target.closest(".pas");
+  if (b) {
+    const open = b.querySelector(".pasm"); closePas(); if (open) return;
+    const cur = loadE()[k(b.closest(".card").id)];
+    const m = document.createElement("div"); m.className = "pasm";
+    m.innerHTML = ["v", "o", "r"].map((v) => '<button type="button" class="' + v + (cur === v ? " on" : "") + '" data-v="' + v + '" title="' + LAB[v] + '" aria-label="' + LAB[v] + '"><i></i></button>').join("")
+      + (cur ? '<button type="button" class="x" data-v="" title="Retirer" aria-label="Retirer la pastille">✕</button>' : "")
+      + (function(){ const on = (loadL()[PAGE] || {}).id === b.closest(".card").id; return '<button type="button" class="mk' + (on ? " on" : "") + '" title="' + (on ? "Retirer le repère" : "Je m\'arrête ici") + '" aria-label="' + (on ? "Retirer le repère" : "Je m\'arrête ici") + '">⚑</button>'; })();
+    b.appendChild(m); e.stopPropagation(); return;
+  }
+  if (!e.target.closest(".pasm")) closePas();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePas(); });
+
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-coul]"); if (a) { try { sessionStorage.setItem("memos-favvue", a.dataset.coul); sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
+/* ---------- Réglette : où j'en suis dans ce mémo ---------- */
+function loadL(){ try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch (x) { return {}; } }
+function regl(){
+  const toc = document.getElementById("toc"); if (!toc) return;
+  let box = document.getElementById("regl");
+  if (!box) { box = document.createElement("div"); box.id = "regl"; box.className = "regl"; toc.insertBefore(box, toc.firstChild); }
+  const L = loadL()[PAGE], E = loadE(), n = ORDERIDS.length;
+  const pos = L ? ORDERIDS.indexOf(L.id) : -1;
+  const pct = (i) => (n ? (i / n) * 100 : 0).toFixed(3) + "%", mid = (i) => (n ? ((i + 0.5) / n) * 100 : 0).toFixed(3) + "%", w = "calc(" + (n ? 100 / n : 0).toFixed(3) + "% + 0.5px)";
+  const cnt = {v: 0, o: 0, r: 0}, ticks = [];
+  ORDERIDS.forEach((id, i) => { const v = E[k(id)]; if (v) { cnt[v]++; ticks.push('<span class="rt ' + v + '" style="left:' + pct(i) + ';width:' + w + '"></span>'); } });
+  box.innerHTML = '<div class="rh"><b>Où j\'en suis</b><span>' + (pos >= 0 ? "fiche " + (pos + 1) + " / " + n : n + " fiches") + "</span></div>"
+    + '<div class="rbar" title="' + (pos >= 0 ? "Aller à mon repère" : "Pas de repère : clique sur le rond d\'une fiche, puis sur ⚑") + '">' + ticks.join("") + (pos >= 0 ? '<span class="rm" style="left:' + mid(pos) + '"></span>' : "") + "</div>"
+    + (pos >= 0 ? '<a class="rgo" href="#' + L.id + '" title="' + esc(L.t) + '">↳ ' + esc(L.t) + "</a>" : "")
+    + (cnt.v + cnt.o + cnt.r ? '<div class="rc">' + ["r", "o", "v"].filter((v) => cnt[v]).map((v) => '<a href="favoris.html?vue=' + v + '&memo=' + PAGE + '" data-coul="' + v + '" title="Voir mes fiches de cette couleur"><i class="' + v + '"></i>' + cnt[v] + "</a>").join("") + "</div>" : "");
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#regl .rbar, #regl .rgo")) return;
+  e.preventDefault();
+  const L = loadL()[PAGE], el = L && document.getElementById(L.id); if (!el) return;
+  if (el.classList.contains("hide")) { try { q.value = ""; search(); } catch (x) {} }
+  reveal(el); layout();
+  setTimeout(() => { el.scrollIntoView({block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 60);
+  document.body.classList.remove("tocopen");
+});
+addEventListener("storage", (e) => { if (e.key === EKEY || e.key === LKEY) paintPas(); });
+paintPas();
+
+/* ---------- Étiquette du langage sur chaque bloc de code ---------- */
+const SHELL = /^(git|pip|cd|python|py|ls|mkdir|uv|echo|rm|rmdir|grep|pwd|touch|cat|mv|cp|code|source|explorer|history|head|tail|find|clear|bash|deactivate|which|where|chmod|flake8|black|jupyter|Username:)(\s|$)/;
+function langOf(code){
+  const t = code.trimStart();
+  if (/^[!%]pip\b/.test(t)) return ["Notebook", "lnb"];
+  if (/^\.venv\\Scripts\\/.test(t)) return ["PowerShell", "lsh"];
+  if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
+  if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
+  if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
+  if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
+  if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
+  if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
+  if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
+  if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
+  if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
+  if (/[└├]/.test(t)) return ["Schéma", "lfi"];
+  if (/^[\w.\[\]-]+@[\w.\[\]-]+\.com$/.test(t.trim())) return ["Identifiant", "lfi"];
+  if (SHELL.test(t)) return ["Git Bash", "lsh"];
+  if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|SHOW|USE|DESCRIBE|START|SET|TRUNCATE)\b/.test(t)) return ["SQL", "lsq"];
+  return ["Python", "lpy"];
+}
+document.querySelectorAll(".snip").forEach((sn) => {
+  const lab = sn.querySelector(".lab"), code = sn.querySelector("pre code");
+  if (!lab || !code || lab.querySelector(".lang")) return;
+  const [name, cls] = langOf(code.textContent);
+  lab.insertAdjacentHTML("beforeend", '<span class="lang ' + cls + '">' + name + "</span>");
+});
+
+/* ---------- Sommaire : parties repliables ---------- */
+const groupsT = Array.from(tocEl.querySelectorAll(".tg"));
+groupsT.forEach((g) => {
+  const h = g.querySelector("h4"), n = g.querySelectorAll("li[data-s]").length;
+  if (h && !h.querySelector(".tgn")) h.insertAdjacentHTML("beforeend", '<span class="tgn">' + n + "</span>");
+  if (h) h.addEventListener("click", () => { if (filtering()) g.classList.toggle("shut"); else toggleGroup(groupsT.indexOf(g)); });
+});
+if (!tocEl.querySelector(".tgall")) {
+  const UNF = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>';
+  const FLD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>';
+  tocEl.insertAdjacentHTML("afterbegin", '<div class="tgall"><button type="button" data-all="1" title="Ouvrir toutes les parties">' + UNF + 'Tout déplier</button><button type="button" data-all="0" title="Replier toutes les parties">' + FLD + 'Tout replier</button></div>');
+  tocEl.querySelector(".tgall").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-all]"); if (!b) return;
+    const on = b.dataset.all === "1";
+    if (filtering()) { groupsT.forEach((g) => g.classList.toggle("shut", !on)); return; }
+    openSet = on ? new Set(GROUPS.map((_, i) => i)) : new Set();
+    saveOpen(); applyPart(); layout(); spy();
+  });
+}
+var openG = null;
+function accordion(){ if (typeof syncToc === "function" && typeof openSet !== "undefined") syncToc(); }
+
+/* ---------- Sommaire : surligner la bonne section ---------- */
+if (typeof secObserver !== "undefined") secObserver.disconnect();
+const tocLinks = Array.from(tocEl.querySelectorAll("li[data-s] a"));
+let pinned = null, spyRaf = 0;
+function setActive(id){
+  accordion(id);
+  tocLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+  const a = tocLinks.find((x) => x.getAttribute("href") === "#" + id);
+  if (a && tocEl.scrollHeight > tocEl.clientHeight) {
+    const r = a.getBoundingClientRect(), t = tocEl.getBoundingClientRect();
+    if (r.top < t.top + 10 || r.bottom > t.bottom - 10) tocEl.scrollTop += r.top - t.top - t.height / 3;
+  }
+}
+function spy(){
+  spyRaf = 0;
+  if (pinned) { setActive(pinned); return; }
+  const off = document.querySelector(".bar").offsetHeight + 40;
+  let cur = null;
+  document.querySelectorAll("section.sec:not(.hide):not(.partoff)").forEach((s) => { if (s.getBoundingClientRect().top <= off) cur = s; });
+  if (!cur) cur = document.querySelector("section.sec:not(.hide):not(.partoff)");
+  if (cur) setActive(cur.id);
+}
+addEventListener("scroll", () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, {passive: true});
+tocEl.addEventListener("click", (e) => { const a = e.target.closest("li[data-s] a"); if (a) { pinned = a.getAttribute("href").slice(1); setActive(pinned); } });
+["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (ev === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return; pinned = null; }, {passive: true}));
+spy();
+
+/* ---------- Parties ouvertes dans le sommaire = parties affichées ---------- */
+var openSet = new Set([0]);
+const PKEY = "memos-parties-" + PAGE, NG = GROUPS.length;
+document.querySelectorAll("main section.sec").forEach((sec) => { const x = ALL.find((y) => y.id === sec.id); if (x) sec.dataset.g = x.g; });
+GROUPS.forEach((G, gi) => {
+  const secs = ALL.filter((x) => x.g === gi); if (!secs.length || document.getElementById("pnav" + gi)) return;
+  const btn = (to, cls, txt) => '<button type="button" class="' + cls + '" data-to="' + to + '" style="--gc:var(--' + GROUPS[to].col + ')"><small>' + (cls === "pv" ? "Partie précédente" : "Partie suivante") + "</small>" + txt + "</button>";
+  document.getElementById(secs[secs.length - 1].id).insertAdjacentHTML("afterend", '<nav class="pnav" id="pnav' + gi + '" data-g="' + gi + '">'
+    + (gi > 0 ? btn(gi - 1, "pv", "← " + esc(GROUPS[gi - 1].g)) : "<span></span>")
+    + '<span class="pc">Partie ' + (gi + 1) + " sur " + NG + "</span>"
+    + (gi < NG - 1 ? btn(gi + 1, "nx", esc(GROUPS[gi + 1].g) + " →") : "<span></span>") + "</nav>");
+});
+if (!document.getElementById("nopart")) main.insertAdjacentHTML("beforeend", '<p class="nopart" id="nopart">Toutes les parties sont repliées. Ouvre une partie dans le sommaire, à gauche, pour l\'afficher ici.</p>');
+main.addEventListener("click", (e) => { const b = e.target.closest(".pnav button[data-to]"); if (b) showGroup(+b.dataset.to); });
+function filtering(){ return !!q.value.trim() || favMode; }
+function saveOpen(){ try { localStorage.setItem(PKEY, JSON.stringify(Array.from(openSet))); } catch (x) {} }
+function syncToc(){
+  if (filtering()) { groupsT.forEach((g) => g.classList.remove("shut")); return; }
+  groupsT.forEach((g, i) => g.classList.toggle("shut", !openSet.has(i)));
+}
+function applyPart(){
+  const f = filtering();
+  main.querySelectorAll("[data-g]").forEach((el) => {
+    const g = +el.dataset.g;
+    el.classList.toggle("partoff", el.classList.contains("pnav") ? (f || openSet.size !== 1 || !openSet.has(g)) : (!f && !openSet.has(g)));
+  });
+  document.getElementById("nopart").classList.toggle("show", !f && openSet.size === 0);
+  if (!f) gold.style.display = openSet.has(0) ? "" : "none";
+  const firstG = f ? -1 : Math.min(...openSet);
+  main.querySelectorAll(".grp").forEach((el) => el.classList.toggle("gfirst", !f && !openSet.has(0) && +el.dataset.g === firstG));
+  syncToc();
+}
+function toggleGroup(i){
+  if (openSet.has(i)) openSet.delete(i); else openSet.add(i);
+  saveOpen(); applyPart(); layout(); spy();
+}
+function showGroup(g, noScroll){
+  openSet = new Set([Math.max(0, Math.min(NG - 1, g))]); saveOpen();
+  applyPart(); layout();
+  const first = ALL.find((x) => openSet.has(x.g));
+  if (first) { pinned = first.id; setActive(first.id); }
+  if (!noScroll) window.scrollTo({top: Math.max(0, main.getBoundingClientRect().top + scrollY - document.querySelector(".bar").offsetHeight - 14), behavior: "instant"});
+}
+function reveal(el){
+  const sec = el && el.closest("section.sec");
+  if (sec && sec.classList.contains("partoff")) { openSet.add(+sec.dataset.g); saveOpen(); applyPart(); layout(); }
+}
+try { const v = JSON.parse(localStorage.getItem(PKEY) || "null"); if (Array.isArray(v)) openSet = new Set(v.filter((x) => x >= 0 && x < NG)); } catch (x) {}
+applyPart(); spy();
+
+/* ---------- Thème : soleil en mode sombre, lune en mode clair ---------- */
+const SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>';
+const MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+function themeIcon(){ const d = isDark(); themeBtn.innerHTML = d ? SUN : MOON; themeBtn.title = d ? "Passer en mode clair" : "Passer en mode sombre"; themeBtn.setAttribute("aria-label", themeBtn.title); }
+themeBtn.addEventListener("click", themeIcon);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeIcon);
+themeIcon();
+
+/* ---------- Venu de la révision : retour à la question ---------- */
+let fromQuiz = false; try { fromQuiz = !!sessionStorage.getItem("memos-quiz"); } catch (x) {}
+if (fromQuiz && !document.getElementById("backquiz")) {
+  document.body.insertAdjacentHTML("beforeend", '<a class="backquiz" id="backquiz" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour à ma question</a>');
+  document.getElementById("backquiz").addEventListener("click", () => { try { sessionStorage.setItem("memos-retour-quiz", "1"); sessionStorage.removeItem("memos-quiz"); } catch (x) {} });
+}
+document.addEventListener("click", (e) => { if (e.target.closest(".tb.home")) { try { sessionStorage.removeItem("memos-quiz"); } catch (x) {} } });
+
+/* ---------- Arrivée depuis l'accueil (favoris, recherche, reprendre) ---------- */
+paint(); layout();
+let go = null; try { go = sessionStorage.getItem("memos-goto"); sessionStorage.removeItem("memos-goto"); } catch (e) {}
+const target = go || (location.hash ? location.hash.slice(1) : "");
+const el = target && document.getElementById(target);
+if (el) { reveal(el); layout(); }
+if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
+})();
+/*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
+}
+</script>
+<script>/*MLZOOM*/
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a.xref"); if (!a) return;
+  const el = document.getElementById(a.dataset.go); if (!el) return;
+  e.preventDefault();
+  if (el.classList.contains("hide") && typeof search === "function") { try { q.value = ""; search(); } catch (x) {} }
+  const from = a.closest("article.card"), h3 = from && from.querySelector("h3");
+  if (from) { try { sessionStorage.setItem("memos-from", JSON.stringify({p: PAGE, id: from.id, t: h3 ? h3.textContent.trim() : ""})); } catch (x) {} }
+  if (typeof flashTo === "function") flashTo(el); else el.scrollIntoView({block: "center"});
+  if (typeof showBack === "function") showBack();
+});
+document.addEventListener("click", (e) => {
+  const f = e.target.closest("figure.mfw"); if (!f || e.target.closest(".mfz")) return;
+  const z = document.createElement("div"); z.className = "mfz"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Schéma agrandi");
+  z.innerHTML = '<button class="x" type="button">Fermer ✕</button>' + '<p class="mfh">Fais glisser pour voir tout le schéma</p>' + f.querySelector("svg").outerHTML + '<p>' + f.querySelector("figcaption").innerHTML + "</p>";
+  const close = () => { z.remove(); document.removeEventListener("keydown", esc); };
+  const esc = (ev) => { if (ev.key === "Escape") close(); };
+  z.addEventListener("click", close); document.addEventListener("keydown", esc);
+  document.body.appendChild(z);
+});
+</script>
+<script>/*SON*/
+(function(){
+  const KEY = "memos-son", btn = document.getElementById("son"); if (!btn) return;
+  let on = false; try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  let ctx = null;
+  function audio(){ if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); } if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  function note(f, t0, dur, type, vol, f2){
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function burst(t0, freq, vol){
+    const a = audio(); if (!a) return;
+    const n = Math.floor(a.sampleRate * 0.01), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
+    src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start(a.currentTime + t0);
+  }
+  const S = {
+    bois: () => { note(1350, 0, 0.045, "sine", 0.16, 700); note(2700, 0, 0.02, "triangle", 0.04); },
+    bulle: () => note(380, 0, 0.06, "sine", 0.13, 1100),
+    clavier: () => { burst(0, 1900, 0.16); burst(0.028, 1300, 0.1); },
+    tick: () => {
+      const a = audio(); if (!a) return;
+      const n = Math.floor(a.sampleRate * 0.012), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = 1.2; g.gain.value = 0.18;
+      src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start();
+    },
+    ok: () => { note(1046.5, 0, 0.18, "triangle", 0.1); note(1318.5, 0.09, 0.3, "triangle", 0.1); },
+    ko: () => { note(392, 0, 0.2, "triangle", 0.1); note(311.1, 0.1, 0.32, "triangle", 0.1); },
+    act: () => note(880, 0, 0.1, "sine", 0.06),
+    favOn: () => { note(700, 0, 0.12, "sine", 0.11, 1400); note(1760, 0.08, 0.18, "sine", 0.05); },
+    favOff: () => note(520, 0, 0.16, "sine", 0.08, 300),
+    copy: () => { note(1500, 0, 0.05, "square", 0.025); note(2200, 0.045, 0.06, "square", 0.02); },
+    run: () => note(620, 0, 0.09, "triangle", 0.07, 880)
+  };
+  function joue(k){ if (on && S[k]) try { S[k](); } catch (e) {} }
+  function peint(){ btn.innerHTML = on ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>'; btn.title = on ? "Couper les sons" : "Activer les sons (essai)"; btn.setAttribute("aria-label", btn.title); btn.setAttribute("aria-pressed", on); }
+  btn.addEventListener("click", () => { on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} peint(); if (on) { audio(); note(659.25, 0, 0.2); note(987.77, 0.1, 0.35, "sine", 0.08); } });
+  peint();
+  // accueil : survol des cartes et révision
+  const grid = document.getElementById("grid");
+  if (grid && document.querySelector(".mc")) {
+    let dernier = null;
+    grid.addEventListener("mouseover", (e) => { const c = e.target.closest(".mc"); if (!c || c === dernier) return; dernier = c; const a = c.querySelector("h2 a"), k = a && a.getAttribute("href"); joue("bulle"); });
+    grid.addEventListener("mouseleave", () => { dernier = null; });
+  }
+  const has = document.getElementById("hasard");
+  if (has) has.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-r]"); if (r) { joue(r.dataset.r); return; }
+    if (e.target.closest("[data-act=voir],[data-act=passer],[data-memo]")) joue("act");
+  }, true);
+  // mémos : étoile, copier, résultat (écoute avant les autres gestionnaires)
+  window.addEventListener("click", (e) => {
+    const f = e.target.closest(".fav"); if (f) { joue(f.classList.contains("on") ? "favOff" : "favOn"); return; }
+    if (e.target.closest(".cp")) { joue("copy"); return; }
+    const cl = e.target.closest(".cl[data-r]");
+    if (cl && !e.target.closest(".cp")) { const res = document.getElementById(cl.dataset.r); if (res && res.hidden) joue("run"); }
+  }, true);
+})();
+/*/SON*/</script>
+<script>/*PWA*/
+if ("serviceWorker" in navigator && /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+  addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+/*/PWA*/</script>
+</body>
+</html>

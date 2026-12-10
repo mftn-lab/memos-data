@@ -10,15 +10,16 @@ Chaque fiche donne le code ligne par ligne, avec une phrase simple pour dire ce 
 
 | Mémo | Contenu | État |
 |---|---|---|
-| Pandas : nettoyer et préparer | premier coup d'œil, doublons, valeurs manquantes, outliers (IQR), merge, dates, texte, groupby, tests statistiques | ✅ disponible |
+| Pandas : nettoyer et préparer | NumPy (arrays, sélection, masques, axis), premier coup d'œil, doublons, valeurs manquantes, outliers (IQR), merge, dates, texte, groupby, tests statistiques | ✅ disponible |
 | Python : les bases | variables, conditions, boucles, chaînes, listes, dictionnaires, tuples, sets, fonctions, modules, exceptions, PEP 8, JSON | ✅ disponible |
 | Terminal, VS Code, Git et GitHub | terminal, VS Code, environnement virtuel, Git en local, branches et conflits, GitHub, travail en équipe | ✅ disponible |
-| Graphiques | df.plot, Matplotlib, Seaborn, lire un graphique | à venir |
+| Graphiques | lire un graphique (médiane, quartiles, histogramme et bins, boîte à moustaches, loi normale, corrélation, pairplot, heatmap), df.plot, Matplotlib, Seaborn, Plotly Express, graphique accessible (WCAG) | ✅ disponible |
 | SQL | MERISE (MCD, MLD, MPD), création des tables, requêtes, agrégats, jointures, sous-requêtes, CTE, vues, fonctions de fenêtrage, entrepôt et ETL, brief classicmodels | ✅ disponible |
 | Machine Learning | démarche commune, train / test, encodage, mise à l'échelle, régression, classification (logistique, arbres, forêts, k-NN), métriques, similarité, K-means, NLP | ✅ disponible (complété au fil du module) |
 | Cloud & data | le cloud (IaaS, PaaS, SaaS, déploiement, risques), Big Data, scalabilité, CapEx / OpEx, sécurité, data lake et warehouse, ETL / ELT, médaillon, Google Cloud (projet, budget, IAM, Cloud Shell), Cloud Storage, le pipeline du projet | ✅ disponible (complété avec BigQuery, dbt, Power BI) |
 | Gestion de projet | design thinking : empathie (entretien, persona, carte d'empathie), définition (parcours client, 5 pourquoi, « Comment pourrions-nous… ? », user stories), idéation, prototype et test, atelier en binôme, modèles à copier | ✅ disponible |
 | Power BI | Power Query (sources, types, dépivoter, colonne conditionnelle, fractionner), le rapport (agrégation, segments, filtres), analyser avant de visualiser (types de variables, compartiments, nuage de points), choisir ses visuels, accessibilité WCAG, volet Analyses, modèle en étoile (relations, cardinalité, sens du filtre, table de dates), DAX (colonne calculée ou mesure, contextes, DIVIDE, CALCULATE, ALL, FILTER) | ✅ disponible |
+| Data Studio | importer un CSV, scorecard, série temporelle, carte, sélecteurs et filtres, champs calculés (PARSE_DATE, CASE, agrégations, objectif, titres dynamiques), modèle en étoile avec BigQuery et combinaison de données | ✅ disponible |
 | Culture data | corrélation et causalité (sens et force, nuage de points, coefficient avec pandas, facteur caché, esprit critique devant une étude), histoire de l'informatique (du calcul à l'IA, en frise) | ✅ disponible |
 
 ## Ce qu'on trouve sur le site
