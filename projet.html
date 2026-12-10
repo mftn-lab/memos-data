@@ -511,8 +511,8 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 <header class="top">
   <div class="wrap">
     <div>
-      <h1>Gestion de projet : le design thinking</h1>
-      <p class="sub">Le design thinking pour ton projet data&nbsp;: comprendre l'utilisateur, formuler le bon problème, trouver des idées, avec des modèles prêts à copier sur ton board.</p>
+      <h1>Gestion de projet : design thinking, Agile et Notion</h1>
+      <p class="sub">Le design thinking pour ton projet data, puis l'organisation du travail&nbsp;: Agile, Scrum, Kanban, priorisation, et le suivi dans Notion. Avec des modèles prêts à copier.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero" aria-hidden="true">
@@ -533,7 +533,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
     <button class="tb" id="menu" type="button" aria-label="Ouvrir le sommaire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tx">Sommaire</span></button>
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Je veux… (persona, HMW, user story, vote)" autocomplete="off" aria-label="Rechercher">
+      <input id="q" type="search" placeholder="Je veux… (persona, user story, sprint, RICE, Kanban, Notion)" autocomplete="off" aria-label="Rechercher">
     </div>
     <button class="tb" id="whyall" type="button" aria-pressed="false" title="Afficher ou masquer toutes les explications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="tx">Tous les pourquoi</span></button>
     <button class="tb" id="resall" type="button" aria-pressed="false" title="Afficher ou masquer tous les résultats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l11 7-11 7z"/></svg><span class="tx">Tous les résultats</span></button>
@@ -553,19 +553,19 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
       <p>Le problème se formule en question ouverte, le besoin en user story. Ni l'une ni l'autre ne contient la solution.</p>
       <div id="goldsnips"></div>
     </div>
-    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « entretien », « persona », « pourquoi », « idée », « vote »…</div>
+    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « persona », « idée », « sprint », « backlog », « feedback », « base de données »…</div>
   </main>
 </div>
 <div class="scrim" id="scrim"></div>
 
 <footer>
   <div class="wrap">
-    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Design Thinking : résoudre un problème en partant de l'utilisateur). Les fiches et modèles marqués « Complément » ne viennent pas du cours.</p>
+    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Design Thinking : résoudre un problème en partant de l'utilisateur ; Gestion de projet Agile ; Notion en pratique). Les fiches et modèles marqués « Complément » ne viennent pas du cours.</p>
     <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"atelier-board": [["cloud.html", "pipe-vue", "Le pipeline du projet Wild Data Hub", "Cloud & data"]], "definition": [["ml.html", "cadrer", "Cadrer un problème en quatre questions", "Machine Learning"]], "dt-idee": [["culture.html", "caus-metier", "Le rôle de la connaissance métier", "Culture data"], ["powerbi.html", "viz-questions", "Pour qui, pour quoi, dans quel but ?", "Power BI"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"atelier-board": [["cloud.html", "pipe-vue", "Le pipeline du projet Wild Data Hub", "Cloud & data"]], "ag-trois-vues": [["cloud.html", "pipe-vue", "Le pipeline du projet Wild Data Hub", "Cloud & data"]], "definition": [["ml.html", "cadrer", "Cadrer un problème en quatre questions", "Machine Learning"]], "dt-idee": [["culture.html", "caus-metier", "Le rôle de la connaissance métier", "Culture data"], ["powerbi.html", "viz-questions", "Pour qui, pour quoi, dans quel but ?", "Power BI"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -755,11 +755,15 @@ CAUSE RACINE : …`]],
    s:[["La phrase à compléter", c`Comment pourrions-nous [action] pour [utilisateur] afin de [résultat] ?`],["Exemple", c`Comment pourrions-nous aider nos clients à changer leur billet de train simplement et rapidement ?`]],
    tab:[["Mot","Ce qu'il apporte"],["**Comment**","on part du principe qu'une solution existe"],["**pourrions**","on a le droit d'explorer, sans promettre que ce sera faisable"],["**nous**","on cherchera ensemble"]],
    why:"On transforme le problème en **question ouverte** : elle appelle plusieurs idées au lieu d'une seule réponse. En anglais, on dit *How Might We* (HMW). C'est la phrase à écrire dans la zone « Définition » de ton board."},
-  {id:"user-story", t:"La user story : qui, quoi, pourquoi", k:"user story en tant que je veux afin de role besoin benefice agile backlog voyageur",
-   s:[["La phrase à compléter", c`En tant que [qui], je veux [quoi] afin de [pourquoi].`],["Exemple", c`En tant que voyageur indécis, je veux pouvoir changer mon billet de train, afin de modifier mes dates facilement.`]],
+  {id:"user-story", t:"La user story : qui, quoi, pourquoi", k:"user story en tant que je veux afin de role besoin benefice agile backlog voyageur criteres d'acceptation",
+   s:[["La phrase à compléter", c`En tant que [qui], je veux [quoi] afin de [pourquoi].`],["Exemple", c`En tant que voyageur indécis, je veux pouvoir changer mon billet de train, afin de modifier mes dates facilement.`],["Version data, avec ses critères d'acceptation", c`En tant que responsable marketing, je veux un tableau de bord des ventes par région, afin de repérer rapidement les zones en baisse.
+
+Critères d'acceptation :
+- le tableau affiche les 12 régions
+- les données datent de moins de 24 heures`]],
    tab:[["Morceau","La question"],["**En tant que…**","pour qui ?"],["**je veux…**","quel besoin ?"],["**afin de…**","pour obtenir quoi ?"]],
    why:"Une user story décrit un besoin **vu par l'utilisateur**, en une phrase. On la retrouve beaucoup dans les méthodes **Agile**, où elles forment le **backlog** : la liste des choses à faire, par ordre d'importance.",
-   tip:"Version data (complément) : « En tant que responsable des ventes, je veux voir le chiffre d'affaires par région chaque lundi, afin de réagir avant la fin du mois. »"}
+   tip:"Les **critères d'acceptation** disent comment on saura que la story est terminée. Dans ton projet, chaque carte du backlog et du Kanban est une user story (voir [[ag-trois-vues|les trois vues]] et [[no-modele|le modèle de tâche]])."}
  ]}
 ]},
 {g:"Trouver des idées", col:"pink", sections:[
@@ -840,6 +844,117 @@ CAUSE RACINE : …`]],
    tab:[["À retenir"],["On part **toujours de l'utilisateur**, jamais de la solution."],["Les **retours en arrière** entre les étapes sont normaux."],["Pour trouver des idées : d'abord **chercher sans juger**, ensuite **trier**."],["Un problème bien posé **ne contient jamais la solution**."]],
    tip:"Ces quatre phrases font une bonne conclusion pour présenter la méthode à l'oral."}
  ]}
+]},
+{g:"Gestion de projet Agile", col:"teal", sections:[
+ {id:"ag-methode", ic:"refresh", t:"L'Agile et ses méthodes", cards:[
+  {id:"ag-v-agile", u:1, t:"Cycle en V ou Agile : tout planifier, ou avancer par petits cycles", k:"agile cycle en v cascade iteratif incremental changement collaboration livrer valeur souvent principes",
+   lead:"Sans méthode, une équipe perd du temps, refait deux fois le même travail, ou découvre trop tard qu'elle est partie dans la mauvaise direction. Seul, le risque est le même : s'éparpiller, perdre de vue le besoin, rester bloqué sans le dire.",
+   tab:[["","Cycle en V (ou cascade)","Agile"],["le principe","tout planifier au début, puis exécuter étape par étape","avancer par **cycles courts**, livrer souvent un petit morceau qui marche"],["si le besoin change","on le découvre à la livraison : trop tard pour corriger sans tout refaire","on ajuste au cycle suivant"],["en pratique","carré, mais rigide","la méthode la plus répandue dans les équipes data"]],
+   why:"L'Agile repose sur quatre principes : **itératif et incrémental** (le projet se construit par morceaux utilisables) ; **s'adapter au changement** (le plan n'est pas gravé dans le marbre) ; **la collaboration** (on montre régulièrement où on en est, plutôt que de travailler dans son coin jusqu'à la fin) ; **livrer de la valeur souvent** (un petit résultat concret plutôt qu'une grosse promesse lointaine).",
+   tip:"La phrase à l'oral : « l'Agile, c'est s'adapter au changement plutôt que suivre un plan figé »."},
+  {id:"ag-scrum-kanban", t:"Scrum ou Kanban : rythmé par le temps, ou par le flux", k:"scrum kanban methode sprint flux continu tirer tache scrumban xp lean double sens",
+   tab:[["","Scrum","Kanban (la méthode)"],["le rythme","des **sprints** de durée fixe (une à deux semaines)","un flux continu"],["les rôles","Product Owner, Scrum Master","aucun imposé"],["quand on prend une tâche","à la planification du sprint","dès qu'on se libère : on « tire » la suivante la plus prioritaire"],["idéal pour","un projet aux objectifs par étapes","des demandes qui arrivent en continu"]],
+   why:"L'Agile est un état d'esprit ; Scrum et Kanban sont les deux méthodes les plus répandues pour l'appliquer. Le plus courant est un mélange, le **Scrumban** : le rythme de Scrum (des sprints, des rituels) avec un tableau Kanban pour voir le travail. C'est ce qui s'applique au projet Wild Data Hub, à l'échelle d'une personne.",
+   trap:"« Kanban » a deux sens : la **méthode** (le flux continu) et le **tableau** (l'outil visuel en colonnes). On peut très bien utiliser le tableau Kanban en faisant du Scrum : c'est même très courant."},
+  {id:"ag-roles", t:"Les rôles Scrum, et les trois casquettes quand on est seul", k:"roles scrum product owner scrum master equipe priorites backlog blocages seul trois casquettes",
+   tab:[["Rôle","Ce qu'il fait","Seul sur son projet"],["**Product Owner**","porte le besoin, décide des priorités, alimente le backlog","c'est toi : tu pars du besoin des utilisateurs de ton sujet et tu choisis l'ordre"],["**Scrum Master**","facilite, anime les rituels, lève les blocages","une partie est à toi : repérer tes blocages tôt et les faire remonter au point du mercredi"],["**L'équipe**","réalise le travail","c'est encore toi"]],
+   why:"En entreprise, le Scrum Master est souvent une personne dédiée ; dans certaines équipes, le rôle tourne chaque semaine pour que tout le monde pratique l'animation. Seul, on porte les trois casquettes : savoir les nommer montre à l'oral qu'on a compris la méthode, pas seulement l'outil."},
+  {id:"ag-rituels", t:"Le sprint et ses rituels, version entreprise et version solo", k:"sprint rituels planification daily stand-up point quotidien revue retrospective mercredi vendredi simplonline semaine",
+   tab:[["Rituel Scrum","En entreprise","Sur ton projet (un sprint = une semaine)"],["**Planification**","l'équipe choisit dans le backlog ce qu'elle va faire","en début de semaine, tu passes les tâches choisies dans la colonne À faire"],["**Point quotidien** (daily)","chaque jour, très court : fait hier, fait aujourd'hui, ce qui bloque","le point collectif du **mercredi à 13h30** (45 minutes maximum) : avancées, blocages, questions"],["**Revue de sprint**","on montre ce qui a été réalisé","le même point du mercredi ; les livrables, eux, sont déposés sur Simplonline"],["**Rétrospective**","ce qui a bien marché, ce qu'on améliore","la rétro du **vendredi** : ce que tu changes pour la semaine suivante"]],
+   why:"Un **sprint** est un cycle court, au bout duquel on a livré quelque chose de concret. Les rituels ne disparaissent pas parce qu'on est seul : ils changent de forme.",
+   tip:"Chaque réunion laisse une trace écrite : en entreprise, un compte-rendu ; sur ton projet, ta page perso dans Notion (voir [[ag-journal|le journal]])."}
+ ]},
+ {id:"ag-pilotage", ic:"grid", t:"Piloter le travail", cards:[
+  {id:"ag-kanban", t:"Le tableau Kanban : voir où en est chaque tâche", k:"tableau kanban colonnes a faire en cours termine carte gauche droite work in progress wip limiter travail en cours",
+   tab:[["Organisation","Les colonnes"],["simple","À faire, En cours, Terminé"],["avec une étape de design","À faire, Design, Développement en cours, Terminé"],["pour préparer le travail","Idée, À explorer, Planifié, Prêt à développer"]],
+   why:"Chaque colonne est une étape, chaque tâche une carte qui avance de gauche à droite. D'un coup d'œil, on voit où en est chaque tâche, et on repère les blocages ou les surcharges. Les colonnes sont libres : elles s'adaptent au projet.",
+   tip:"Le principe à retenir : **limiter le travail en cours** (le *work in progress*). Dix tâches commencées et aucune finie, rien n'avance vraiment. Mieux vaut terminer avant de commencer."},
+  {id:"ag-trois-vues", u:1, fig:"troisvues", t:"Roadmap, backlog, Kanban : une seule base, trois vues", k:"roadmap backlog kanban trois vues une base chronologie gantt features table board liste priorisee cahier des charges",
+   tab:[["Élément","Ce que c'est","La question","La vue dans Notion"],["**Backlog**","la liste priorisée de tout ce qu'il reste à faire ; chaque ligne est une user story","quoi faire, et dans quel ordre ?","Table (« Features »)"],["**Kanban**","le tableau de l'avancement","où en est chaque tâche maintenant ?","Board"],["**Roadmap**","la vision dans le temps (collecte en semaine 14, transformation en semaine 15…)","où va-t-on, et à peu près quand ?","Chronologie (un Gantt)"]],
+   why:"C'est le point qui crée le plus de confusion : on en parle comme de trois choses, mais ce sont **trois façons de regarder les mêmes tâches**. Une seule base, une ligne par tâche, avec ses propriétés (statut, priorité, date). On dit backlog quand on regarde la liste, kanban quand on regarde par statut, roadmap quand on regarde le calendrier.",
+   tip:"Le backlog est un document vivant : on ajoute, on réordonne, on enlève tout au long du projet. Le **cahier des charges** est le document de cadrage formel (besoin, périmètre, contraintes) : un rôle proche du backlog, en plus structuré et rédigé."},
+  {id:"ag-rice", t:"Prioriser le backlog : RICE, ou MoSCoW", k:"rice reach impact confidence effort score prioriser moscow must should could won't have",
+   s:[["La formule", c`RICE = (Reach × Impact × Confidence) / Effort`],["L'exemple : 40 personnes, impact fort, confiance faible, 4 jours", c`RICE = (40 × 2 × 0,3) / 4 = 24 / 4 = 6`]],
+   tab:[["Critère","Ce qu'il mesure","Valeurs"],["**Reach** (portée)","le nombre de personnes touchées, par exemple par mois","un nombre"],["**Impact**","l'effet sur l'expérience ou les objectifs","3 massif, 2 fort, 1 modéré, 0,5 faible, 0,25 très faible"],["**Confidence** (confiance)","à quel point on est sûr de ses estimations","1 très confiant, 0,8 assez sûr, 0,5 incertain, 0,25 pure intuition"],["**Effort**","la charge de travail","en jours-personnes"]],
+   why:"On ne peut pas tout faire en même temps : on commence par ce qui apporte le plus de valeur pour le moins d'effort. RICE donne un score chiffré : **plus il est haut, plus la tâche passe tôt**. Seul sur son projet, il aide à trancher objectivement entre deux pistes, quand on n'a personne avec qui en discuter.",
+   tip:"Plus simple : **MoSCoW**. Chaque tâche est **Must have** (indispensable), **Should have** (important), **Could have** (souhaitable) ou **Won't have** (pas pour cette fois). Ce sont les étiquettes de priorité des cartes du backlog."}
+ ]},
+ {id:"ag-equipe", ic:"chat", t:"Trace écrite, feedback, conflits", cards:[
+  {id:"ag-journal", t:"Garder une trace : le journal et la veille", k:"compte-rendu journal de bord page perso decisions prochaines actions veille sourcer choix source credible",
+   s:[["La trame du journal, chaque semaine avant le point du mercredi", c`Date :
+Ce qui a avancé :
+Décisions prises, et pourquoi :
+Blocages, et questions pour le point du mercredi :
+Prochaines actions de la semaine :`]],
+   why:"Une équipe oublie vite ce qui a été décidé : en entreprise, chaque réunion a son compte-rendu (date, présents, avancées, décisions, qui fait quoi pour quand). Seul, on oublie tout aussi vite pourquoi on a fait un choix trois semaines plus tôt : la page perso de ton espace Notion devient le journal de tes décisions. C'est aussi la base pour expliquer ta démarche à l'oral.",
+   tip:"La **veille**, c'est se tenir informé, et surtout **justifier ses choix**. Règle du projet : chaque fois que tu choisis un outil (Notion, BigQuery, dbt), tu notes pourquoi et tu cites une source crédible (la documentation officielle, un comparatif, un article sérieux)."},
+  {id:"ag-desc", t:"Donner un feedback : la méthode DESC", k:"feedback desc decrire exprimer specifier consequences sbi situation comportement impact recevoir reproche",
+   tab:[["Étape","Ce qu'on dit","Exemple"],["**D**écrire","le fait, sans interprétation","« Le notebook poussé hier ne tourne pas de bout en bout. »"],["**E**xprimer","l'effet que ça a eu","« J'ai perdu une heure à chercher d'où venait l'erreur. »"],["**S**pécifier","la demande, précise et réalisable","« Est-ce que tu peux relancer toutes les cellules avant de pousser ? »"],["**C**onséquences","ce que ça change si c'est fait","« Comme ça, on repart du travail de l'autre sans rien déboguer. »"]],
+   why:"« Tu ne fais jamais attention » n'est pas un feedback, c'est un jugement : personne ne peut rien en faire. DESC transforme un reproche en **demande concrète**. Trois règles : sur le travail, jamais sur la personne ; assez tôt ; et pas seulement quand ça va mal.",
+   tip:"La même idée en trois temps s'appelle **SBI** : Situation, Comportement, Impact. **Recevoir** un feedback : écouter sans se justifier jusqu'au bout, reformuler pour vérifier qu'on a compris, puis dire ce qu'on va en faire."},
+  {id:"ag-conflits", t:"Prévenir un conflit, et le traiter s'il est là", k:"conflit prevenir roles definition de termine decisions ecrites sourcer desaccord technique preuve tension relationnelle",
+   tab:[["Prévenir","Pourquoi ça marche"],["des **rôles définis**","la moitié des tensions viennent de deux personnes qui se croyaient responsables de la même chose, ou d'une tâche dont personne ne se croyait responsable"],["une **définition de « terminé »**","écrite une fois pour toutes (le code tourne, il est relu, il est documenté) ; seul, elle évite de passer en Terminé une tâche finie à moitié"],["les **décisions écrites**","dans le compte-rendu, ou dans ton journal"],["**sourcer ses choix**","un désaccord sur un outil se tranche avec une source ou un test, pas avec l'opinion la plus forte"]],
+   why:"Un projet d'équipe déraille rarement sur la technique : il déraille parce que quelqu'un n'a pas dit ce qui n'allait pas, ou parce qu'un désaccord est devenu une tension. Une fois le conflit là, on distingue deux cas. Un **désaccord technique** se règle par la preuve : on écrit les critères, on cherche une source, on teste sur un petit périmètre, puis on écrit la décision. Une **tension relationnelle** ne se règle pas avec un argument : écouter chacun séparément, revenir aux faits, rappeler l'objectif commun, décider et tracer ; si ça persiste, la personne qui pilote le projet intervient.",
+   trap:"Ce qui ne marche pas : attendre que ça passe, trancher en réunion devant tout le monde, ou laisser deux personnes régler ça entre elles par messages."},
+  {id:"ag-recap", t:"Le récapitulatif", k:"recapitulatif resume agile roadmap backlog kanban user story rice sprint rituels desc definition de termine",
+   tab:[["Élément","La question à laquelle il répond"],["**Roadmap**","où va-t-on, et à peu près quand ?"],["**Backlog**","quoi faire, dans quel ordre ?"],["**Kanban**","où en est chaque tâche maintenant ?"],["**User story**","pour qui, et pourquoi ?"],["**RICE**","par quoi commencer ?"],["**Sprint**","sur quoi se concentre-t-on en ce moment ?"],["**Rituels**","comment se coordonne-t-on et rend-on compte de son avancée ?"],["**DESC**","comment dire ce qui ne va pas sans braquer ?"],["**Définition de terminé**","quand une tâche est-elle vraiment finie ?"]],
+   tip:"Ce qui compte pour la certification, ce n'est ni l'outil ni la forme exacte : c'est de savoir **piloter son projet** (organiser, prioriser, suivre l'avancement, rendre compte)."}
+ ]}
+]},
+{g:"Notion en pratique", col:"blue", sections:[
+ {id:"no-espace", ic:"window", t:"Monter son espace", cards:[
+  {id:"no-pages", u:1, t:"Pages et blocs : tout part de là", k:"notion compte espace de travail pour le travail renommer inviter page bloc slash sous-page page imbriquee /page",
+   lead:"Notion est un outil en ligne gratuit pour organiser un projet au même endroit : notes, listes de tâches, tableaux, liens. Tout part de deux idées : les **pages** et les **blocs**.",
+   tab:[["Pour…","On fait…"],["créer son compte","notion.so, puis choisir **Pour le travail**"],["reconnaître son espace","Paramètres, puis renommer : « Wild Data Hub - prénom »"],["créer une page","**+ Add a page** dans la barre latérale"],["ajouter un contenu (bloc)","taper `/` sur une ligne vide, puis le type : `/titre`, `/texte`, `/todo`"],["créer une sous-page","taper `/page`, ou le **+** à côté du nom de la page"]],
+   why:"Dans une page, **tout est un bloc** : un paragraphe, un titre, une case à cocher, une image. Une page peut contenir d'autres pages (les **pages imbriquées**) : c'est ce qui permet de tout ranger sans surcharger une seule page.",
+   tip:"En entreprise, une personne crée l'espace puis invite l'équipe, par e-mail ou par lien. Pour ton projet, l'espace est à toi : pour donner accès à une page précise, voir [[no-veille-partage|le partage]]."},
+  {id:"no-accueil", t:"La page d'accueil et la page perso", k:"page d'accueil espace chefferie de projet liens miro figma drive page perso journal veille simplonline minimum",
+   s:[["La page d'accueil : « Accueil - [nom de ton projet] »", c`Liens
+  Board du design thinking (Miro) : [lien]
+  Maquettes (Figma) : [lien]
+  Drive : [lien]
+
+Sous-pages
+  Page perso (le journal de mes décisions)
+  Veille
+  Tableau de tâches (backlog et Kanban)`]],
+   tab:[["Ton espace contient au minimum","Son rôle"],["une **page d'accueil**","le point d'entrée : tous les liens du projet"],["une page **Veille**","tes sources, et la justification de tes choix d'outils"],["ton **backlog** et ton **Kanban**","deux vues d'un même tableau de tâches"],["ta **page perso**","le journal de tes décisions, chaque semaine (voir [[ag-journal|la trame]])"]],
+   why:"La page d'accueil réunit tout : tu y retrouves chaque chose en un clic, et la personne qui suit ton projet voit où tu en es. En entreprise, la même page s'appelle souvent « espace chefferie de projet » et sert d'entrée à toute l'équipe. Elle se met à jour chaque semaine, avant le point du mercredi.",
+   tip:"Pour un lien, colle l'adresse : Notion propose de l'afficher en aperçu cliquable. Les livrables, eux, ne vont pas dans Notion : ils sont déposés sur Simplonline."}
+ ]},
+ {id:"no-base", ic:"grid", t:"Le tableau de tâches", cards:[
+  {id:"no-database", u:1, t:"Le tableau de tâches : /database et ses propriétés", k:"base de donnees database propriete etat status assignation person priorite select echeance date estimation nombre colonne",
+   tab:[["Propriété","Type","À quoi elle sert"],["Nom","Titre (par défaut)","le nom de la tâche"],["État","Status","l'avancement ; c'est elle qui crée les colonnes du Kanban"],["Assignation","Person","qui s'en occupe (seul, c'est toujours toi : elle sert surtout en équipe)"],["Priorité","Select","Must have, Should have, Could have"],["Échéance","Date","la date prévue"],["Estimation (jours)","Nombre","la charge de travail estimée"]],
+   why:"Une base de données est un tableau intelligent : **chaque ligne est une tâche, chaque colonne une propriété**. On la crée en tapant `/database`, en vue table ou directement en vue tableau Kanban. Pour ajouter une propriété : le **+** à droite des colonnes, puis son type.",
+   tip:"Ces six propriétés suffisent pour démarrer. Les étiquettes de priorité reprennent [[ag-rice|MoSCoW]]."},
+  {id:"no-vues", t:"Une base, plusieurs vues : Kanban et chronologie", k:"vue board kanban chronologie timeline gantt table colonnes a explorer a faire en cours termine",
+   tab:[["Vue","Ce qu'elle montre","Son autre nom"],["**Table**","toutes les tâches en liste, avec leurs priorités","le backlog"],["**Board**","les mêmes tâches en colonnes, par état","le Kanban"],["**Chronologie**","les mêmes tâches sur une frise dans le temps","la roadmap (un Gantt)"]],
+   why:"Une même base s'affiche de plusieurs façons : c'est ce qui donne un backlog et un Kanban à partir du même contenu (voir [[ag-trois-vues|les trois vues]]). Pour démarrer, quatre colonnes : **À explorer** (les pistes pas encore décidées) → **À faire** (priorisé, prêt à démarrer) → **En cours** → **Terminé**.",
+   tip:"Ensuite, c'est ton tableau : renomme, ajoute ou retire des colonnes selon ta façon de travailler."},
+  {id:"no-modele", t:"Le modèle de tâche, avec la user story dedans", k:"modele de tache nouveau modele trame context and problem main objective main user stories research carte page user story",
+   s:[["Le corps du modèle", c`Context and problem
+  La situation actuelle, insatisfaisante : ce qui bloque et pousse à agir.
+
+Main objective
+  La situation visée : le résultat concret attendu une fois le travail fait.
+
+Main user stories
+  En tant que [profil], je veux [action] afin de [bénéfice].
+
+Research
+  Ce qui existe déjà : retours d'utilisateurs, comparatifs, études, sources.`]],
+   why:"Chaque carte du Kanban est en réalité **une page** : on clique dessus, elle s'ouvre, et c'est là qu'on écrit sa user story (voir [[user-story|la user story]]). Pour ne pas réécrire la même trame à chaque fois : à côté du bouton **Nouveau** de la base, la flèche, puis **+ Nouveau modèle**. Chaque nouvelle tâche peut ensuite partir de ce modèle.",
+   trap:"Toutes les tâches ne sont pas des user stories. Les tâches de mise en place (créer le compte Google Cloud, monter l'espace Notion) restent de simples tâches : le format « En tant que… » sert aux tâches qui produisent quelque chose pour l'utilisateur."},
+  {id:"no-veille-partage", t:"La page Veille, et partager une page", k:"veille liste de lecture bookmark create bookmark apercu base lu pas lu share partager lecture commentaire edition",
+   tab:[["Pour…","On fait…"],["ranger ses ressources","une sous-page **Veille** ; coller chaque lien en aperçu (**Create bookmark**)"],["aller plus loin","la transformer en base : titre, URL, lu ou pas lu, sujet, avec des vues filtrées"],["donner accès à une page","**Share** (Partager) en haut à droite : par e-mail ou par lien"],["choisir le niveau d'accès","lecture, commentaire, ou édition"]],
+   why:"La veille se range comme une liste de lecture. Transformée en base, elle suit le même principe que le Kanban : une seule base, plusieurs vues (tout, « pas lu », par sujet)."},
+  {id:"no-plus-loin", t:"Pour aller plus loin : RICE, ROI, RACI", k:"rice roi retour sur investissement raci responsable approbateur consulte informe modele avance optionnel",
+   tab:[["Outil","Ce qu'il apporte"],["des champs **RICE** dans le modèle","Reach, Impact, Confidence, Effort, et le score calculé (voir [[ag-rice|RICE]])"],["un champ **ROI** (retour sur investissement)","estimer si une tâche vaut ce qu'elle coûte : coût estimé, gain estimé"],["un tableau **RACI**, sur la page d'accueil","pour chaque activité : qui est **R**esponsable (fait), **A**pprobateur (valide), **C**onsulté (donne son avis), **I**nformé (tenu au courant)"]],
+   why:"Aucun de ces outils n'est obligatoire : on démarre simple, et on n'ajoute que ce qui aide vraiment. Seul sur ton projet, tu es Responsable de tout, mais un RACI peut noter qui tu consultes (ton binôme de design thinking, des utilisateurs de ton sujet) et qui tu informes."},
+  {id:"no-recap", t:"Le récapitulatif Notion", k:"recapitulatif resume notion page bloc sous-page database vue board modele share",
+   tab:[["Pour…","On fait…"],["créer une page","**+ Add a page** dans la barre latérale"],["ajouter un contenu","`/` puis le type de bloc"],["créer une sous-page","`/page`, ou le **+** à côté du nom"],["créer un tableau de tâches","`/database`"],["ajouter une colonne d'information","le **+** à droite des propriétés"],["voir en Kanban","ajouter une vue **Board**"],["réutiliser une trame de tâche","un **modèle** dans la base"],["donner accès à une page","le bouton **Share**"]],
+   why:"À retenir : tout dans Notion est une page faite de blocs ; le Kanban n'est qu'une vue d'une base, regroupée par état ; chaque tâche est une page qui contient sa user story ; ton espace se met à jour chaque semaine, avant le point du mercredi."}
+ ]}
 ]}
 ];
 
@@ -915,6 +1030,16 @@ const TRI = (x, y, cls) => '<path d="M' + x + " " + (y - 7) + "L" + (x + 7) + " 
 
 const FIGS = {
   /* Les cinq étapes, avec le retour en arrière */
+  troisvues: () => {
+    let h = DEFS;
+    h += BOX(206, 6, 188, 54, "fb o2 sb", 10) + TX(300, 29, "Une seule base", "s b", "middle") + TX(300, 47, "une ligne = une tâche", "xs m", "middle");
+    const V = [["Table", "le backlog", "quoi, dans quel ordre ?", "fa"], ["Board", "le Kanban", "où en est chaque tâche ?", "fa"], ["Chronologie", "la roadmap", "où va-t-on, et quand ?", "fa"]];
+    V.forEach(([t, n, q, c], i) => {
+      const x = 8 + i * 198;
+      h += AR(300, 61, x + 92, 92) + BOX(x, 96, 184, 70, c + " o2 s" + c.slice(1), 10) + TX(x + 92, 118, t, "s b", "middle") + TX(x + 92, 137, n, "xs b", "middle") + TX(x + 92, 155, q, "xs m", "middle");
+    });
+    return SV("0 0 600 172", h, "Backlog, Kanban et roadmap : les mêmes tâches, regardées de trois façons.");
+  },
   cinq: () => {
     const E = [["Empathie", "comprendre"], ["Définition", "formuler"], ["Idéation", "imaginer"], ["Prototypage", "construire"], ["Test", "confronter"]];
     let h = DEFS;
@@ -1159,14 +1284,6 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -1473,6 +1590,7 @@ function langOf(code){
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
+  if (PAGE === "cloud.html") { if (/^(python -m venv|pip install|git status)/.test(t)) return ["Terminal de VS Code", "lsh"]; if (/^GOOGLE_APPLICATION_CREDENTIALS=/.test(t)) return [".env", "lfi"]; if (/^cle_bigquery\.json\n/.test(t)) return [".gitignore", "lfi"]; if (/^Produit,/.test(t)) return ["ventes.csv", "lfi"]; if (/^\{/.test(t)) return ["Politique IAM (JSON)", "lfi"]; if (/^(SELECT|CREATE|-- Au|SAFE\.)/.test(t)) return ["BigQuery (SQL)", "lsq"]; }
   if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
   if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
   if (/[└├]/.test(t)) return ["Schéma", "lfi"];
@@ -1612,6 +1730,14 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 }
 </script>
 <script>/*MLZOOM*/

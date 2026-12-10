@@ -512,7 +512,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   <div class="wrap">
     <div>
       <h1>Cloud & data : du cloud au pipeline</h1>
-      <p class="sub">Comprendre le cloud, ranger et faire circuler la donnée (lake, warehouse, ELT, médaillon), puis passer à la pratique sur Google Cloud&nbsp;: projet, budget, IAM, Cloud Storage.</p>
+      <p class="sub">Comprendre le cloud, ranger et faire circuler la donnée (lake, warehouse, ELT, médaillon), puis passer à la pratique sur Google Cloud&nbsp;: projet, budget, IAM, Cloud Storage, BigQuery et l'ingestion d'une API. En bonus, AWS.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero" aria-hidden="true">
@@ -533,7 +533,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
     <button class="tb" id="menu" type="button" aria-label="Ouvrir le sommaire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tx">Sommaire</span></button>
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Je veux… (IaaS, bucket, ELT, médaillon, IAM)" autocomplete="off" aria-label="Rechercher">
+      <input id="q" type="search" placeholder="Je veux… (bucket, BigQuery, JOIN, doublon, .env, S3)" autocomplete="off" aria-label="Rechercher">
     </div>
     <button class="tb" id="whyall" type="button" aria-pressed="false" title="Afficher ou masquer toutes les explications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="tx">Tous les pourquoi</span></button>
     <button class="tb" id="resall" type="button" aria-pressed="false" title="Afficher ou masquer tous les résultats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l11 7-11 7z"/></svg><span class="tx">Tous les résultats</span></button>
@@ -553,19 +553,19 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
       <p>Avant tout : savoir qui l'on est, dans quel projet on travaille, puis envoyer un fichier et vérifier qu'il est arrivé.</p>
       <div id="goldsnips"></div>
     </div>
-    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « bucket », « budget », « clé », « lake », « scalabilité »…</div>
+    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « bucket », « budget », « clé », « dry run », « hash », « vue »…</div>
   </main>
 </div>
 <div class="scrim" id="scrim"></div>
 
 <footer>
   <div class="wrap">
-    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Cloud computing : introduction ; Cloud et data : scalabilité, coûts et sécurité ; Google Cloud : premiers pas ; Cloud Storage : le data lake) et le support « Cloud &amp; Modern Data Stack ». Les fiches marquées « Complément » ne viennent pas du cours.</p>
+    <p>Sources : cours de la semaine 13 du parcours Data Analyst, projet Wild Data Hub (Cloud computing : introduction ; Cloud et data : scalabilité, coûts et sécurité ; Google Cloud : premiers pas ; Cloud Storage : le data lake ; BigQuery ; BigQuery avancé ; Ingestion API vers BigQuery), le support « Cloud &amp; Modern Data Stack » et le support « AWS, le cloud d'Amazon ». Les fiches marquées « Complément » ne viennent pas du cours.</p>
     <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"oltp-olap-cloud": [["sql.html", "oltp-olap", "OLTP pour enregistrer, OLAP pour analyser", "SQL"]], "etl-elt-cloud": [["sql.html", "etl-elt", "ETL ou ELT : l'ordre change tout", "SQL"], ["powerbi.html", "pq-geste", "Un seul geste pour toutes les sources", "Power BI"]], "etoile-gold": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"]], "gcs-cle": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "gcs-challenge": [["pandas-nettoyage.html", "remplir-choisir", "Choisir comment remplir", "Pandas"], ["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"]], "gcs-echo": [["git.html", "anatomie", "Lire une commande : programme, option, argument", "Git & VS Code"]], "gcs-python": [["python.html", "f-string", "Construire une phrase : la f-string", "Python"]], "rgpd-region": [["cloud.html", "gcs-bucket", "Créer un bucket et y déposer un fichier (console)", "Cloud & data"]], "gcs-bucket": [["cloud.html", "rgpd-region", "Le RGPD et le choix de la région", "Cloud & data"]], "pipe-vue": [["projet.html", "atelier-board", "Le board : ce que chaque zone doit contenir", "Gestion de projet"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"oltp-olap-cloud": [["sql.html", "oltp-olap", "OLTP pour enregistrer, OLAP pour analyser", "SQL"]], "etl-elt-cloud": [["sql.html", "etl-elt", "ETL ou ELT : l'ordre change tout", "SQL"], ["powerbi.html", "pq-geste", "Un seul geste pour toutes les sources", "Power BI"]], "etoile-gold": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"]], "gcs-cle": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "gcs-challenge": [["pandas-nettoyage.html", "remplir-choisir", "Choisir comment remplir", "Pandas"], ["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"]], "gcs-echo": [["git.html", "anatomie", "Lire une commande : programme, option, argument", "Git & VS Code"]], "gcs-python": [["python.html", "f-string", "Construire une phrase : la f-string", "Python"]], "rgpd-region": [["cloud.html", "gcs-bucket", "Créer un bucket et y déposer un fichier (console)", "Cloud & data"]], "gcs-bucket": [["cloud.html", "rgpd-region", "Le RGPD et le choix de la région", "Cloud & data"]], "pipe-vue": [["projet.html", "atelier-board", "Le board : ce que chaque zone doit contenir", "Gestion de projet"], ["projet.html", "ag-trois-vues", "Roadmap, backlog, Kanban : une seule base, trois vues", "Gestion de projet"]], "ing-hash": [["python.html", "pyd-annotations", "Python ne vérifie pas les types", "Python"]], "ing-main": [["python.html", "name-main", "Des tests qui ne s'exécutent pas à l'import", "Python"]], "ing-venv": [["git.html", "pourquoi-venv", "Pourquoi un environnement par projet", "Git & VS Code"]], "ing-gitignore": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "ing-filtrer": [["python.html", "set-doublons", "Enlever les doublons, compter les valeurs différentes", "Python"]], "bq-join": [["sql.html", "joindre", "Pourquoi joindre, et comment l'écrire", "SQL"]], "bq-agreger": [["sql.html", "group-by", "Regrouper : GROUP BY", "SQL"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -862,13 +862,382 @@ print("OK : clean_data.csv envoyé dans clean/")`]],
    why:"Les trois font la même chose, à des échelles différentes. Une fois les données brutes dans le cloud, la suite du parcours les analyse dans BigQuery."}
  ]}
 ]},
+{g:"BigQuery, l'entrepôt", col:"teal", sections:[
+ {id:"bq-entrepot", ic:"layers", t:"Du lac à l'entrepôt", cards:[
+  {id:"bq-quoi", u:1, t:"BigQuery : du SQL sur des milliards de lignes, sans serveur", k:"bigquery data warehouse entrepot serverless sans serveur excel pandas memoire distribue grenier bibliotheque dataset table projet",
+   lead:"Excel ne répond plus dès 500 Mo, pandas sature la mémoire à quelques millions de lignes : un seul ordinateur a ses limites. BigQuery répartit le calcul sur **des centaines de serveurs en parallèle**, et rend le résultat en quelques secondes.",
+   ana:"Cloud Storage est le **grenier** : tout y est, en vrac, dans son format d'origine. BigQuery est la **bibliothèque** : des tables rangées, prêtes à interroger en SQL.",
+   tab:[["Niveau","Équivalent","Exemple"],["le **projet**","le compte, la facture","`data-quest-marco`"],["le **dataset** (ensemble de données)","une base de données dans PostgreSQL ou MySQL","`mon_analyse_ventes`"],["la **table**","une table","`ventes_janvier`"]],
+   why:"**Serverless** (sans serveur) : on écrit du SQL standard, Google s'occupe des machines. Le rôle du Data Analyst : prendre la donnée dans le grenier, la nettoyer, la ranger dans la bibliothèque, et en tirer des rapports.",
+   tip:"Le nom complet d'une table se lit de gauche à droite : `projet.dataset.table`. Le stockage du grenier coûte très peu (environ 0,02 $ par Go et par mois) ; voir [[lake-warehouse|lac et entrepôt]]."},
+  {id:"bq-dataset", t:"Créer un dataset, dans la même région que le bucket", k:"dataset ensemble de donnees creer region emplacement us eu rgpd bucket meme region explorateur",
+   tab:[["Étape","Où"],["1. Ouvrir BigQuery","barre de recherche de la console"],["2. Les trois points à côté de l'ID du projet","panneau de gauche, l'**Explorateur**"],["3. **Créer un ensemble de données**","ID : `mon_analyse_ventes`"],["4. **Emplacement**","la même région que ton bucket"]],
+   why:"BigQuery ne lit un fichier de Cloud Storage que si le dataset et le bucket sont au même endroit (ou à des endroits compatibles) : sinon le chargement échoue, et faire voyager des données d'une région à l'autre coûte en plus.",
+   tip:"Pour le projet : **US**, car les versions gratuites des outils de BI y sont plus stables. En entreprise : **EU**, pour le RGPD (voir [[rgpd-region|le choix de la région]])."},
+  {id:"bq-charger", t:"Charger un CSV depuis Cloud Storage", k:"charger csv cloud storage gcs creer une table detection automatique schema autodetect table native apercu",
+   s:[["ventes.csv, si tu n'as plus le fichier du cours précédent", c`Produit,Categorie,Prix,Date
+Laptop,Tech,1200,2024-01-01
+Souris,Tech,20,2024-01-02
+Café,Alimentation,5,2024-01-03
+Ecran,Tech,300,2024-01-04
+Pizza,Alimentation,12,2024-01-05`]],
+   tab:[["Champ","Ce qu'on choisit"],["Créer à partir de","**Google Cloud Storage**, puis parcourir jusqu'au CSV"],["Format","CSV"],["Table","`ventes_janvier`, type **Table native**"],["Schéma","cocher **Détection automatique**"]],
+   why:"On dit à BigQuery : « va chercher ce fichier dans le grenier et fais-en une table propre ». Avec la **détection automatique**, il devine le type de chaque colonne (texte, nombre, date). Quelques secondes plus tard, l'onglet **Aperçu** montre le CSV devenu une table qu'on interroge en SQL.",
+   tip:"Le fichier se dépose d'abord dans un bucket : Cloud Storage, puis **Importer des fichiers** (voir [[gcs-bucket|créer un bucket]])."}
+ ]},
+ {id:"bq-sql", ic:"search", t:"Interroger, sans se ruiner", cards:[
+  {id:"bq-dryrun", u:1, t:"Le Dry Run : lire le prix avant d'exécuter", k:"dry run estimation cout requete traitera go to 5 dollars teraoctet scanne facture finops",
+   lead:"En haut à droite de l'éditeur, avant d'exécuter : « Cette requête traitera X Go ». C'est le **Dry Run**, l'estimation de ce que la requête va lire.",
+   tab:[["Ce que la requête lit","Ce qu'elle coûte (environ 5 $ par To)"],["un petit fichier de test","quasiment rien"],["une table de 10 To","environ 50 $"],["50 To de logs, sans `WHERE` sur la date","environ 250 $, pour une seule requête"]],
+   why:"BigQuery facture **la quantité de données scannées**, pas le temps passé. Le Dry Run est l'occasion de réagir avant de payer : ajouter un filtre, retirer des colonnes inutiles.",
+   tip:"Le réflexe à citer à l'oral : « je regarde toujours le Dry Run avant d'exécuter une requête sur une grosse table »."},
+  {id:"bq-agreger", t:"Une première requête d'agrégation", k:"requete agregation group by sum count order by categorie chiffre affaires nombre ventes saisir nouvelle requete",
+   s:[["Chiffre d'affaires et nombre de ventes par catégorie", c`SELECT
+  Categorie,
+  SUM(Prix) AS Chiffre_Affaires,
+  COUNT(*) AS Nombre_Ventes
+FROM ${"`"}mon_analyse_ventes.ventes_janvier${"`"}
+GROUP BY Categorie
+ORDER BY Chiffre_Affaires DESC;`]],
+   why:"Du SQL standard, le même que dans ton mémo SQL : `GROUP BY` fait un paquet par catégorie, `SUM` et `COUNT` résument chaque paquet.",
+   trap:"Dans BigQuery, le nom d'une table s'entoure d'**accents graves** `` ` `` (Alt Gr + 7), pas d'apostrophes : `'…'` est un texte."},
+  {id:"bq-public", t:"Les données publiques : 6 millions de lignes", k:"donnees publiques bigquery-public-data usa_names usa_1910_2013 prenoms 6 millions lignes distribue challenge 2000 export csv enregistrer resultats",
+   s:[["Les 10 prénoms les plus donnés aux États-Unis depuis 1910", c`SELECT
+  name,
+  gender,
+  SUM(number) AS total_naissances
+FROM ${"`"}bigquery-public-data.usa_names.usa_1910_2013${"`"}
+GROUP BY name, gender
+ORDER BY total_naissances DESC
+LIMIT 10;`],["Le challenge : les 5 prénoms masculins les plus donnés en 2000", c`SELECT
+  name,
+  SUM(number) AS total_naissances
+FROM ${"`"}bigquery-public-data.usa_names.usa_1910_2013${"`"}
+WHERE year = 2000
+  AND gender = 'M'
+GROUP BY name
+ORDER BY total_naissances DESC
+LIMIT 5;`]],
+   why:"Google met à disposition des datasets publics gratuits. Celui des prénoms dépasse 6 millions de lignes : BigQuery les parcourt toutes en moins d'une seconde. C'est le calcul réparti en action.",
+   tip:"Pour garder le résultat : **Enregistrer les résultats**, puis **CSV (fichier local)**."},
+  {id:"bq-safe", t:"SAFE.DIVIDE : une ligne impossible ne fait plus tout planter", k:"safe divide safe functions division par zero null planter donnees sales",
+   s:[["Dans une requête, à la place d'une division", c`-- Au lieu de : Prix / Quantite
+SAFE.DIVIDE(Prix, Quantite)`]],
+   why:"Sur des millions de lignes réelles, il y a toujours une donnée mal formée. Avec `Prix / Quantite`, une seule quantité à 0 fait planter toute la requête. Les fonctions `SAFE.` renvoient **NULL pour cette ligne** et vont jusqu'au bout."}
+ ]},
+ {id:"bq-avance", ic:"layers", t:"Croiser, sauvegarder, ranger", cards:[
+  {id:"bq-create", t:"Créer une table en SQL : CREATE OR REPLACE TABLE", k:"create or replace table as select union all creer table sql produits transactions",
+   s:[["La table produits", c`CREATE OR REPLACE TABLE mon_analyse_ventes.produits AS
+SELECT 1 AS product_id, 'Laptop Pro' AS nom, 1200 AS prix, 'Tech' AS categorie UNION ALL
+SELECT 2, 'Souris sans fil', 25, 'Tech' UNION ALL
+SELECT 3, 'Ecran 4K', 400, 'Tech' UNION ALL
+SELECT 4, 'Café Grain', 15, 'Alimentation';`],["La table transactions", c`CREATE OR REPLACE TABLE mon_analyse_ventes.transactions AS
+SELECT 101 AS sale_id, 1 AS product_id, DATE('2024-01-01') AS date_vente, 2 AS quantite UNION ALL
+SELECT 102, 1, DATE('2024-01-02'), 1 UNION ALL
+SELECT 103, 2, DATE('2024-01-02'), 5 UNION ALL
+SELECT 104, 4, DATE('2024-02-01'), 10 UNION ALL
+SELECT 105, 3, DATE('2024-02-15'), 2;`]],
+   why:"`CREATE OR REPLACE TABLE … AS SELECT` range le résultat d'une requête dans une vraie table. **OR REPLACE** : si la table existe déjà, elle est remplacée, donc on peut relancer sans erreur. `UNION ALL` empile les lignes ; les noms de colonnes viennent de la première.",
+   tip:"Le même geste sert à sauvegarder une analyse : `CREATE OR REPLACE TABLE rapport_mensuel AS SELECT …` (voir [[bq-date-trunc|le rapport mensuel]])."},
+  {id:"bq-join", t:"Croiser deux tables : JOIN", k:"join on cle commune product_id alias chiffre affaires categorie croiser tables filtrer avant",
+   s:[["Le chiffre d'affaires par catégorie", c`SELECT
+  p.categorie,
+  SUM(t.quantite * p.prix) AS chiffre_affaires_total
+FROM ${"`"}mon_analyse_ventes.transactions${"`"} AS t
+JOIN ${"`"}mon_analyse_ventes.produits${"`"} AS p
+  ON t.product_id = p.product_id
+GROUP BY p.categorie
+ORDER BY chiffre_affaires_total DESC;`]],
+   tab:[["Morceau","Ce qu'il fait"],["`JOIN … ON t.product_id = p.product_id`","relie chaque vente à son produit, par l'identifiant commun"],["`t.quantite * p.prix`","le chiffre d'affaires de chaque ligne, avant de tout additionner"],["`AS t`, `AS p`","des alias, pour ne pas répéter le nom complet des tables"]],
+   why:"Les données ne sont jamais au même endroit : la quantité est dans `transactions`, le prix et la catégorie dans `produits`. Le JOIN les réunit.",
+   tip:"Dans le cloud, un JOIN sur de grandes tables consomme beaucoup : filtre avec `WHERE` **avant** le JOIN quand c'est possible, pour croiser moins de lignes."},
+  {id:"bq-vue", t:"Une vue : sauvegarder la requête, pas les données", k:"vue view create or replace view table virtuelle requete recurrente mise a jour automatique rescanne refacture",
+   s:[["Créer la vue : la requête JOIN, précédée d'une ligne", c`CREATE OR REPLACE VIEW mon_analyse_ventes.vue_performance_categorie AS
+SELECT
+  p.categorie,
+  SUM(t.quantite * p.prix) AS chiffre_affaires_total
+FROM ${"`"}mon_analyse_ventes.transactions${"`"} AS t
+JOIN ${"`"}mon_analyse_ventes.produits${"`"} AS p
+  ON t.product_id = p.product_id
+GROUP BY p.categorie;`],["L'utiliser comme une table", c`SELECT * FROM ${"`"}mon_analyse_ventes.vue_performance_categorie${"`"};`]],
+   tab:[["","Une table","Une vue"],["ce qu'elle garde","les données elles-mêmes","seulement la requête"],["si les sources changent","son contenu ne bouge pas","elle est recalculée à chaque lecture, donc toujours à jour"],["le coût","on paie la lecture de la table","chaque lecture rescanne les tables sources, et se paie"]],
+   why:"Le rapport du lundi matin, on ne le réécrit pas chaque semaine : la vue garde la requête une fois pour toutes. Si le prix d'un produit change, le chiffre d'affaires de la vue suit tout seul.",
+   tip:"Dans l'Explorateur, une vue a une icône différente de celle des tables."},
+  {id:"bq-partition", u:1, t:"Le partitionnement : ranger par date pour lire moins", k:"partitionnement partition by date_vente cout reduire scan where date bibliotheque rayon wikipedia pageviews",
+   ana:"Une bibliothèque où les livres sont en vrac par terre : pour en trouver un, on les touche tous. Rangés par année, on va directement au bon rayon.",
+   s:[["Une copie de transactions, rangée par jour de vente", c`CREATE OR REPLACE TABLE mon_analyse_ventes.transactions_optimisees
+PARTITION BY date_vente
+AS
+SELECT * FROM mon_analyse_ventes.transactions;`],["Comparer le volume lu : la table publique Wikipedia, sur deux heures", c`SELECT language, title, views
+FROM ${"`"}bigquery-public-data.wikipedia.pageviews_2023${"`"}
+WHERE datehour > '2023-01-01 00:00:00'
+  AND datehour < '2023-01-01 02:00:00'
+LIMIT 100;`]],
+   why:"BigQuery facture ce qu'il lit. Sans partition, `WHERE date_vente = '2024-01-01'` lit toute la table ; avec une partition par date, il ne lit que la partition de ce jour. Sur 3 ans de ventes rangées par jour, c'est une partition sur un millier.",
+   trap:"Le partitionnement ne sert que si la requête **filtre sur la date**. Sans `WHERE` sur la date, toute la table est lue, et payée."},
+  {id:"bq-date-trunc", t:"DATE_TRUNC : regrouper par mois", k:"date_trunc month mois annee agregation temporelle evolution mensuelle rapport_mensuel challenge",
+   s:[["Le nombre d'articles vendus chaque mois, sauvegardé dans une table", c`CREATE OR REPLACE TABLE mon_analyse_ventes.rapport_mensuel AS
+SELECT
+  DATE_TRUNC(date_vente, MONTH) AS mois,
+  SUM(quantite) AS articles_vendus
+FROM ${"`"}mon_analyse_ventes.transactions${"`"}
+GROUP BY mois
+ORDER BY mois;`]],
+   why:"`DATE_TRUNC` ramène chaque date au début de sa période : le 15 février devient le 1er février. Toutes les ventes d'un même mois tombent alors dans le même paquet du `GROUP BY`.",
+   tip:"`MONTH` peut devenir `YEAR`, `WEEK` ou `DAY` : on choisit la maille du rapport."},
+  {id:"bq-recap", t:"Le récapitulatif BigQuery", k:"recapitulatif resume bigquery join vue partitionnement date_trunc dry run quand utiliser",
+   tab:[["Outil","Ce qu'il fait","Quand"],["**Dry Run**","estime ce que la requête va lire, donc coûter","avant toute requête sur une grosse table"],["**JOIN**","croise des tables par une clé commune","les données sont réparties dans plusieurs tables"],["**Vue**","garde la requête, recalculée à chaque lecture","une requête qui revient souvent"],["**Partitionnement**","range la table par date pour lire moins","une grosse table, filtrée par date"],["**DATE_TRUNC**","ramène une date au début du mois, de l'année…","une évolution dans le temps"],["**SAFE.DIVIDE**","renvoie NULL au lieu de planter","des données réelles, donc imparfaites"]]}
+ ]}
+]},
+{g:"Ingestion : de l'API à BigQuery", col:"violet", sections:[
+ {id:"ing-preparer", ic:"key", t:"Préparer son poste", cards:[
+  {id:"ing-pourquoi", u:1, t:"Un script qui charge l'API dans BigQuery", k:"ingestion script python api bigquery production importer clic gcs directement simplicite sobriete registre de risques jsonplaceholder vs code",
+   lead:"En production, personne ne clique sur « Importer » : c'est un **script Python** qui va chercher les données et les charge. On s'entraîne sur une API publique gratuite (JSONPlaceholder, 10 utilisateurs fictifs), puis on remplace l'adresse par celle de son API de projet : le reste du script ne bouge presque pas.",
+   tab:[["","Le chemin des données"],["En entreprise","API → **Cloud Storage** (le brut) → BigQuery"],["Ton projet","API → BigQuery, directement"]],
+   why:"Passer par Cloud Storage garde une copie brute si une étape plante. Pour le projet, on charge directement, pour deux raisons : la **simplicité** du code (pas de fichier à déposer ni de bucket à gérer : l'objectif est de comprendre le pipeline, pas d'en coder toutes les couches) et la **sobriété numérique** (moins d'opérations, moins de calcul, moins d'énergie).",
+   trap:"Ce choix a un prix : si une ingestion se passe mal, il n'y a pas de fichier brut pour reconstruire. On l'écrit dans le **registre de risques** du projet.",
+   tip:"On change de décor : plus de Cloud Shell, mais **VS Code sur ta machine**. Un vrai script, qu'on versionne sur GitHub et qu'on relance autant qu'on veut. Le script final fait trois choses : il horodate chaque ligne (`inserted_at`), lui calcule une empreinte (`row_hash`) pour ne jamais insérer de doublon, et peut ne demander à l'API que les nouveautés."},
+  {id:"ing-venv", t:"Un environnement virtuel et trois bibliothèques", k:"environnement virtuel venv .venv activer pip install google-cloud-bigquery python-dotenv requests terminal vs code",
+   s:[["Dans le terminal de VS Code (Terminal, puis New Terminal)", c`python -m venv .venv
+# Windows (PowerShell) : .venv\Scripts\activate
+# Mac / Linux : source .venv/bin/activate`],["Puis, avec (.venv) au début de la ligne", c`pip install google-cloud-bigquery python-dotenv requests`]],
+   tab:[["Bibliothèque","Son rôle"],["`requests`","appeler l'API"],["`google-cloud-bigquery`","parler à BigQuery"],["`python-dotenv`","lire le fichier `.env`"]],
+   why:"L'environnement virtuel est une boîte à part, propre à ce projet : les bibliothèques installées dedans ne se mélangent ni avec tes autres projets, ni avec le Python de ta machine. Un projet, un environnement virtuel.",
+   tip:"Pour le projet dbt, un autre outil fera la même chose en plus rapide : `uv`."},
+  {id:"ing-compte-service", t:"Le compte de service qui charge les données", k:"compte de service bigquery-loader bigquery data editor job user cle json cle_bigquery.json iam identite machine",
+   tab:[["Étape, dans la console","Ce qu'on fait"],["1. **IAM et administration**, puis **Comptes de service**","créer `bigquery-loader`"],["2. Les rôles","**BigQuery Data Editor** et **BigQuery Job User**"],["3. **Clés**, puis **Ajouter une clé**, format JSON","le fichier se télécharge"],["4. Le renommer","`cle_bigquery.json`, dans le dossier du script"]],
+   why:"Le script ne se connecte pas avec ton compte Google : il utilise une **identité machine**, avec seulement les droits utiles. Data Editor permet d'écrire dans les tables, Job User de lancer les chargements et les requêtes. Voir [[gcp-compte-service|le compte de service]] et [[gcp-moindre-privilege|le moindre privilège]].",
+   trap:"Ce fichier ouvre ton projet Google Cloud : on ne le partage jamais, on ne le pousse jamais sur GitHub."},
+  {id:"ing-env", t:"Le fichier .env : dire à Python où est la clé", k:"env dotenv load_dotenv google_application_credentials variable environnement chemin cle bigquery.client os.environ",
+   s:[["Le fichier .env, créé à la main dans VS Code : une seule ligne", c`GOOGLE_APPLICATION_CREDENTIALS=cle_bigquery.json`],["Au début du script", c`from dotenv import load_dotenv
+from google.cloud import bigquery
+
+load_dotenv()                # lit le .env
+client = bigquery.Client()   # trouve la clé, se connecte`]],
+   tab:[["Morceau","Ce qu'il veut dire"],["`GOOGLE_APPLICATION_CREDENTIALS`","un nom que la bibliothèque Google connaît d'avance : `bigquery.Client()` le cherche tout seul"],["`cle_bigquery.json`","le chemin de la clé, relatif : à côté du script"],["`load_dotenv()`","sans lui, la variable n'existe nulle part, et le client ne sait pas quelle clé utiliser"]],
+   why:"Un `.env` range des couples `NOM=valeur` sensibles hors du code. « Hors du code » ne parle pas de l'emplacement (la clé est bien à côté du script), mais de deux choses : le secret n'est pas écrit dans le script, et la clé comme le `.env` sont exclus de Git. Le code peut partir sur GitHub, la clé reste sur ta machine.",
+   trap:"`.venv` est un **dossier**, créé par `python -m venv .venv`, auquel on ne touche jamais. `.env` est un **fichier texte**, qu'on crée soi-même. La commande venv ne crée jamais le `.env`.",
+   tip:"Dans [[gcs-python|upload_data.py]], la clé était indiquée avec `os.environ[…]`, dans le code. Le `.env` la remplace entièrement : on ne met pas les deux, une seule méthode."},
+  {id:"ing-gitignore", t:".gitignore : la clé ne part jamais sur GitHub", k:"gitignore cle_bigquery.json env secret git status push verifier",
+   s:[[".gitignore, à la racine du projet", c`cle_bigquery.json
+.env`],["Avant chaque push : ces deux fichiers ne doivent pas apparaître", c`git status`]],
+   why:"Les fichiers listés dans `.gitignore` ne sont jamais envoyés sur GitHub. Le `git status` avant chaque push, c'est la dernière vérification : si `cle_bigquery.json` ou `.env` apparaît dans la liste, on s'arrête."}
+ ]},
+ {id:"ing-script", ic:"code", t:"Le script de base", cards:[
+  {id:"ing-minimal", t:"Le script minimal : l'API, puis BigQuery", k:"script minimal requests get json loadjobconfig write_append autodetect load_table_from_json result table_id doublons pandas memoire",
+   s:[["load_data.py", c`import requests
+from google.cloud import bigquery
+from dotenv import load_dotenv
+
+load_dotenv()
+client = bigquery.Client()
+TABLE_ID = "mon-projet.raw_data.raw_users"   # à remplacer par ta table
+
+def ingest_data():
+    # 1. Appel API : une liste de dictionnaires
+    url = "https://jsonplaceholder.typicode.com/users"
+    response = requests.get(url)
+    data = response.json()
+
+    # 2. Réglages du chargement
+    job_config = bigquery.LoadJobConfig(
+        write_disposition="WRITE_APPEND",   # ajoute les lignes sans vider la table
+        autodetect=True,                    # BigQuery devine les types
+    )
+
+    # 3. Envoi dans BigQuery
+    load_job = client.load_table_from_json(data, TABLE_ID, job_config=job_config)
+    load_job.result()                       # attend la fin du chargement
+    print(f"Succès : {len(data)} lignes insérées.")
+
+if __name__ == "__main__":
+    ingest_data()`]],
+   tab:[["Ligne","Ce qu'elle fait"],["`TABLE_ID`","l'adresse `projet.dataset.table` ; la table n'a pas besoin d'exister, le premier chargement la crée"],["`WRITE_APPEND`","ajoute les lignes, sans vider la table"],["`autodetect=True`","BigQuery devine le type de chaque colonne"],["`load_table_from_json(…)`","envoie la liste de dictionnaires directement, sans DataFrame"],["`.result()`","attend que BigQuery ait fini avant de continuer"]],
+   why:"Pourquoi pas pandas ? pandas charge tout en mémoire : pour 500 000 lignes, on fabriquerait un énorme DataFrame juste pour le jeter une fois envoyé. Pour **déplacer** des données, on envoie le JSON tel quel ; pandas reste l'outil pour **explorer**.",
+   trap:"Lance ce script deux fois : chaque ligne est en double dans BigQuery. `WRITE_APPEND` ajoute sans jamais vérifier ce qui existe déjà. La suite règle ce problème."},
+  {id:"ing-main", t:"if __name__ == \"__main__\" : lancé ou importé ?", k:"if __name__ main importer executer directement effet de bord boite a outils",
+   s:[["La dernière ligne du script", c`if __name__ == "__main__":
+    ingest_data()      # seulement si on lance le fichier lui-même`],["Un autre script peut emprunter une fonction, sans rien déclencher", c`from load_data import calculer_hash
+mon_hash = calculer_hash({"id": 1})`]],
+   tab:[["Situation","`__name__` vaut","`ingest_data()` se lance ?"],["`python load_data.py`","`\"__main__\"`","oui"],["`import load_data`, ailleurs","`\"load_data\"`, le nom du fichier","non"]],
+   why:"Python remplit tout seul la variable `__name__` à chaque exécution. La ligne se lit : « ce fichier est-il lancé directement, ou importé par quelqu'un d'autre ? ». Sans elle, le simple import déclencherait toute l'ingestion vers BigQuery. Le fichier devient à la fois un programme et une boîte à outils."}
+ ]},
+ {id:"ing-doublons", ic:"shield", t:"Zéro doublon", cards:[
+  {id:"ing-inserted-at", t:"inserted_at : horodater chaque chargement", k:"inserted_at horodatage timestamp utc datetime now timezone isoformat metadonnee pipeline",
+   s:[["L'heure du chargement, en UTC", c`from datetime import datetime, timezone
+
+now = datetime.now(timezone.utc).isoformat()
+print(now)`]],
+   why:"`inserted_at` enregistre quand chaque ligne est arrivée dans BigQuery. C'est une **métadonnée de pipeline**, pas une donnée métier. **UTC**, l'heure universelle : un serveur en Europe et une analyse faite ailleurs lisent la même heure, sans conversion.",
+   tip:"On calcule l'heure **une seule fois** par chargement : toutes les lignes d'un même lancement portent la même heure."},
+  {id:"ing-hash", u:1, t:"row_hash : l'empreinte d'une ligne", k:"hash empreinte sha256 hashlib json dumps sort_keys ensure_ascii encode hexdigest doublon calculer_hash",
+   s:[["calculer_hash", c`import hashlib
+import json
+
+def calculer_hash(row: dict) -> str:
+    row_str = json.dumps(row, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(row_str.encode()).hexdigest()`],["Mêmes données, même empreinte ; une majuscule de moins, tout change", c`print(calculer_hash({"id": 1, "name": "Leanne Graham"}))
+print(calculer_hash({"name": "Leanne Graham", "id": 1}))
+print(calculer_hash({"id": 1, "name": "Leanne graham"}))`]],
+   tab:[["Morceau","Son rôle"],["`json.dumps(row)`","transforme le dictionnaire en texte"],["`sort_keys=True`","range les clés dans l'ordre alphabétique : `{\"a\": 1, \"b\": 2}` et `{\"b\": 2, \"a\": 1}` donnent la même empreinte"],["`ensure_ascii=False`","garde les accents tels quels"],["`.encode()`","texte → octets, le format que demande `sha256`"],["`.hexdigest()`","l'empreinte en 64 caractères lisibles"]],
+   why:"Un **hash** est une empreinte calculée à partir d'une donnée : deux données identiques donnent toujours la même ; la moindre différence en donne une complètement autre. Si l'empreinte d'une ligne existe déjà dans BigQuery, la ligne est un doublon, sans comparer les colonnes une par une.",
+   tip:"`hashlib` et `json` sont fournis avec Python : rien à installer. `row: dict` et `-> str` sont des annotations : la fonction reçoit un dictionnaire et renvoie un texte."},
+  {id:"ing-enrichir", t:"Le hash d'abord, inserted_at ensuite", k:"enrichir_lignes row_hash inserted_at copie dict ordre hash avant horodatage",
+   s:[["enrichir_lignes", c`def enrichir_lignes(data: list) -> list:
+    now = datetime.now(timezone.utc).isoformat()
+    enriched = []
+    for row in data:
+        row_copy = dict(row)                        # une copie : l'original reste intact
+        row_copy["row_hash"] = calculer_hash(row)   # l'empreinte, sur les données de l'API
+        row_copy["inserted_at"] = now               # l'heure, ajoutée après
+        enriched.append(row_copy)
+    return enriched`],["Sur une ligne", c`ligne = {"id": 1, "name": "Leanne Graham", "email": "Sincere@april.biz"}
+print(enrichir_lignes([ligne]))`]],
+   why:"Le hash couvre **toutes les colonnes sauf `inserted_at`**. Si l'heure entrait dans l'empreinte, la même ligne chargée à deux heures différentes aurait deux empreintes différentes, et on ne détecterait plus aucun doublon. Le plus simple : calculer le hash sur la ligne reçue de l'API, puis ajouter l'heure.",
+   tip:"Le `row_hash` sert aussi d'identifiant de ligne pour les contrôles et pour dbt."},
+  {id:"ing-filtrer", fig:"dedup", t:"Ne charger que les lignes nouvelles", k:"get_existing_hashes select distinct row_hash set try except nouvelles filtrer aucune nouvelle ligne zero doublon",
+   s:[["Les empreintes déjà en base", c`def get_existing_hashes(table_id: str) -> set:
+    """Récupère l'ensemble des row_hash déjà présents dans la table."""
+    try:
+        query = f"SELECT DISTINCT row_hash FROM ${"`"}{table_id}${"`"}"
+        return {row.row_hash for row in client.query(query).result()}
+    except Exception:
+        return set()     # la table n'existe pas encore : aucune empreinte connue`],["Dans ingest_data, avant l'envoi", c`existing = get_existing_hashes(TABLE_ID)
+nouvelles = [row for row in enriched if row["row_hash"] not in existing]
+
+if not nouvelles:
+    print("Aucune nouvelle ligne : tout est déjà en base.")
+    return
+
+client.load_table_from_json(nouvelles, TABLE_ID, job_config=job_config).result()`]],
+   why:"Avant d'insérer, on demande à BigQuery les empreintes qu'il connaît, et on ne garde que les lignes dont l'empreinte est nouvelle. Premier lancement : les 10 lignes partent. Deuxième : toutes leurs empreintes existent déjà, rien n'est réinséré.",
+   tip:"Un **set** est un ensemble sans doublon, très rapide pour répondre à « est-ce dedans ? ». La liste `nouvelles` se lit : « garde chaque ligne si son empreinte n'est pas dans `existing` »."},
+  {id:"ing-grande-table", t:"Sur une très grande table : comparer aux lignes récentes", k:"get_recent_hashes limit order by inserted_at desc volumetrie millions compromis vieux doublon",
+   s:[["Seulement les empreintes des N dernières lignes", c`def get_recent_hashes(table_id: str, n: int = 100_000) -> set:
+    """Récupère seulement les hash des N dernières lignes insérées."""
+    try:
+        query = f"""
+            SELECT row_hash FROM ${"`"}{table_id}${"`"}
+            ORDER BY inserted_at DESC
+            LIMIT {n}
+        """
+        return {row.row_hash for row in client.query(query).result()}
+    except Exception:
+        return set()`]],
+   tab:[["Façon de faire","Quand"],["1. le hash sur toute la table (`get_existing_hashes`)","simple et sûr : tables petites ou moyennes"],["2. le hash sur les N dernières lignes (`get_recent_hashes`)","même idée, légère à grande échelle"],["3. l'incrémental par date (`MAX(inserted_at)`)","quand l'API le permet : on ne retélécharge même pas ce qu'on connaît"]],
+   why:"Télécharger 2 millions d'empreintes à chaque lancement serait lourd. Or un doublon vient presque toujours de données récentes qu'on recharge (on relance le script, l'API renvoie encore ses dernières lignes) : comparer aux 100 000 dernières suffit.",
+   trap:"Le compromis : un doublon très ancien, au-delà des N dernières lignes, passerait au travers. Sur une petite table, on garde `get_existing_hashes`.",
+   tip:"Le hash (1 ou 2) garantit zéro doublon ; la date (3) évite de tout retélécharger. On peut combiner 2 et 3."},
+  {id:"ing-incremental", t:"Ne pas tout retélécharger : Cas A ou Cas B", k:"incremental get_last_inserted_at max inserted_at since updated_after parametre api cas a cas b documentation",
+   s:[["La date du dernier chargement", c`def get_last_inserted_at(table_id: str):
+    try:
+        query = f"SELECT MAX(inserted_at) AS last_date FROM ${"`"}{table_id}${"`"}"
+        for row in client.query(query).result():
+            return row.last_date      # None si la table est vide
+    except Exception:
+        pass
+    return None`],["Cas A : demander à l'API seulement les nouveautés", c`last_date = get_last_inserted_at(TABLE_ID)
+if last_date:
+    params = {"since": last_date.isoformat()}   # nom du paramètre à adapter à ton API
+else:
+    params = {}                                 # premier chargement : on prend tout
+response = requests.get(API_URL, params=params)`]],
+   tab:[["Ton API…","Le cas","Ce qu'on fait"],["a un paramètre du type `since`, `updated_after`, `from`, une date, un numéro de page","**Cas A**","on ne demande que les nouveautés, et le hash reste en place par sécurité"],["renvoie toujours tout, comme JSONPlaceholder","**Cas B**","on récupère tout, et le filtre par hash garde les vraies nouvelles lignes"]],
+   why:"Le filtre par hash garantit déjà zéro doublon, mais il télécharge tout pour jeter ce qu'on a déjà : sur de gros volumes, c'est du gâchis. L'incrémental est un bonus quand l'API le permet.",
+   tip:"Pour ton projet : lis la documentation de ton API et cherche un paramètre « depuis telle date » ou « telle page ». Oui : Cas A. Non : Cas B, et le hash suffit."}
+ ]},
+ {id:"ing-fin", ic:"check", t:"Vérifier et assembler", cards:[
+  {id:"ing-verifier", t:"Vérifier dans BigQuery : zéro doublon", k:"verifier requete sql doublons group by row_hash having count derniere ligne inserted_at",
+   s:[["Les dernières lignes chargées", c`SELECT row_hash, inserted_at
+FROM ${"`"}mon-projet.raw_data.raw_users${"`"}
+ORDER BY inserted_at DESC
+LIMIT 20;`],["Le nombre de doublons : doit renvoyer 0", c`SELECT COUNT(*) AS doublons
+FROM (
+  SELECT row_hash, COUNT(*) AS nb
+  FROM ${"`"}mon-projet.raw_data.raw_users${"`"}
+  GROUP BY row_hash
+  HAVING nb > 1
+);`]],
+   why:"La sous-requête fait un paquet par empreinte et ne garde que les paquets de plus d'une ligne : les doublons. La requête du dessus les compte. Un script bien écrit, lancé deux fois, doit donner **0**.",
+   tip:"Le test complet : lancer le script, vérifier que les colonnes `row_hash` et `inserted_at` sont là ; le relancer : « Aucune nouvelle ligne », et 0 doublon."},
+  {id:"ing-complet", t:"Le script complet, commenté", k:"script complet load_data.py ingest_data calculer_hash enrichir_lignes get_existing_hashes raw_users",
+   s:[["load_data.py", c`import hashlib                           # les empreintes, fourni avec Python
+import json                              # dictionnaire -> texte, fourni avec Python
+from datetime import datetime, timezone  # l'heure, pour inserted_at
+
+import requests                          # appeler l'API (pip)
+from dotenv import load_dotenv           # lire le .env (pip)
+from google.cloud import bigquery        # parler à BigQuery (pip)
+
+load_dotenv()                            # met GOOGLE_APPLICATION_CREDENTIALS dans l'environnement
+client = bigquery.Client()               # trouve la clé tout seul et se connecte
+TABLE_ID = "data-quest-marco.raw_data.raw_users"   # projet . dataset . table
+
+
+def calculer_hash(row: dict) -> str:
+    row_str = json.dumps(row, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(row_str.encode()).hexdigest()
+
+
+def enrichir_lignes(data: list) -> list:
+    now = datetime.now(timezone.utc).isoformat()   # une seule heure pour tout le chargement
+    enriched = []
+    for row in data:
+        row_copy = dict(row)
+        row_copy["row_hash"] = calculer_hash(row)  # l'empreinte d'abord, sur la ligne de l'API
+        row_copy["inserted_at"] = now              # l'heure ensuite, hors de l'empreinte
+        enriched.append(row_copy)
+    return enriched
+
+
+def get_existing_hashes(table_id: str) -> set:
+    """Récupère l'ensemble des row_hash déjà présents dans la table."""
+    try:
+        query = f"SELECT DISTINCT row_hash FROM ${"`"}{table_id}${"`"}"
+        return {row.row_hash for row in client.query(query).result()}
+    except Exception:
+        return set()                     # premier lancement : la table n'existe pas encore
+
+
+def ingest_data():
+    # 1. Appeler l'API
+    url = "https://jsonplaceholder.typicode.com/users"
+    data = requests.get(url).json()
+
+    # 2. Ajouter row_hash et inserted_at
+    enriched = enrichir_lignes(data)
+
+    # 3. Ne garder que les lignes pas encore en base
+    existing = get_existing_hashes(TABLE_ID)
+    nouvelles = [row for row in enriched if row["row_hash"] not in existing]
+    if not nouvelles:
+        print("Aucune nouvelle ligne : tout est déjà en base.")
+        return
+
+    # 4. Envoyer les nouvelles lignes
+    job_config = bigquery.LoadJobConfig(
+        write_disposition="WRITE_APPEND",
+        autodetect=True,
+    )
+    client.load_table_from_json(nouvelles, TABLE_ID, job_config=job_config).result()
+    print(f"Succès : {len(nouvelles)} nouvelles lignes insérées.")
+
+
+if __name__ == "__main__":
+    ingest_data()`]],
+   why:"Les quatre étapes à dérouler à l'oral : **appeler** l'API, **enrichir** chaque ligne (empreinte puis heure), **filtrer** ce qui est déjà en base, **charger** le reste. Pour ton API de projet, seules l'adresse et la table changent (et l'incrémental, si tu es en Cas A).",
+   trap:"Dans la requête SQL, des **accents graves** autour du nom de la table, pas des apostrophes."},
+  {id:"ing-recap", t:"Le récapitulatif de l'ingestion", k:"recapitulatif resume inserted_at row_hash max write_append env gitignore",
+   tab:[["Notion","Ce que ça fait"],["`inserted_at`","horodate chaque ligne au moment du chargement"],["`row_hash`","l'empreinte des données métier, calculée avant `inserted_at` ; on n'insère que les empreintes nouvelles, donc zéro doublon"],["`MAX(inserted_at)`","la date du dernier chargement, pour ne demander que les nouveautés quand l'API a un paramètre du type `since`"],["`WRITE_APPEND`","ajoute les lignes (les nouvelles seulement, grâce au hash) sans vider la table"],["`.env`","garde le chemin de la clé hors du code"],["`.gitignore`","empêche `cle_bigquery.json` et `.env` de partir sur GitHub"]]}
+ ]}
+]},
 {g:"Le pipeline de ton projet", col:"amberl", sections:[
  {id:"pipeline-projet", ic:"rocket", t:"De l'API au tableau de bord", cards:[
   {id:"pipe-vue", u:1, fig:"pipeprojet", t:"Le pipeline du projet Wild Data Hub", k:"pipeline projet api python bigquery dbt power bi elt medaillon bronze silver gold extract load transform restituer",
    lead:"Tout ce mémo, appliqué à ton projet. Chaque outil fait une seule chose, et ils se passent le relais.",
    tab:[["Outil","Ce qu'il fait","Étape"],["**L'API**","fournit les données","la source"],["**Python**","va chercher les données et les dépose dans BigQuery","**E** et **L** : extraire, charger"],["**BigQuery** (Bronze)","garde le brut tel quel","le stockage"],["**dbt**","nettoie (Silver) puis organise (Gold), en SQL","**T** : transformer"],["**Power BI**","affiche les tableaux Gold","la restitution"]],
    why:"À l'oral, en trois phrases : « Python récupère les données de l'API et les charge brutes dans BigQuery. dbt les nettoie puis les organise, directement dans BigQuery. Power BI affiche le résultat. » C'est de l'**ELT** rangé en couches **médaillon**, et chaque étape peut être corrigée sans casser les autres.",
-   tip:"Cette partie grandira avec tes prochains cours : BigQuery, dbt, Power BI."},
+   tip:"BigQuery et l'ingestion ont chacun leur partie juste avant celle-ci. dbt et Power BI grandiront avec tes prochains cours."},
   {id:"pipe-ingestion", t:"1. Récupérer les données de l'API et les charger", k:"ingestion api requests get json load table from json bigquery bronze python",
    s:[["Le principe", c`reponse = requests.get(url_api)
 donnees = reponse.json()
@@ -877,7 +1246,7 @@ client.load_table_from_json(
     donnees, "projet.bronze.ma_table")`]],
    tab:[["Ligne","Ce qu'elle fait"],["`requests.get(url_api)`","interroge l'API"],["`reponse.json()`","récupère sa réponse en JSON"],["`client.load_table_from_json(…)`","dépose ces données dans la table `ma_table`, rangée dans le dataset `bronze`"]],
    why:"Pourquoi une API plutôt qu'un CSV téléchargé ? Un CSV est **une photo prise un jour** ; l'API donne les données **à jour à chaque lancement**. Le nom `projet.bronze.ma_table` se lit de gauche à droite : projet, dataset, table.",
-   tip:"Le code complet (imports, connexion à BigQuery) sera ajouté dans la partie BigQuery."},
+   tip:"Le détail (compte de service, `.env`, empreintes pour éviter les doublons) et [[ing-complet|le script complet]] sont dans la partie Ingestion."},
   {id:"pipe-dbt", t:"2. Transformer avec dbt", k:"dbt transformation select sql models staging marts source cast silver gold",
    s:[["Un modèle dbt, c'est un simple SELECT", c`-- models/staging/stg_ventes.sql
 select
@@ -893,7 +1262,41 @@ from {{ source('bronze', 'ventes') }}`]],
    tab:[["Réflexe","Comment"],["On paie aussi le calcul","une requête mal pensée sur un gros tableau coûte cher"],["Regarder avant de lancer","BigQuery affiche le volume qu'une requête va lire"],["Garder l'alerte","voir [[gcp-budget|l'alerte budget]]"]]},
   {id:"pipe-certifs", t:"Bonus : les certifications cloud", k:"certification google cloud associate cloud engineer professional data engineer aws cv",
    tab:[["Certification","Niveau"],["**Associate Cloud Engineer** (Google)","les bases de l'utilisation de Google Cloud"],["**Professional Data Engineer** (Google)","plus avancée : construire des pipelines"],["AWS","des équivalents existent"]],
-   tip:"Pas obligatoire. Mais dès maintenant, tu peux écrire « Google Cloud (Cloud Storage, IAM, Cloud Shell) » dans les compétences de ton CV."}
+   tip:"Pas obligatoire. Mais dès maintenant, tu peux écrire « Google Cloud (Cloud Storage, BigQuery, IAM, Cloud Shell) » dans les compétences de ton CV."}
+ ]}
+]},
+{g:"AWS : les mêmes idées, d'autres noms", col:"orange", sections:[
+ {id:"aws", ic:"cloud", t:"Le cloud d'Amazon", cards:[
+  {id:"aws-noms", u:1, t:"Même besoin, autre nom", k:"aws amazon web services s3 redshift athena lambda ec2 iam boto3 equivalent google cloud correspondance offres emploi",
+   lead:"Tu travailles sur Google Cloud, mais en entreprise tu croiseras souvent **AWS** (Amazon Web Services, lancé en 2006, leader du marché). « S3 », « Redshift », « Lambda » reviennent dans les offres d'emploi : ce sont les mêmes idées, avec d'autres noms.",
+   tab:[["Ce dont on a besoin","Google Cloud","AWS"],["stocker des fichiers (data lake)","Cloud Storage","**S3**"],["un entrepôt de données en SQL","BigQuery","**Redshift**"],["requêter des fichiers en SQL sans les charger","BigQuery","**Athena**"],["lancer un petit script sans serveur","Cloud Functions","**Lambda**"],["louer un serveur","Compute Engine","**EC2**"],["gérer qui a accès à quoi","IAM","**IAM**"],["piloter le cloud depuis Python","`google-cloud-…`","**boto3**"]],
+   why:"Une entreprise choisit un cloud, et ses données y vivent : c'est à toi de t'adapter. Le **projet** de Google Cloud correspond au **compte** d'AWS : la boîte où l'on range les ressources, les droits et la facture. Sur l'un comme sur l'autre, deux réflexes d'abord : sécuriser le compte, surveiller la facture.",
+   tip:"La phrase à retenir : changer de cloud, c'est changer de noms, pas de logique."},
+  {id:"aws-iam", t:"Le compte root et les utilisateurs IAM", k:"root mfa double authentification utilisateur iam groupe role politique json s3 getobject moindre privilege badge passe-partout",
+   ana:"Le **root**, c'est le passe-partout de l'immeuble. Un **utilisateur IAM**, un badge qui n'ouvre que certaines portes.",
+   tab:[["","Ce que c'est"],["le **compte root**","créé avec ton e-mail et ta carte bancaire ; il a tous les droits, même fermer le compte. On le protège par la **double authentification (MFA)** et on ne s'en sert presque jamais"],["un **utilisateur IAM**","créé par le root, avec seulement les droits utiles. C'est avec lui qu'on travaille, et c'est sa clé que Python utilise"],["un **groupe**","plusieurs personnes qui ont les mêmes droits"],["un **rôle**","des droits qu'un service ou un script emprunte ; l'équivalent du compte de service de Google Cloud"],["une **politique**","le document qui liste ce qui est autorisé"]],
+   s:[["Une politique : lire les fichiers d'un seul bucket", c`{
+  "Effect": "Allow",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::mon-bucket/*"
+}`]],
+   why:"Même règle que sur Google Cloud : le **moindre privilège**, on ne donne que les droits nécessaires (voir [[gcp-moindre-privilege|le moindre privilège]]). Sur Google Cloud, on réutilise son compte Google ; sur AWS, on fabrique les badges des personnes dans IAM."},
+  {id:"aws-region-budget", t:"La région Paris et l'alerte budget", k:"region eu-west-3 paris console haut a droite piege ressource invisible budget 5 euros billing free tier niveau gratuit alerte",
+   tab:[["Réflexe","Comment"],["choisir **Paris** : `eu-west-3`","en haut à droite de la console ; les données restent en Europe, plus simple pour le RGPD"],["poser une **alerte de budget**","Billing, puis Budgets : 5 € par mois, avec un e-mail quand on s'en approche"],["connaître le **niveau gratuit** (Free Tier)","il a des plafonds, et tous les services n'y sont pas : au-delà, on paie"]],
+   why:"Chaque ressource est créée dans une **région**, un groupe de data centers. Une alerte de budget ne bloque rien : elle prévient. C'est à toi d'éteindre ce qui coûte.",
+   trap:"La console n'affiche que la région choisie en haut à droite. Un entrepôt créé par erreur aux États-Unis n'apparaît pas quand on regarde Paris : on croit qu'il n'existe plus, mais il tourne toujours, et se paie toujours."},
+  {id:"aws-s3-redshift", t:"S3 et Redshift : pourquoi l'un coûte, et pas l'autre", k:"s3 bucket objet boto3 upload_file redshift postgresql serverless facture machine allumee 60 secondes athena bigquery gratuit 1 to",
+   s:[["Déposer un fichier dans S3 avec Python", c`import boto3
+
+s3 = boto3.client("s3")
+s3.upload_file("ventes.csv", "mon-bucket", "brut/ventes.csv")`]],
+   tab:[["","BigQuery","Redshift"],["on paie…","**ce qu'on lit** : chaque requête, selon la quantité de données lues","**la machine allumée**"],["le détail","1 To de requêtes et 10 Go de stockage gratuits par mois : un petit projet ne paie rien","version classique : à l'heure tant qu'elle tourne, même sans requête ; version Serverless : à la seconde, mais au moins 60 secondes par requête, sur toute la capacité réservée"]],
+   why:"S3, c'est Cloud Storage : des **buckets** (un nom unique) et des **objets** (les fichiers, avec leurs métadonnées), le data lake. Redshift joue le rôle de BigQuery : basé sur PostgreSQL, il répartit chaque requête sur plusieurs machines. Mais il ne se paie pas de la même façon.",
+   tip:"Pour limiter la facture Redshift : baisser la capacité au minimum, supprimer l'entrepôt après le TP, et pour de petits volumes, utiliser **Athena**, facturé à la donnée lue comme BigQuery."},
+  {id:"aws-projet", t:"Ton projet, version AWS, et la check-list", k:"pipeline aws lambda s3 redshift dbt power bi check-list compte cloud supprimer fin tp",
+   tab:[["Étape","Google Cloud","AWS"],["la source","ton API","ton API"],["le script","Python, lancé à intervalles réguliers","**Lambda**"],["le stockage","BigQuery","**S3**, puis **Redshift**"],["la transformation","dbt","dbt"],["la restitution","Power BI","Power BI"]],
+   why:"Les étapes ne changent pas, seuls les noms des briques changent. dbt et Power BI ne dépendent pas du cloud : ils se branchent sur l'un comme sur l'autre.",
+   tip:"La check-list d'un compte cloud, en cinq réflexes : 1. le root protégé par la double authentification, et rangé ; 2. un utilisateur IAM avec les seuls droits utiles ; 3. la région Paris (`eu-west-3`) pour tout créer ; 4. une alerte de budget dès le premier jour ; 5. tout supprimer à la fin d'un TP : entrepôt, machines, buckets inutiles."}
  ]}
 ]}
 ];
@@ -921,7 +1324,7 @@ const ICON_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" str
 const ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const ICON_TIP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const ICON_TRAP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
-/*OUT*/const OUT = {"gcs-echo#1": {"out": [["o", "ventes_2024.csv\nID,Nom,Ventes\n1,Produit A,100"], ["i", "`ls` montre le fichier, `cat` ses deux lignes : il est bien dans Cloud Shell (pas encore dans le bucket). Ta liste peut contenir d'autres fichiers."]]}, "gcs-cp#1": {"out": [["o", "gs://[NOM_DU_BUCKET]/ventes_2024.csv"], ["i", "Le fichier apparaît avec son adresse complète dans le bucket."]]}, "gcs-python#1": {"out": [["o", "OK : ventes_2024.csv envoyé dans backup_python/ventes_2024.csv"], ["i", "Le message « OK » confirme l'envoi ; dans la console, un dossier `backup_python/` apparaît. Avant, `pip install` affiche quelques lignes d'installation."]]}, "gcs-challenge#1": {"out": [["o", "         Nom    Age      Ville\n0  Personne1   25.0      Paris\n1  Personne2   27.5       Lyon\n2    Charlie   30.0  Marseille\n3      David  120.0   Bordeaux\nOK : clean_data.csv envoyé dans clean/"], ["i", "L'âge manquant de Personne2 vaut 27,5 (moyenne de 25 et 30). Les âges passent en nombres décimaux à cause de la case vide d'origine."]]}};
+/*OUT*/const OUT = {"gcs-echo#1": {"out": [["o", "ventes_2024.csv\nID,Nom,Ventes\n1,Produit A,100"], ["i", "`ls` montre le fichier, `cat` ses deux lignes : il est bien dans Cloud Shell (pas encore dans le bucket). Ta liste peut contenir d'autres fichiers."]]}, "gcs-cp#1": {"out": [["o", "gs://[NOM_DU_BUCKET]/ventes_2024.csv"], ["i", "Le fichier apparaît avec son adresse complète dans le bucket."]]}, "gcs-python#1": {"out": [["o", "OK : ventes_2024.csv envoyé dans backup_python/ventes_2024.csv"], ["i", "Le message « OK » confirme l'envoi ; dans la console, un dossier `backup_python/` apparaît. Avant, `pip install` affiche quelques lignes d'installation."]]}, "gcs-challenge#1": {"out": [["o", "         Nom    Age      Ville\n0  Personne1   25.0      Paris\n1  Personne2   27.5       Lyon\n2    Charlie   30.0  Marseille\n3      David  120.0   Bordeaux\nOK : clean_data.csv envoyé dans clean/"], ["i", "L'âge manquant de Personne2 vaut 27,5 (moyenne de 25 et 30). Les âges passent en nombres décimaux à cause de la case vide d'origine."]]}, "bq-agreger#0": {"out": [["t", "<table class=\"dataframe dfr\"><thead><tr><th>Ligne</th><th>Categorie</th><th>Chiffre_Affaires</th><th>Nombre_Ventes</th></tr></thead><tbody><tr><th>1</th><td>Tech</td><td>1520</td><td>3</td></tr><tr><th>2</th><td>Alimentation</td><td>17</td><td>2</td></tr></tbody></table>"]]}, "bq-join#0": {"out": [["t", "<table class=\"dataframe dfr\"><thead><tr><th>Ligne</th><th>categorie</th><th>chiffre_affaires_total</th></tr></thead><tbody><tr><th>1</th><td>Tech</td><td>4525</td></tr><tr><th>2</th><td>Alimentation</td><td>150</td></tr></tbody></table>"], ["i", "Tech : 2 × 1200 + 1 × 1200 + 5 × 25 + 2 × 400 = 4525. Alimentation : 10 × 15 = 150."]]}, "bq-vue#1": {"out": [["t", "<table class=\"dataframe dfr\"><thead><tr><th>Ligne</th><th>categorie</th><th>chiffre_affaires_total</th></tr></thead><tbody><tr><th>1</th><td>Tech</td><td>4525</td></tr><tr><th>2</th><td>Alimentation</td><td>150</td></tr></tbody></table>"], ["i", "Le même résultat que la requête JOIN : la vue la relance à chaque lecture."]]}, "bq-date-trunc#0": {"out": [["i", "La table rapport_mensuel est créée. Son contenu :"], ["t", "<table class=\"dataframe dfr\"><thead><tr><th>Ligne</th><th>mois</th><th>articles_vendus</th></tr></thead><tbody><tr><th>1</th><td>2024-01-01</td><td>8</td></tr><tr><th>2</th><td>2024-02-01</td><td>12</td></tr></tbody></table>"]]}, "ing-minimal#0": {"out": [["o", "Succès : 10 lignes insérées."], ["i", "Relancé une deuxième fois, le script affiche le même message : les 10 lignes sont ajoutées encore une fois."]]}, "ing-inserted-at#0": {"out": [["o", "2026-12-10T20:26:09.733250+00:00"], ["i", "Ton heure sera celle du lancement. Le +00:00 final, c'est UTC."]]}, "ing-hash#1": {"out": [["o", "93ed05750a191d1dcf62cca9b0cc10af8f22819b5f01e3505ba2c9d1e966dc12\n93ed05750a191d1dcf62cca9b0cc10af8f22819b5f01e3505ba2c9d1e966dc12\ne448f2892d8d8af6af9f28a41aebe75d64deb46ec6535ccfaf34dcd3cb3d2aff"], ["i", "Les deux premières sont identiques, grâce à sort_keys=True. La troisième n'a plus rien à voir."]]}, "ing-enrichir#1": {"ctx": "import hashlib, json\nfrom datetime import datetime, timezone\n# + calculer_hash, la fiche précédente", "out": [["o", "[{'id': 1, 'name': 'Leanne Graham', 'email': 'Sincere@april.biz', 'row_hash': '8476ba982cc1f4d294472aef0f05b6f6c7831656441e21a9d80ceac8a9ef0de4', 'inserted_at': '2026-12-10T20:26:09.733250+00:00'}]"], ["i", "Les données de l'API, puis l'empreinte, puis l'heure du chargement."]]}, "ing-filtrer#1": {"out": [["o", "Aucune nouvelle ligne : tout est déjà en base."], ["i", "Au deuxième lancement. Au premier, les 10 lignes étaient nouvelles et partaient dans BigQuery."]]}, "ing-verifier#1": {"out": [["t", "<table class=\"dataframe dfr\"><thead><tr><th>Ligne</th><th>doublons</th></tr></thead><tbody><tr><th>1</th><td>0</td></tr></tbody></table>"]]}, "ing-complet#0": {"out": [["o", "Succès : 10 nouvelles lignes insérées."], ["i", "Au deuxième lancement :"], ["o", "Aucune nouvelle ligne : tout est déjà en base."]]}};
 /*/OUT*/
 const SNIPS = [];
 const ICON_RUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
@@ -1035,6 +1438,19 @@ const FIGS = {
     "On garde toujours le brut intact (Bronze), on isole le nettoyage (Silver), on ne modélise (Gold) que des données fiables."),
 
   /* Le pipeline du projet */
+  dedup: () => {
+    let h = DEFS;
+    const bx = (x, y, w, t, sub, c) => BOX(x, y, w, 58, c + " o2 s" + c.slice(1), 10) + TX(x + w / 2, y + 25, t, "s b", "middle") + TX(x + w / 2, y + 44, sub, "xs m", "middle");
+    h += bx(4, 56, 104, "L'API", "10 lignes", "fb");
+    h += AR(109, 85, 129, 85);
+    h += bx(132, 56, 132, "Empreinte", "row_hash par ligne", "ft");
+    h += AR(265, 85, 285, 85);
+    h += bx(288, 56, 126, "Déjà en base ?", "comparer au set", "fp");
+    h += AR(415, 72, 441, 38) + AR(415, 98, 441, 130);
+    h += bx(444, 8, 152, "Nouvelle", "chargée dans BigQuery", "fg");
+    h += bx(444, 104, 152, "Déjà connue", "ignorée", "fo");
+    return SV("0 0 600 170", h, "Chaque ligne reçoit son empreinte ; seules celles que BigQuery ne connaît pas encore sont chargées.");
+  },
   pipeprojet: () => {
     const B = [["Ton API", "les données", "fb"], ["Python", "lit l'API", "ft"], ["BigQuery", "couche Bronze", "fo"], ["dbt", "Silver puis Gold", "fp"], ["Power BI", "tableau de bord", "fg"]];
     let h = DEFS;
@@ -1250,14 +1666,6 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -1564,6 +1972,7 @@ function langOf(code){
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
+  if (PAGE === "cloud.html") { if (/^(python -m venv|pip install|git status)/.test(t)) return ["Terminal de VS Code", "lsh"]; if (/^GOOGLE_APPLICATION_CREDENTIALS=/.test(t)) return [".env", "lfi"]; if (/^cle_bigquery\.json\n/.test(t)) return [".gitignore", "lfi"]; if (/^Produit,/.test(t)) return ["ventes.csv", "lfi"]; if (/^\{/.test(t)) return ["Politique IAM (JSON)", "lfi"]; if (/^(SELECT|CREATE|-- Au|SAFE\.)/.test(t)) return ["BigQuery (SQL)", "lsq"]; }
   if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
   if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
   if (/[└├]/.test(t)) return ["Schéma", "lfi"];
@@ -1703,6 +2112,14 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 }
 </script>
 <script>/*MLZOOM*/

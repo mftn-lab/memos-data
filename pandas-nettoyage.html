@@ -1510,6 +1510,7 @@ function langOf(code){
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
+  if (PAGE === "cloud.html") { if (/^(python -m venv|pip install|git status)/.test(t)) return ["Terminal de VS Code", "lsh"]; if (/^GOOGLE_APPLICATION_CREDENTIALS=/.test(t)) return [".env", "lfi"]; if (/^cle_bigquery\.json\n/.test(t)) return [".gitignore", "lfi"]; if (/^Produit,/.test(t)) return ["ventes.csv", "lfi"]; if (/^\{/.test(t)) return ["Politique IAM (JSON)", "lfi"]; if (/^(SELECT|CREATE|-- Au|SAFE\.)/.test(t)) return ["BigQuery (SQL)", "lsq"]; }
   if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
   if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
   if (/[└├]/.test(t)) return ["Schéma", "lfi"];

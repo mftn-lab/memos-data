@@ -24,9 +24,9 @@
    COLOUR bleu (commencer), sarcelle (nettoyer), violet (transformer), orange (analyser) ; code sur fond nuit
    TYPE   Inter 800 pour les titres + JetBrains Mono
    LAYOUT sommaire coloré à gauche, fiches à droite ; tiroir sur téléphone */
-:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f6fa;--ink:#141922;--mute:#5b6576;--line:#e3e8ef;--blue:#2457c5;--teal:#0f8a7e;--violet:#6d3fd0;--orange:#d4570f;--amber:#fff6dc;--amberl:#c38d00;--red:#fdeeee;--redl:#d03a3a;--why:#eaf6f2;--whyl:#0f7d6f;--cbg:#141b2d;--cink:#e6ebf5;--cline:#141b2d}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f6fa;--ink:#141922;--mute:#5b6576;--line:#e3e8ef;--blue:#2457c5;--teal:#0f8a7e;--violet:#6d3fd0;--pink:#c0306a;--green:#2e7d32;--orange:#d4570f;--amber:#fff6dc;--amberl:#c38d00;--red:#fdeeee;--redl:#d03a3a;--why:#eaf6f2;--whyl:#0f7d6f;--cbg:#141b2d;--cink:#e6ebf5;--cline:#141b2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--pink:#ff8fbf;--green:#7ed88a;--orange:#ff9d5c;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--pink:#ff8fbf;--green:#7ed88a;--orange:#ff9d5c;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -441,7 +441,7 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
   <div class="wrap">
     <div>
       <h1>Python : les bases du langage</h1>
-      <p class="sub">La syntaxe de base, des variables aux fonctions, avec des exemples concrets&nbsp;: RestoClic, la boutique, les notes.</p>
+      <p class="sub">La syntaxe de base, des variables aux fonctions, puis les classes (POO) et la validation des données avec Pydantic. Exemples concrets&nbsp;: RestoClic, la boutique, les notes, les relevés météo.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero" aria-hidden="true">
@@ -491,12 +491,12 @@ header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transpar
 
 <footer>
   <div class="wrap">
-    <p>Sources : cours Python du parcours Data Analyst (semaines 1 et 2, introductions 1 à 3) et leurs corrections. Ce qui est marqué <span class="comp">Complément</span> n'en vient pas.</p>
+    <p>Sources : cours Python du parcours Data Analyst (semaines 1 et 2, introductions 1 à 3) et leurs corrections ; semaine 12 : programmation orientée objet (introduction et mise en pratique) et validation des données avec Pydantic. Ce qui est marqué <span class="comp">Complément</span> n'en vient pas.</p>
     <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"lambda": [["pandas-nettoyage.html", "lambda", "La même chose en une ligne (lambda)", "Pandas"]], "creer-fonction": [["pandas-nettoyage.html", "apply", "Appliquer sa propre fonction (apply)", "Pandas"]], "split-join": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "methodes-chaine": [["pandas-nettoyage.html", "str-base", "Espaces, majuscules, caractères à remplacer", "Pandas"], ["sql.html", "texte", "Les fonctions de texte", "SQL"]], "and-or-not": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"]], "creer-dict": [["pandas-nettoyage.html", "map-replace", "Remplacer des valeurs", "Pandas"], ["collecte.html", "js-descendre", "Descendre dans l'imbrication", "Collecter la donnée"]], "trier-liste": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "set-doublons": [["pandas-nettoyage.html", "doublons-compter", "Compter et voir les doublons", "Pandas"]], "types-base": [["pandas-nettoyage.html", "types", "Comprendre les types de colonnes", "Pandas"]], "convertir": [["pandas-nettoyage.html", "astype", "Changer le type d'une colonne", "Pandas"]], "importer": [["pandas-nettoyage.html", "importer", "Importer pandas", "Pandas"]], "lire-erreur": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "print-debug": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "creer-module": [["git.html", "lancer-script", "Exécuter un script Python", "Git & VS Code"]], "flake8": [["git.html", "pip", "Installer et regarder ses bibliothèques", "Git & VS Code"]], "catalogue-erreurs": [["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "parcourir-liste": [["ml.html", "stop-words", "Retirer les mots vides et la ponctuation", "Machine Learning"]], "f-string": [["cloud.html", "gcs-python", "Le script upload_data.py", "Cloud & data"]], "trois-briques": [["culture.html", "hist-algo", "Les premiers algorithmes", "Culture data"]], "for-ou-while": [["culture.html", "hist-babbage", "Babbage et Ada Lovelace : le premier programme", "Culture data"]], "dict-imbrique": [["collecte.html", "js-format", "Un JSON, c'est un dictionnaire écrit", "Collecter la donnée"]], "comprehension": [["collecte.html", "sc-fonction", "Une fonction par fiche, puis le tableau et le CSV", "Collecter la donnée"]]};/*/SEE*/</script>
+<script>/*SEE*/window.SEE={"lambda": [["pandas-nettoyage.html", "lambda", "La même chose en une ligne (lambda)", "Pandas"]], "creer-fonction": [["pandas-nettoyage.html", "apply", "Appliquer sa propre fonction (apply)", "Pandas"]], "split-join": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "methodes-chaine": [["pandas-nettoyage.html", "str-base", "Espaces, majuscules, caractères à remplacer", "Pandas"], ["sql.html", "texte", "Les fonctions de texte", "SQL"]], "and-or-not": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"]], "creer-dict": [["pandas-nettoyage.html", "map-replace", "Remplacer des valeurs", "Pandas"], ["collecte.html", "js-descendre", "Descendre dans l'imbrication", "Collecter la donnée"]], "trier-liste": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "set-doublons": [["pandas-nettoyage.html", "doublons-compter", "Compter et voir les doublons", "Pandas"], ["cloud.html", "ing-filtrer", "Ne charger que les lignes nouvelles", "Cloud & data"]], "types-base": [["pandas-nettoyage.html", "types", "Comprendre les types de colonnes", "Pandas"]], "convertir": [["pandas-nettoyage.html", "astype", "Changer le type d'une colonne", "Pandas"]], "importer": [["pandas-nettoyage.html", "importer", "Importer pandas", "Pandas"]], "lire-erreur": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "print-debug": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "creer-module": [["git.html", "lancer-script", "Exécuter un script Python", "Git & VS Code"]], "flake8": [["git.html", "pip", "Installer et regarder ses bibliothèques", "Git & VS Code"]], "catalogue-erreurs": [["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "parcourir-liste": [["ml.html", "stop-words", "Retirer les mots vides et la ponctuation", "Machine Learning"]], "f-string": [["cloud.html", "gcs-python", "Le script upload_data.py", "Cloud & data"]], "poo-lire": [["ml.html", "standard-scaler", "StandardScaler : fit sur le train, transform sur le test", "Machine Learning"]], "pyd-erreur": [["python.html", "try-except", "Attraper une erreur : try / except", "Python"]], "try-except": [["python.html", "pyd-erreur", "Une ligne refusée : ValidationError", "Python"]], "pyd-annotations": [["cloud.html", "ing-hash", "row_hash : l'empreinte d'une ligne", "Cloud & data"]], "name-main": [["cloud.html", "ing-main", "if __name__ == \"__main__\" : lancé ou importé ?", "Cloud & data"]], "trois-briques": [["culture.html", "hist-algo", "Les premiers algorithmes", "Culture data"]], "for-ou-while": [["culture.html", "hist-babbage", "Babbage et Ada Lovelace : le premier programme", "Culture data"]], "dict-imbrique": [["collecte.html", "js-format", "Un JSON, c'est un dictionnaire écrit", "Collecter la donnée"]], "comprehension": [["collecte.html", "sc-fonction", "Une fonction par fiche, puis le tableau et le CSV", "Collecter la donnée"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -1000,6 +1000,264 @@ with open("restoclic.json", encoding="utf-8") as fichier:
    tab:[["Erreur","Quand","Cause"],["`FileNotFoundError`","à l'ouverture","le fichier n'existe pas"],["`json.JSONDecodeError`","à la lecture","le contenu n'est pas du JSON valide (virgule en trop…)"],["`KeyError`","à l'utilisation","la clé demandée n'existe pas"]],
    s:[["Une clé peut manquer : .get avec une valeur par défaut", c`data.get("couverts_par_jour", 0)`]],
    tip:"Le message de `JSONDecodeError` donne la position exacte du problème : `line 4 column 1`."}
+ ]}
+]},
+{g:"Programmation orientée objet", col:"pink", sections:[
+ {id:"poo-bases", ic:"layers", t:"Classe et objet", cards:[
+  {id:"poo-pourquoi", u:1, t:"Ce que la POO range ensemble", k:"poo programmation orientee objet pourquoi objet donnees actions methode point liste df modele",
+   lead:"Un **objet**, ce sont des données et les actions qui vont avec, rangées ensemble. Tu en manipules depuis ta première ligne de Python : une liste transporte des valeurs, et sait faire `.append()` ou `.sort()`.",
+   s:[["Tu utilises déjà des objets", c`ma_liste = [3, 1, 2]
+ma_liste.append(5)
+ma_liste.sort()
+ma_liste`],["Sans classe : un dictionnaire d'un côté, des fonctions de l'autre", c`produit = {"nom": "Clavier", "prix": 45.0, "stock": 12}
+
+def vendre(produit, quantite):
+    produit["stock"] = produit["stock"] - quantite
+
+def valeur_du_stock(produit):
+    return produit["prix"] * produit["stock"]
+
+vendre(produit, 5)
+valeur_du_stock(produit)`]],
+   tab:[["L'ennui, quand le programme grandit","Ce que la POO apporte"],["les données et les actions sont **séparées** : rien ne dit que `vendre()` est faite pour un produit","elle range ensemble les données et les actions qui vont avec"],["rien ne **garantit la structure** : un produit sans `stock` passe inaperçu, et plante beaucoup plus loin","elle impose un modèle que tous les produits suivent"],["on **répète** le même code : cinquante dictionnaires, en espérant n'oublier aucune clé","le modèle s'écrit une fois"]],
+   why:"`df.head()`, `df.shape`, `modele.fit(X, y)` : `df` et `modele` sont des objets, `head()` et `fit()` des **méthodes** (des actions, appelées avec un point), `shape` une donnée portée par l'objet. Jusqu'ici, tu utilisais les objets des autres ; la POO, c'est la façon de les construire.",
+   tip:"Au distributeur bancaire, on ne se sert pas dans le coffre : on passe par l'écran, et c'est la machine qui vérifie le solde. Un objet, c'est pareil : ses données, et les seules actions autorisées dessus."},
+  {id:"poo-classe-objet", t:"La classe est le moule, l'objet est le gâteau", k:"classe objet instance instanciation moule gateau class pass majuscule type is attribut methode",
+   s:[["La classe la plus vide possible", c`class Produit:
+    pass`],["Deux objets fabriqués avec le même moule", c`clavier = Produit()
+souris = Produit()
+print(type(clavier))
+print(clavier is souris)`]],
+   tab:[["Mot","Ce que c'est"],["**classe**","le modèle, le plan : elle décrit ce que chaque produit aura, mais n'est pas un produit"],["**objet**, ou **instance**","un exemplaire fabriqué à partir de la classe"],["**instanciation**","l'opération qui fabrique un objet : `Produit()`"],["**attribut**","une donnée portée par l'objet (son nom, son prix, son stock)"],["**méthode**","une action que l'objet sait faire (vendre, se réapprovisionner)"]],
+   why:"Une classe s'écrit une fois ; les objets se fabriquent autant de fois qu'on veut, et chacun est distinct : `is` demande « est-ce le même objet en mémoire ? », et la réponse est non. `pass` veut dire « ne rien faire » : Python exige un contenu après les deux-points.",
+   tip:"Le nom d'une classe prend une majuscule à chaque mot, sans tiret bas : `Produit`, `ProduitFrais`. On distingue ainsi une classe d'une variable au premier coup d'œil, et `StandardScaler` ou `LinearRegression` se reconnaissent comme des classes."},
+  {id:"poo-init", t:"__init__ : donner ses attributs à l'objet", k:"__init__ init constructeur attribut self.nom fabrication parametres valeur par defaut attributeerror",
+   s:[["Chaque produit naît avec un nom, un prix et un stock", c`class Produit:
+    def __init__(self, nom, prix, stock):
+        self.nom = nom
+        self.prix = prix
+        self.stock = stock
+        self.nb_ventes = 0          # même valeur de départ pour tous`],["Deux produits, chacun ses attributs", c`clavier = Produit("Clavier", 45.0, 12)
+souris = Produit("Souris", 25.0, 30)
+print(clavier.nom)
+print(clavier.stock)
+print(souris.stock)`]],
+   why:"`__init__` (deux tirets bas de chaque côté) est appelée **automatiquement** à la fabrication : on ne l'appelle jamais soi-même. Dans l'ordre : Python crée un objet vide, appelle `__init__` dessus, les valeurs arrivent dans `nom`, `prix`, `stock`, et les lignes `self.xxx = xxx` les rangent dans l'objet, où elles restent. On les relit avec un point : `clavier.nom`.",
+   trap:"Sans le `self.`, `nom = nom` crée une simple variable qui disparaît à la fin de la méthode : l'objet reste vide, et `clavier.nom` déclenche une `AttributeError`.",
+   tip:"On l'appelle aussi le **constructeur**. Un attribut n'est pas obligé de venir d'un paramètre : `self.nb_ventes = 0` démarre à zéro pour tout le monde."},
+  {id:"poo-self", t:"self : l'objet qui parle de lui-même", k:"self premier parametre objet lui-meme convention appel methode produit.vendre(clavier",
+   s:[["Ces deux lignes font exactement la même chose", c`clavier.vendre(3)              # ce qu'on écrit
+Produit.vendre(clavier, 3)     # ce que Python fait réellement
+print(clavier.stock)`]],
+   tab:[["Règle","Pourquoi"],["`self` en **premier paramètre** de toute méthode","Python y glisse l'objet lui-même"],["tout attribut à conserver s'écrit `self.quelque_chose`","sinon c'est une variable locale, perdue à la fin de la méthode"],["jamais de `self` **à l'appel**","il est ajouté automatiquement"]],
+   why:"Quand tu écris la classe, tu ne sais pas encore quels objets existeront ni comment ils s'appelleront. `self` est le nom provisoire de « cet objet-ci » : dans `clavier.vendre(3)`, `self` vaut `clavier`. Ce n'est pas un mot réservé, c'est une convention, mais tout le code Python du monde écrit `self`.",
+   tip:"Fonction ou méthode, c'est la même chose écrite autrement : `allumer(lampe_1)` passe la lampe en paramètre ; `lampe_1.allumer()` la met devant le point, et dans la méthode elle s'appelle `self`."}
+ ]},
+ {id:"poo-ecrire", ic:"code", t:"Méthodes et affichage", cards:[
+  {id:"poo-methodes", t:"Les méthodes : ce que l'objet sait faire", k:"methode fonction dans la classe vendre reapprovisionner valeur du stock return logique docstring help",
+   s:[["La classe, avec trois méthodes", c`class Produit:
+    def __init__(self, nom, prix, stock):
+        self.nom = nom
+        self.prix = prix
+        self.stock = stock
+
+    def vendre(self, quantite):
+        """Retire des unités du stock, si le stock le permet."""
+        if quantite > self.stock:
+            print(f"Stock insuffisant pour {self.nom} : il reste {self.stock} unités.")
+            return
+        self.stock = self.stock - quantite
+
+    def reapprovisionner(self, quantite):
+        """Ajoute des unités au stock."""
+        self.stock = self.stock + quantite
+
+    def valeur_du_stock(self):
+        """Renvoie la valeur totale du stock, en euros."""
+        return self.prix * self.stock`],["À l'usage", c`clavier = Produit("Clavier", 45.0, 12)
+clavier.vendre(5)
+print(clavier.stock)
+clavier.reapprovisionner(10)
+print(clavier.stock)
+print(clavier.valeur_du_stock())
+clavier.vendre(100)`]],
+   tab:[["Une méthode peut…","Dans l'exemple"],["lire et **modifier** les attributs, durablement","`vendre` remplace `self.stock` : le prochain appel part de la nouvelle valeur"],["contenir de la **logique**","`vendre` refuse un stock négatif : la règle vit à côté de la donnée qu'elle protège"],["**renvoyer** une valeur","`valeur_du_stock` ne modifie rien : elle calcule avec ce que l'objet contient déjà"]],
+   why:"Une méthode est une fonction écrite dans la classe. La seule différence : le `self` en premier, qui lui donne accès aux attributs de l'objet.",
+   tip:"La phrase entre trois guillemets sous chaque `def` est une **docstring** : c'est elle que tu lis avec `help(clavier.vendre)`."},
+  {id:"poo-str", t:"__str__ : ce que print affiche", k:"__str__ str print affichage lisible adresse memoire object at dunder methods double underscore repr eq",
+   s:[["Sans __str__ : le nom de la classe et une adresse mémoire", c`clavier = Produit("Clavier", 45.0, 12)
+print(clavier)`],["Avec __str__ : une phrase lisible", c`class Produit:
+    def __init__(self, nom, prix, stock):
+        self.nom = nom
+        self.prix = prix
+        self.stock = stock
+
+    def __str__(self):
+        return f"{self.nom} : {self.prix} euros, {self.stock} en stock"
+
+clavier = Produit("Clavier", 45.0, 12)
+print(clavier)`]],
+   tab:[["Méthode spéciale","Python l'appelle…"],["`__init__()`","à la fabrication de l'objet"],["`__str__()`","quand on fait `print(objet)`"],["`__repr__()`","quand on affiche l'objet tel quel, en dernière ligne d'une cellule"],["`__eq__()`","pour le test `==`"],["`__gt__()`, `__ge__()`","pour les tests `>` et `>=`"]],
+   why:"Ces méthodes à double tiret bas s'appellent les **dunder methods** (pour *double underscore*). Elles suivent toutes le même principe : tu les écris, Python les appelle au bon moment. On ne les appelle jamais soi-même.",
+   trap:"`__str__` doit **renvoyer** la chaîne avec `return`, pas l'afficher avec `print` : sinon `print(objet)` plante avec `TypeError: __str__ returned non-string`."}
+ ]},
+ {id:"poo-heriter", ic:"branch", t:"Hériter, et lire les classes des autres", cards:[
+  {id:"poo-heritage", t:"L'héritage : reprendre une classe et la compléter", k:"heritage classe parente mere enfant fille super __init__ produitfrais reutiliser sans recopier",
+   s:[["Un produit frais, c'est un produit, avec une date de péremption en plus", c`from datetime import date
+
+class ProduitFrais(Produit):
+    def __init__(self, nom, prix, stock, date_peremption):
+        super().__init__(nom, prix, stock)
+        self.date_peremption = date_peremption
+
+    def est_perime(self):
+        """Renvoie True si la date de péremption est dépassée."""
+        return self.date_peremption < date.today()`],["Les méthodes de Produit marchent toutes seules", c`yaourt = ProduitFrais("Yaourt", 2.5, 40, date(2026, 1, 15))
+yaourt.vendre(10)              # méthode héritée de Produit
+print(yaourt.stock)
+print(yaourt.valeur_du_stock())
+print(yaourt.est_perime())
+print(yaourt)`]],
+   why:"Recopier toute la classe `Produit` pour ajouter deux lignes obligerait, le jour où une règle change, à la corriger à deux endroits, et on en oublierait un. Avec l'héritage, la classe **enfant** (`ProduitFrais`) reçoit tout ce que possède la **parente** (`Produit`, entre parenthèses) et n'écrit que ses différences. `super().__init__(…)` veut dire : « fais d'abord l'installation prévue par la parente », puis on ajoute ce qui est propre à l'enfant.",
+   trap:"Sans la ligne `super().__init__(…)`, le `__init__` de l'enfant remplace complètement celui de la parente : l'objet naît sans nom, sans prix, sans stock, et la première méthode héritée qui s'en sert déclenche une `AttributeError`."},
+  {id:"poo-redefinir", t:"Redéfinir une méthode héritée", k:"redefinir surcharger methode heritee meme nom polymorphisme version la plus proche",
+   s:[["L'enfant réécrit __str__ avec le même nom", c`class ProduitFrais(Produit):
+    def __init__(self, nom, prix, stock, date_peremption):
+        super().__init__(nom, prix, stock)
+        self.date_peremption = date_peremption
+
+    def __str__(self):
+        return f"{self.nom} : {self.prix} euros, {self.stock} en stock, à consommer avant le {self.date_peremption:%d/%m/%Y}"
+
+clavier = Produit("Clavier", 45.0, 12)
+yaourt = ProduitFrais("Yaourt", 2.5, 40, date(2026, 1, 15))
+print(clavier)
+print(yaourt)`]],
+   why:"Python choisit toujours la version **la plus proche de l'objet** : celle de l'enfant si elle existe, sinon celle de la parente. Même nom de méthode, comportement différent selon la classe : c'est le **polymorphisme**.",
+   tip:"`{self.date_peremption:%d/%m/%Y}` met la date en forme directement dans le f-string, avec les codes de `strftime`."},
+  {id:"poo-principes", u:1, t:"Les cinq principes de la POO", k:"principes encapsulation abstraction heritage polymorphisme modularite banque compte livret prive __solde",
+   tab:[["Principe","L'idée en une phrase","L'exemple de la banque"],["**Encapsulation**","on ne touche pas à l'intérieur : on passe par les méthodes","`compte.retirer(30)` vérifie le solde ; `compte.__solde` est refusé (deux tirets bas = privé)"],["**Abstraction**","on n'a pas besoin de savoir comment ça marche dedans","on sait ce que fait `df.head()`, pas comment pandas le fait"],["**Héritage**","une classe reprend tout d'une autre et ajoute ce qui lui manque","`class Livret(Compte)` : un compte, avec des intérêts en plus"],["**Polymorphisme**","même nom de méthode, comportement différent selon la classe","`retirer()` accepte un découvert sur le compte, le refuse sur le livret"],["**Modularité**","chaque objet est une brique indépendante","`Client`, `Compte`, `Carte` : on en change une sans toucher aux autres"]],
+   why:"Encapsulation et abstraction se ressemblent : la première dit « pas le droit d'y toucher », la seconde « pas besoin de savoir comment ça marche ». Ces cinq mots reviennent dans toutes les définitions de la POO : c'est le vocabulaire à avoir pour l'oral.",
+   tip:"Dans une voiture, si la radio tombe en panne, on change la radio, pas le moteur : c'est la modularité."},
+  {id:"poo-lire", t:"Lire une classe qu'on n'a pas écrite : scikit-learn", k:"lire classe scikit-learn sklearn standardscaler instanciation fit transform mean_ attribut appris tiret bas convention interne",
+   s:[["Tout le vocabulaire de la POO, dans quatre lignes connues", c`from sklearn.preprocessing import StandardScaler
+X = [[20], [30], [40]]
+
+scaler = StandardScaler()          # instanciation : un objet fabriqué à partir de la classe
+scaler.fit(X)                      # une méthode, qui modifie l'objet
+X_scaled = scaler.transform(X)     # une méthode, qui renvoie un résultat
+print(scaler.mean_)                # un attribut, rempli pendant le fit`]],
+   tab:[["Écriture","Ce que ça signale"],["`StandardScaler`","une majuscule : c'est une classe"],["`scaler.mean_`","un tiret bas à la fin : attribut appris pendant le `fit` (convention de scikit-learn), il n'existe pas avant"],["`objet._calcul()`","un tiret bas devant : méthode ou attribut interne, à ne pas utiliser de l'extérieur"],["`objet.__init__`","deux tirets bas de chaque côté : méthode spéciale, appelée par Python"]],
+   why:"Tu écriras peu de classes en analyse de données, mais tu en liras tous les jours : pandas, scikit-learn et Streamlit en sont faits. `fit` modifie l'objet comme `vendre` modifie le stock ; chaque `scaler` apprend ses propres moyennes. `LinearRegression`, `KMeans` ou `Pipeline` se lisent pareil, parce que les classes de scikit-learn suivent toutes le même plan."},
+  {id:"poo-quand", t:"Quand écrire une classe, et les pièges", k:"quand utiliser classe fonction suffit pieges oublier self appeler __init__ confondre classe objet print dans __str__",
+   tab:[["Situation","Le bon outil"],["plusieurs exemplaires de la même chose, chacun avec ses valeurs (des comptes, des clients, des produits)","une classe"],["des données et des actions qui vont naturellement ensemble","une classe"],["garantir qu'un objet possède bien certaines informations","une classe (ou Pydantic, partie suivante)"],["un calcul ponctuel, rien à conserver entre deux appels","une fonction"],["explorer un fichier dans un notebook","des fonctions, la plupart du temps"]],
+   why:"En analyse de données, on écrit ses propres classes surtout quand on **industrialise** : représenter une source de données à interroger, ou décrire la forme attendue des données qui arrivent.",
+   trap:"Les pièges classiques : `def vendre(quantite)` sans `self` (Python glisse quand même l'objet, et `quantite` le reçoit) ; `stock = stock - quantite` sans `self.` ; `Produit.vendre(3)` au lieu de `clavier.vendre(3)` (le moule n'est pas un produit) ; appeler `clavier.__init__(…)` soi-même ; un `print` au lieu d'un `return` dans `__str__`."}
+ ]}
+]},
+{g:"Pydantic : valider les données", col:"green", sections:[
+ {id:"pyd-idee", ic:"shield", t:"Valider avant d'utiliser", cards:[
+  {id:"pyd-pourquoi", u:1, t:"Valider, ce n'est pas nettoyer", k:"valider validation pydantic nettoyer difference regles presence type plage format refuser garder compter",
+   lead:"Une donnée fausse ne fait pas toujours planter le code. Souvent, elle passe, et fausse les chiffres sans bruit : une station météo envoie une humidité de 140 %, une autre écrit `\"N/A\"` à la place de la température. **Valider**, c'est l'arrêter à l'entrée, avant qu'elle n'entre dans tes tableaux.",
+   tab:[["Règle","La question","Sur un relevé météo"],["Présence","le champ est-il là ?","chaque relevé a une station"],["Type","est-ce le bon genre de valeur ?","la température est un nombre, pas du texte"],["Plage","la valeur est-elle possible ?","l'humidité est entre 0 et 100"],["Format","la valeur est-elle bien écrite ?","le nom de la station n'est pas vide"]],
+   why:"**Nettoyer** modifie la donnée pour la rendre exploitable (`fillna`, `drop_duplicates`, `str.strip`) : on risque d'inventer une valeur jamais mesurée. **Valider** contrôle sans modifier : la réponse est oui ou non, et une ligne refusée reste telle qu'elle est arrivée. Les deux se complètent : on valide d'abord, à l'entrée, puis on nettoie ce qui a été accepté.",
+   tip:"Trois principes quand une donnée ne passe pas : on la **refuse** au lieu de la corriger en silence ; on la **garde de côté** avec la raison, pour la faire corriger à la source ; on **compte** (4 refus sur 1 000 est une information, 400 une alerte). Et on valide le plus tôt possible : plus une erreur avance, plus elle coûte cher à retrouver."},
+  {id:"pyd-annotations", t:"Python ne vérifie pas les types", k:"annotation de type indication type hint list float fleche python ne verifie pas",
+   s:[["Une annotation dit ce qu'on attend… sans rien vérifier", c`def moyenne(temperatures: list) -> float:
+    return sum(temperatures) / len(temperatures)
+
+moyenne("12.5")`]],
+   why:"`temperatures: list` dit « j'attends une liste », `-> float` dit « je renvoie un nombre décimal ». Mais Python ne le vérifie pas : c'est une indication pour la personne qui lit. L'erreur arrive plus loin, dans `sum()`, sur un message qui ne parle pas du vrai problème. Pydantic part de ces mêmes annotations, et les transforme en vraies vérifications.",
+   tip:"Tu as croisé ces annotations dans `def calculer_hash(row: dict) -> str:` (le script d'ingestion vers BigQuery)."}
+ ]},
+ {id:"pyd-modele", ic:"check", t:"Décrire et vérifier", cards:[
+  {id:"pyd-basemodel", t:"Décrire la forme attendue : BaseModel", k:"basemodel classe pydantic champs type fiche releve station temperature humidite heriter",
+   s:[["La fiche d'un relevé valide", c`from pydantic import BaseModel
+
+class Releve(BaseModel):
+    station: str
+    temperature: float
+    humidite: float`],["Fabriquer un relevé en nommant les champs", c`releve = Releve(station="Lyon", temperature=12.5, humidite=80)
+print(releve)
+print(releve.temperature)`]],
+   why:"La classe se lit comme une fiche : un relevé valide a une station en texte, une température et une humidité en nombres. Ni `__init__` ni `self` à écrire : en **héritant** de `BaseModel`, la classe reçoit tout le travail de vérification. L'humidité donnée en entier (`80`) ressort en `80.0`, puisque le champ attend un `float`."},
+  {id:"pyd-aller-retour", t:"L'aller-retour : model_validate puis model_dump", k:"model_validate model_dump dictionnaire objet aller retour conversion texte nombre pandas dataframe",
+   s:[["L'aller : un dictionnaire brut devient un objet vérifié", c`ligne = {"station": "Brest", "temperature": "9.8", "humidite": 88}
+releve = Releve.model_validate(ligne)
+print(type(releve))
+print(releve)`],["Le retour : l'objet redevient un dictionnaire, propre", c`propre = releve.model_dump()
+print(type(propre))
+print(propre)`],["Pourquoi le retour : pandas ne sait pas lire l'objet", c`import pandas as pd
+print(pd.DataFrame([releve]))
+print(pd.DataFrame([propre]))`]],
+   tab:[["","`ligne`, avant","`propre`, après"],["vérifiée","non : elle pouvait contenir `\"N/A\"` ou 140","oui : elle a passé toutes les règles"],["température","`\"9.8\"`, du texte","`9.8`, un nombre"],["humidité","`88`, un entier","`88.0`, un décimal, comme le dit la fiche"]],
+   why:"Les données arrivent en dictionnaires (une ligne de JSON, une réponse d'API), et c'est en dictionnaires qu'on les donne à pandas. `model_validate` (*valider*) fabrique l'objet en vérifiant chaque champ ; `model_dump` (*déverser*) le remet en dictionnaire. On récupère un dictionnaire comme au départ, mais **garanti conforme à la fiche**.",
+   trap:"`releve` n'est plus un dictionnaire : on lit ses champs avec un point, `releve.temperature`, pas `releve[\"temperature\"]`.",
+   tip:"Pydantic ne change que le type, et seulement sans ambiguïté : `\"9.8\"` devient `9.8`. Il ne remplace jamais une valeur par une autre : `\"N/A\"` ou 140 sont refusés, pas corrigés."},
+  {id:"pyd-erreur", t:"Une ligne refusée : ValidationError", k:"validationerror erreur try except attraper message champ manquant field required float_parsing error_count",
+   s:[["Une température illisible", c`from pydantic import ValidationError
+
+ligne = {"station": "Lyon", "temperature": "N/A", "humidite": 80}
+try:
+    releve = Releve.model_validate(ligne)
+except ValidationError as erreur:
+    print(erreur)`],["Un champ manquant, et le nombre de champs en faute", c`ligne = {"station": "Lyon", "temperature": 12.5}
+try:
+    Releve.model_validate(ligne)
+except ValidationError as erreur:
+    print(erreur)
+    print("champs en faute :", erreur.error_count())`]],
+   why:"Sans précaution, une `ValidationError` arrête le programme. `try` essaie le bloc ; s'il rencontre l'erreur indiquée, `except` s'exécute au lieu de tout arrêter. `as erreur` donne un nom à l'erreur attrapée. Le message se lit de haut en bas : combien d'erreurs, quel champ, pourquoi, et la valeur reçue."},
+  {id:"pyd-field", t:"Ajouter des règles : Field", k:"field ge gt le lt min_length max_length borne plage regle metier humidite 140",
+   s:[["Des bornes et une longueur minimale", c`from pydantic import BaseModel, Field, ValidationError
+
+class Releve(BaseModel):
+    station: str = Field(min_length=1)
+    temperature: float = Field(ge=-50, le=60)
+    humidite: float = Field(ge=0, le=100)
+
+try:
+    Releve.model_validate({"station": "Nice", "temperature": 18.0, "humidite": 140})
+except ValidationError as erreur:
+    print(erreur)`]],
+   tab:[["Règle","Veut dire","Pour"],["`ge=0`","supérieur ou égal (*greater or equal*)","un nombre"],["`gt=0`","strictement supérieur (*greater than*)","un nombre"],["`le=100`","inférieur ou égal (*less or equal*)","un nombre"],["`lt=100`","strictement inférieur (*less than*)","un nombre"],["`min_length=1`","au moins 1 caractère, donc pas vide","un texte"],["`max_length=50`","au plus 50 caractères","un texte"]],
+   why:"Le type ne suffit pas : 140 est bien un nombre, et pourtant une humidité de 140 % est impossible.",
+   tip:"Ces bornes sont des **choix métier**, pas des choix techniques : -50 à 60 °C convient à des stations en France, pas à un congélateur industriel. La question à se poser : quelle valeur serait impossible, ici ?"},
+  {id:"pyd-facultatif", t:"Un champ facultatif", k:"facultatif optionnel none par defaut obligatoire str | None commentaire",
+   s:[["« Du texte, ou rien, et rien par défaut »", c`class Releve(BaseModel):
+    station: str = Field(min_length=1)
+    temperature: float = Field(ge=-50, le=60)
+    humidite: float = Field(ge=0, le=100)
+    commentaire: str | None = None
+
+releve = Releve.model_validate({"station": "Lyon", "temperature": 12.5, "humidite": 40})
+print(releve.commentaire)`]],
+   why:"La règle tient en une phrase : **un champ sans valeur par défaut est obligatoire, un champ avec une valeur par défaut est facultatif.** Ici le commentaire manquait, et c'est permis."},
+  {id:"pyd-liste", t:"Valider toute une liste, et le piège des NaN", k:"valider liste boucle valides refusees dataframe to_dict records nan allow_inf_nan case vide",
+   s:[["Les bonnes d'un côté, les refusées de l'autre", c`lignes = [
+    {"station": "Lyon", "temperature": 12.5, "humidite": 40},
+    {"station": "Brest", "temperature": "9.8", "humidite": 88},
+    {"station": "Nice", "temperature": 18.0, "humidite": 140},
+    {"station": "", "temperature": 7.1, "humidite": 65},
+]
+
+valides = []
+refusees = []
+for ligne in lignes:
+    try:
+        releve = Releve.model_validate(ligne)
+        valides.append(releve.model_dump())
+    except ValidationError:
+        refusees.append(ligne)
+
+print(len(valides), "lignes valides,", len(refusees), "refusées")
+releves = pd.DataFrame(valides)
+releves`]],
+   why:"Chaque ligne fait l'aller-retour : `model_validate` la vérifie, `model_dump` la rend propre, et elle rejoint `valides`. Brest avait une température en texte : elle ressort en nombre. Nice (140 %) et la station vide sont mises de côté, telles qu'elles sont arrivées, pour être montrées et corrigées à la source.",
+   trap:"Pour valider les lignes d'un DataFrame, on le transforme en liste de dictionnaires avec `df.to_dict(orient=\"records\")`. Mais une case vide d'une colonne de nombres y devient `NaN`, et un champ `float` accepte `NaN` sans rien dire. Pour le refuser : `Field(ge=-50, le=60, allow_inf_nan=False)`."},
+  {id:"pyd-resume", t:"Le résumé : tu veux… tu utilises", k:"resume recap pydantic basemodel field validationerror model_validate model_dump",
+   tab:[["Tu veux…","Tu utilises"],["décrire la forme attendue","`class Releve(BaseModel):` puis `station: str`"],["valider un dictionnaire","`Releve.model_validate(ligne)`"],["attraper une ligne refusée","`try: … except ValidationError as erreur:`"],["compter les champs en faute","`erreur.error_count()`"],["borner un nombre","`Field(ge=0, le=100)`, ou `gt`, `lt`"],["interdire un texte vide","`Field(min_length=1)`"],["un champ facultatif","`commentaire: str | None = None`"],["refuser les NaN","`Field(allow_inf_nan=False)`"],["un dictionnaire propre, pour pandas","`releve.model_dump()`"],["valider les lignes d'un DataFrame","`df.to_dict(orient=\"records\")`, puis une boucle"]],
+   why:"Pydantic s'appuie sur ce que tu viens de voir en POO : une classe qui **hérite** de `BaseModel`, et des objets fabriqués à partir d'elle."}
  ]}
 ]}
 ];
@@ -2531,7 +2789,7 @@ with open("restoclic.json", encoding="utf-8") as fichier:
 "out": [
 [
 "v",
-"<function <lambda> at 0x7fbea6263920>"
+"<function <lambda> at 0x7fb520e980e0>"
 ],
 [
 "a",
@@ -2754,7 +3012,7 @@ with open("restoclic.json", encoding="utf-8") as fichier:
 "out": [
 [
 "v",
-"'22/11/2026'"
+"'10/12/2026'"
 ],
 [
 "i",
@@ -3101,6 +3359,230 @@ with open("restoclic.json", encoding="utf-8") as fichier:
 ]
 ]
 },
+"poo-pourquoi#0": {
+"out": [
+[
+"v",
+"[1, 2, 3, 5]"
+]
+]
+},
+"poo-pourquoi#1": {
+"out": [
+[
+"v",
+"315.0"
+]
+]
+},
+"poo-classe-objet#0": {
+"out": [
+[
+"i",
+"Rien ne s'affiche : c'est normal, le code a bien été exécuté."
+]
+]
+},
+"poo-classe-objet#1": {
+"out": [
+[
+"o",
+"<class '__main__.Produit'>\nFalse"
+]
+]
+},
+"poo-init#0": {
+"out": [
+[
+"i",
+"Rien ne s'affiche : c'est normal, le code a bien été exécuté."
+]
+]
+},
+"poo-init#1": {
+"out": [
+[
+"o",
+"Clavier\n12\n30"
+]
+]
+},
+"poo-self#0": {
+"ctx": "# + la classe Produit de la fiche « Les méthodes »\nclavier = Produit(\"Clavier\", 45.0, 12)",
+"out": [
+[
+"o",
+"6"
+]
+]
+},
+"poo-methodes#0": {
+"out": [
+[
+"i",
+"Rien ne s'affiche : c'est normal, le code a bien été exécuté."
+]
+]
+},
+"poo-methodes#1": {
+"out": [
+[
+"o",
+"7\n17\n765.0\nStock insuffisant pour Clavier : il reste 17 unités."
+]
+]
+},
+"poo-str#0": {
+"ctx": "class Produit:\n    def __init__(self, nom, prix, stock):\n        self.nom = nom\n        self.prix = prix\n        self.stock = stock",
+"out": [
+[
+"o",
+"<__main__.Produit object at 0x7fb519f078c0>"
+]
+]
+},
+"poo-str#1": {
+"out": [
+[
+"o",
+"Clavier : 45.0 euros, 12 en stock"
+]
+]
+},
+"poo-heritage#0": {
+"ctx": "# + la classe Produit complète (fiches « Les méthodes » et « __str__ »)",
+"out": [
+[
+"i",
+"Rien ne s'affiche : c'est normal, le code a bien été exécuté."
+]
+]
+},
+"poo-heritage#1": {
+"ctx": "# + la classe Produit complète (fiches « Les méthodes » et « __str__ »)",
+"out": [
+[
+"o",
+"30\n75.0\nTrue\nYaourt : 2.5 euros, 30 en stock"
+]
+]
+},
+"poo-redefinir#0": {
+"ctx": "# + la classe Produit complète (fiches « Les méthodes » et « __str__ »)\nfrom datetime import date",
+"out": [
+[
+"o",
+"Clavier : 45.0 euros, 12 en stock\nYaourt : 2.5 euros, 40 en stock, à consommer avant le 15/01/2026"
+]
+]
+},
+"poo-lire#0": {
+"out": [
+[
+"o",
+"[30.]"
+]
+]
+},
+"pyd-annotations#0": {
+"out": [
+[
+"e",
+"TypeError: unsupported operand type(s) for +: 'int' and 'str'"
+]
+]
+},
+"pyd-basemodel#0": {
+"out": [
+[
+"i",
+"Rien ne s'affiche : c'est normal, le code a bien été exécuté."
+]
+]
+},
+"pyd-basemodel#1": {
+"out": [
+[
+"o",
+"station='Lyon' temperature=12.5 humidite=80.0\n12.5"
+]
+]
+},
+"pyd-aller-retour#0": {
+"ctx": "from pydantic import BaseModel\n\nclass Releve(BaseModel):\n    station: str\n    temperature: float\n    humidite: float",
+"out": [
+[
+"o",
+"<class '__main__.Releve'>\nstation='Brest' temperature=9.8 humidite=88.0"
+]
+]
+},
+"pyd-aller-retour#1": {
+"ctx": "from pydantic import BaseModel\n\nclass Releve(BaseModel):\n    station: str\n    temperature: float\n    humidite: float",
+"out": [
+[
+"o",
+"<class 'dict'>\n{'station': 'Brest', 'temperature': 9.8, 'humidite': 88.0}"
+]
+]
+},
+"pyd-aller-retour#2": {
+"ctx": "from pydantic import BaseModel\n\nclass Releve(BaseModel):\n    station: str\n    temperature: float\n    humidite: float",
+"out": [
+[
+"o",
+"                  0                   1                 2\n0  (station, Brest)  (temperature, 9.8)  (humidite, 88.0)\n  station  temperature  humidite\n0   Brest          9.8      88.0"
+]
+]
+},
+"pyd-erreur#0": {
+"ctx": "from pydantic import ValidationError\nfrom pydantic import BaseModel\n\nclass Releve(BaseModel):\n    station: str\n    temperature: float\n    humidite: float",
+"out": [
+[
+"o",
+"1 validation error for Releve\ntemperature\n  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='N/A', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/float_parsing"
+]
+]
+},
+"pyd-erreur#1": {
+"ctx": "from pydantic import ValidationError\nfrom pydantic import BaseModel\n\nclass Releve(BaseModel):\n    station: str\n    temperature: float\n    humidite: float",
+"out": [
+[
+"o",
+"1 validation error for Releve\nhumidite\n  Field required [type=missing, input_value={'station': 'Lyon', 'temperature': 12.5}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nchamps en faute : 1"
+]
+]
+},
+"pyd-field#0": {
+"out": [
+[
+"o",
+"1 validation error for Releve\nhumidite\n  Input should be less than or equal to 100 [type=less_than_equal, input_value=140, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/less_than_equal"
+]
+]
+},
+"pyd-facultatif#0": {
+"ctx": "from pydantic import BaseModel, Field",
+"out": [
+[
+"o",
+"None"
+]
+]
+},
+"pyd-liste#0": {
+"ctx": "import pandas as pd\nfrom pydantic import BaseModel, Field, ValidationError\n\nclass Releve(BaseModel):\n    station: str = Field(min_length=1)\n    temperature: float = Field(ge=-50, le=60)\n    humidite: float = Field(ge=0, le=100)\n    commentaire: str | None = None",
+"out": [
+[
+"o",
+"2 lignes valides, 2 refusées"
+],
+[
+"v",
+"  station  temperature  humidite commentaire\n0    Lyon         12.5      40.0        None\n1   Brest          9.8      88.0        None"
+]
+]
+},
 "gold#0": {
 "ctx": "nom = \"  Marco  \"",
 "out": [
@@ -3349,14 +3831,6 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -3663,6 +4137,7 @@ function langOf(code){
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
+  if (PAGE === "cloud.html") { if (/^(python -m venv|pip install|git status)/.test(t)) return ["Terminal de VS Code", "lsh"]; if (/^GOOGLE_APPLICATION_CREDENTIALS=/.test(t)) return [".env", "lfi"]; if (/^cle_bigquery\.json\n/.test(t)) return [".gitignore", "lfi"]; if (/^Produit,/.test(t)) return ["ventes.csv", "lfi"]; if (/^\{/.test(t)) return ["Politique IAM (JSON)", "lfi"]; if (/^(SELECT|CREATE|-- Au|SAFE\.)/.test(t)) return ["BigQuery (SQL)", "lsq"]; }
   if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
   if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
   if (/[└├]/.test(t)) return ["Schéma", "lfi"];
@@ -3802,6 +4277,14 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 }
 </script>
 <script>/*SON*/
