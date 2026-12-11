@@ -409,6 +409,68 @@ body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at
 .gold{box-shadow:0 12px 30px -22px rgba(15,25,50,.5)}
 @media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
 /*/SKIN*/
+
+/*MLCSS*/
+.mfw{margin:12px 0 6px}
+.mfw.wide{margin-left:-4px;margin-right:-4px}
+.mf{display:block;width:100%;height:auto;max-height:330px;font-family:Inter,system-ui,sans-serif;overflow:visible}
+.mf text{fill:var(--ink);font-size:14.5px}
+.mf .s{font-size:14px}.mf .xs{font-size:12.8px}.mf .big{font-size:24px}
+.mf .b{font-weight:700}.mf .m{fill:var(--mute)}.mf .w{fill:#fff}
+.mf .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:12px}
+.mf .acc{fill:var(--violet)}.mf .acc2{fill:var(--orange)}
+.mf .fb{fill:var(--blue)}.mf .ft{fill:var(--teal)}.mf .fo{fill:var(--orange)}.mf .fp{fill:var(--pink)}.mf .fg{fill:var(--green)}.mf .fr{fill:var(--redl)}.mf .fa{fill:var(--amberl)}.mf .fv{fill:var(--violet)}.mf .fm{fill:var(--mute)}
+.mf .o1{fill-opacity:.1}.mf .o2{fill-opacity:.18}.mf .o3{fill-opacity:.3}
+.mf .sb{stroke:var(--blue)}.mf .st{stroke:var(--teal)}.mf .so{stroke:var(--orange)}.mf .sp{stroke:var(--pink)}.mf .sg{stroke:var(--green)}.mf .sr{stroke:var(--redl)}.mf .sv{stroke:var(--violet)}.mf .sk{stroke:var(--ink)}.mf .sm{stroke:var(--mute)}.mf .sa{stroke:var(--amberl)}
+.mf .sb,.mf .so,.mf .sp,.mf .sg,.mf .sr,.mf .sv,.mf .sk,.mf .sm,.mf .sa,.mf .st{stroke-width:1.5}
+.mf .w2{stroke-width:2}.mf .w3{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mf .w4{stroke-width:4;stroke-linecap:round}
+.mf .nf{fill:none}
+.mf .card0{fill:var(--bg2,var(--bg));stroke:var(--line);stroke-width:1.2}
+.mf .dash{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 5}
+.mf .dash2{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
+.mf .dash.so{stroke:var(--orange)}.mf .dash.sk{stroke:var(--ink)}.mf .sr.dash{stroke:var(--redl)}.mf .sv.dash2{stroke:var(--violet)}
+.mf .ar{stroke:var(--mute);stroke-width:1.6;fill:none}.mf .ar.sp{stroke:var(--pink)}.mf .ar.sv{stroke:var(--violet)}
+.mf .ah{fill:var(--mute)}
+.mf .gs1{stop-color:var(--redl)}.mf .gs2{stop-color:var(--amberl)}.mf .gs3{stop-color:var(--green)}
+.card.learn{background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 7%,var(--bg)),var(--bg) 320px)}
+.lrn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);background:color-mix(in srgb,var(--gc) 13%,transparent);border-radius:999px;padding:3px 10px 3px 8px;margin-bottom:8px}
+.lrn svg{width:14px;height:14px}
+.ana{position:relative;margin:10px 0 12px;padding:10px 14px 10px 14px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--gc) 55%,var(--line));background:color-mix(in srgb,var(--gc) 5%,var(--bg));font-size:15px;line-height:1.55}
+.ana span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:3px}
+.card.learn .why[open] summary{color:var(--gc)}
+.but{margin:10px 0 10px;padding:9px 13px;border-radius:12px;border-left:4px solid var(--gc);background:color-mix(in srgb,var(--gc) 7%,var(--bg));font-size:15px;line-height:1.55}
+.but span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:2px}
+.but svg{width:14px;height:14px}
+.lire{margin:10px 0 4px;padding:10px 14px 8px;border-radius:12px;background:color-mix(in srgb,var(--green) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--green) 35%,var(--line))}
+.lire>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.dep{margin:12px 0 4px;border:1px dashed var(--line);border-radius:12px;padding:0 12px;background:var(--bg2)}
+.dep>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--mute)}
+.dep>summary::-webkit-details-marker{display:none}
+.dep>summary::before{content:"▸";font-size:12px;transition:transform .15s}
+.dep[open]>summary::before{transform:rotate(90deg)}
+.dep>summary b{color:var(--ink);font-weight:700}
+.dep>summary svg{width:14px;height:14px}
+.dep>summary:hover{color:var(--ink)}
+.dep .snip{margin-top:0}
+a.xref{color:var(--gc);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.lire ul{margin:0;padding-left:18px}.lire li{margin:0 0 5px;font-size:14.5px;line-height:1.5}
+.mfw{cursor:zoom-in}
+.mfz{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;padding:64px 12px 24px;cursor:zoom-out;-webkit-overflow-scrolling:touch}
+.mfz svg.mf{display:block;margin:0 auto;width:clamp(720px,94vw,1200px);max-height:none;max-width:none}
+.mfz p{max-width:70ch;text-align:center;color:var(--mute);font-size:15px;margin:14px auto 0}
+.mfz .mfh{display:none;margin:0 0 10px;font-size:13px}
+@media (max-width:760px){.mfz .mfh{display:block;position:sticky;left:0}}
+.mfz .x{position:fixed;top:12px;right:14px;font:700 15px Inter,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (max-width:640px){.mfw{overflow-x:auto;-webkit-overflow-scrolling:touch}.mfw svg.mf{min-width:500px}.mfw .figcap{position:sticky;left:0}}
+/*NEWCSS*/
+.qa{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.qa details{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:0 13px}
+.qa summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;line-height:1.45}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary b{color:var(--gc);margin-right:4px}
+.qa summary::after{content:"Voir la réponse";float:right;margin-left:10px;font-size:12px;font-weight:700;color:var(--gc);opacity:.85}
+.qa details[open] summary::after{content:"Masquer"}
+.qa details>div{padding:0 0 11px;font-size:15px;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px}
 /*HERO*/
 header.top .wrap{padding-top:22px;padding-bottom:30px}
 .sub{max-width:58ch}
@@ -599,6 +661,7 @@ input:focus-visible{outline-offset:0}
   </div>
 </footer>
 
+<script>/*SEE*/window.SEE={"js-format": [["python.html", "dict-imbrique", "Des dictionnaires dans un dictionnaire", "Python"]], "js-descendre": [["python.html", "creer-dict", "Créer et lire un dictionnaire", "Python"]], "js-meta": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "sc-fonction": [["pandas-nettoyage.html", "lire", "Lire un fichier", "Pandas"], ["python.html", "comprehension", "La compréhension de liste", "Python"]], "sc-encoding": [["pandas-nettoyage.html", "astype-str", "Un nombre à mettre en forme : astype(str)", "Pandas"]], "co-selecteurs": [["pandas-nettoyage.html", "filtre", "Garder les lignes qui respectent une condition", "Pandas"]], "sc-installer": [["git.html", "venv-vscode", "Faire reconnaître l'environnement par VS Code", "Git & VS Code"]], "geo-folium": [["streamlit.html", "st-app", "L'application assemblée", "Streamlit"], ["streamlit.html", "gr-carte", "Une carte de points : st.map", "Streamlit"]], "sc-cout": [["collecte.html", "geo-garder", "Garder le résultat", "Collecter la donnée"]], "geo-garder": [["collecte.html", "sc-cout", "Le coût d'une collecte, et la décision qui va avec", "Collecter la donnée"]], "sc-stock": [["regex-fastapi.html", "rx-quoi", "Décrire une forme, pas une valeur", "Regex & FastAPI"]], "api-idee": [["regex-fastapi.html", "fa-idee", "Une demande, une réponse", "Regex & FastAPI"]], "api-requete": [["regex-fastapi.html", "fa-requests", "Interroger ton API depuis Python avec requests", "Regex & FastAPI"]], "api-statut": [["regex-fastapi.html", "fa-codes", "Le code de statut : 200, 404, 422, 500", "Regex & FastAPI"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -687,14 +750,15 @@ const GROUPS = [
     ├── p.price_color            ← descendant : le prix
     └── p.instock.availability   ← descendant : la disponibilité`],["3. En Python : partir du bloc, puis descendre dedans", c`from bs4 import BeautifulSoup
 
-soup = BeautifulSoup(html, "html.parser")         # html : le texte du 1.
+soup = BeautifulSoup(html, "html.parser")   # html : le texte du 1.
 
-fiche = soup.select_one("article.product_pod")    # le parent
+fiche = soup.select_one("article.product_pod")   # le parent
 
-lien = fiche.select_one("h3 a")                   # on cherche DANS la fiche
-titre = lien["title"]                             # un attribut : crochets
-prix = fiche.select_one("p.price_color").get_text(strip=True)   # un contenu
-note = fiche.select_one("p.star-rating")["class"]               # une liste
+# on cherche DANS la fiche, jamais dans toute la page
+lien = fiche.select_one("h3 a")
+titre = lien["title"]                                  # un attribut
+prix = fiche.select_one("p.price_color").get_text(strip=True)
+note = fiche.select_one("p.star-rating")["class"]      # une liste
 stock = fiche.select_one("p.instock").get_text(strip=True)
 
 print(titre)
@@ -1498,8 +1562,8 @@ let mem = {};
 function loadF(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }
 function saveF(f){ mem = f; try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
 const memoA = document.querySelector('.pdfm a[href*="pdf/memo-"]');
-const MEMO = memoA ? memoA.getAttribute("href").match(/memo-([a-z]+)/)[1] : "memo";
-const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html", culture: "culture.html", powerbi: "powerbi.html", graphiques: "graphiques.html", datastudio: "datastudio.html", collecte: "collecte.html", streamlit: "streamlit.html"}[MEMO] || location.pathname.split("/").pop();
+const MEMO = memoA ? (memoA.getAttribute("href").match(/memo-([a-z-]+?)(?=-court|-\d|\.pdf|-$|$)/) || [0, "memo"])[1] : "memo";
+const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html", culture: "culture.html", powerbi: "powerbi.html", graphiques: "graphiques.html", datastudio: "datastudio.html", collecte: "collecte.html", streamlit: "streamlit.html", tableur: "tableur.html", "regex-fastapi": "regex-fastapi.html", "ml-plus": "ml-plus.html", oral: "oral.html"}[MEMO] || location.pathname.split("/").pop();
 const TITLE = document.querySelector(".top h1") ? document.querySelector(".top h1").textContent.trim() : document.title;
 const STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 const k = (id) => PAGE + "#" + id;
@@ -1634,7 +1698,7 @@ if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend",
 
 /* ---------- Voir aussi ---------- */
 const SEE = window.SEE || {};
-const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f", "culture.html": "#6d3fd0", "powerbi.html": "#9c7a00", "graphiques.html": "#0e7490", "datastudio.html": "#c5221f", "collecte.html": "#4338ca", "streamlit.html": "#a21caf"};
+const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f", "culture.html": "#6d3fd0", "powerbi.html": "#9c7a00", "graphiques.html": "#0e7490", "datastudio.html": "#c5221f", "collecte.html": "#4338ca", "streamlit.html": "#a21caf", "tableur.html": "#15803d", "regex-fastapi.html": "#b45309", "ml-plus.html": "#be185d", "oral.html": "#0369a1"};
 const LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 Object.keys(SEE).forEach((id) => {
   const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
@@ -1794,6 +1858,9 @@ function langOf(code){
   if (PAGE === "streamlit.html" && /^streamlit\n/.test(t)) return ["requirements.txt", "lfi"];
   if (PAGE === "streamlit.html" && /^(streamlit run|cd app)/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "streamlit.html" && !SHELL.test(t) && !/[└├]/.test(t)) return ["app.py", "lpy"];
+  if (PAGE === "tableur.html") return /^=/.test(t) ? ["Formule", "lsq"] : ["Résultat", "lfi"];
+  if (PAGE === "oral.html") return /^1\. /.test(t) || /^UNE /.test(t) || !/^«/.test(t) ? ["À retenir", "lfi"] : ["À dire", "lnb"];
+  if (PAGE === "regex-fastapi.html") { if (/^(pip install|fastapi dev|uvicorn)/.test(t)) return ["Terminal", "lsh"]; if (/^https?:/.test(t)) return ["Adresse à ouvrir", "lfi"]; if (/@app\.|FastAPI\(|^produits = /.test(t)) return ["main.py", "lpy"]; }
   if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
   if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
   if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];

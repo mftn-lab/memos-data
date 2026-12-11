@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!--NOFLASH--><meta name="color-scheme" content="light dark"><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--PWA-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c3f8f">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mémos Data">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!--/PWA-->
+<title>Mémo ML : aller plus loin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  vif mais lisible : un carnet de recettes de code qu'on a plaisir à ouvrir
+   IDEA   comprendre avant de coder : des cartes « Comprendre » illustrées, puis le code à copier
+   PICTURE en-tête : les quatre lignes communes à tous les modèles
+   COLOUR bleu (commencer), sarcelle (nettoyer), violet (transformer), orange (analyser) ; code sur fond nuit
+   TYPE   Inter 800 pour les titres + JetBrains Mono
+   LAYOUT sommaire coloré à gauche, fiches à droite ; tiroir sur téléphone */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f6fa;--ink:#141922;--mute:#5b6576;--line:#e3e8ef;--blue:#2457c5;--teal:#0f8a7e;--violet:#6d3fd0;--orange:#d4570f;--pink:#c0306a;--green:#2e7d32;--amber:#fff6dc;--amberl:#c38d00;--red:#fdeeee;--redl:#d03a3a;--why:#eaf6f2;--whyl:#0f7d6f;--cbg:#141b2d;--cink:#e6ebf5;--cline:#141b2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--pink:#ff8fbf;--green:#7ed88a;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1220;--bg2:#151c2c;--ink:#e7ebf3;--mute:#9ba7bb;--line:#263048;--blue:#7aa7ff;--teal:#3fd1bf;--violet:#b39bff;--orange:#ff9d5c;--pink:#ff8fbf;--green:#7ed88a;--amber:#2a2312;--amberl:#e0b03a;--red:#301a1d;--redl:#ef7777;--why:#11241f;--whyl:#4fd3c0;--cbg:#080c16;--cline:#1f2940}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+/* Pas de ligatures : != reste != (et non ≠), >= reste >= */
+pre,code,table.dfr{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+p code,td code,.note code,.lead code,.why code,.gold p code{background:var(--bg2);border:1px solid var(--line);padding:0 5px;border-radius:5px;font-size:.86em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{background:linear-gradient(135deg,#1c3f8f,#2457c5 55%,#0f8a7e);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:20px;padding-bottom:26px}
+.back{color:#fff;opacity:.85;text-decoration:none;font-size:15px}
+.back:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:12px 0 8px;text-wrap:balance}
+.sub{margin:0;opacity:.9;font-size:16.5px;max-width:52ch}
+.sub code{background:rgba(255,255,255,.18);border:0;color:#fff}
+.hero{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px}
+.mini{display:grid;grid-template-columns:repeat(4,24px);gap:4px}
+.mini i{display:block;height:13px;border-radius:3px;background:rgba(255,255,255,.4)}
+.mini i.h{background:#fff}
+.mini i.v{background:transparent;border:1.5px dashed #ffb3b3}
+.mini i.d{background:#ffd166}
+.mini i.o{background:#ff8f5a}
+.hero figure{margin:0;text-align:center}
+.hero figcaption{font-size:12.5px;opacity:.85;margin-top:6px}
+.hero .arrow{font-size:22px;opacity:.9}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:12.5px;opacity:.95;margin-left:4px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 12px 11px 40px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);min-height:46px}
+.search input:focus{outline:none;border-color:var(--blue);background:var(--bg)}
+.tb{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 12px;min-height:46px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tb:hover{border-color:var(--blue);color:var(--blue)}
+.tb[aria-pressed=true]{background:var(--why);border-color:var(--whyl);color:var(--whyl)}
+#menu{display:none}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:44px;padding-top:28px;padding-bottom:70px}
+.toc{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.tg{margin-bottom:16px}
+.tg h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--gc);margin:0 0 4px 8px}
+.tg h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gc)}
+.gnote{font-size:12.5px;color:var(--mute);margin:0 8px 6px 8px;line-height:1.4}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{position:relative}
+.toc a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3}
+.toc a:hover{background:var(--bg2)}
+.toc a.on{background:color-mix(in srgb,var(--gc) 13%,transparent);color:var(--gc);font-weight:600}
+.toc a .ic{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--gc) 13%,transparent);color:var(--gc)}
+.toc .steps li:not(:last-child)::after{content:"";position:absolute;left:20px;top:31px;bottom:-7px;width:2px;background:color-mix(in srgb,var(--gc) 35%,transparent)}
+.toc .steps a .ic{border-radius:50%;background:var(--gc);color:var(--bg);font-weight:800;font-size:13px}
+.toc li.hide{display:none}
+main{max-width:880px}
+.gold{border-radius:16px;padding:18px 20px 10px;margin-bottom:36px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 10%,var(--bg)),color-mix(in srgb,var(--teal) 10%,var(--bg)));border:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+.gold h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.gold p{margin:0 0 6px;font-size:15px}
+.grp{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--gc);margin:46px 0 14px}
+.grp::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--gc) 25%,transparent)}
+.grp a{order:2;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--gc);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--gc) 40%,transparent);border-radius:999px;padding:2px 10px}
+.grp a:hover{background:color-mix(in srgb,var(--gc) 12%,transparent)}
+a.tb{text-decoration:none}
+.pdfm{position:relative}
+.pdfm summary{list-style:none}.pdfm summary::-webkit-details-marker{display:none}
+.pdfm[open] summary{border-color:var(--blue);color:var(--blue)}
+.pdfm div{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:240px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.pdfm div a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.pdfm div a:hover{background:var(--bg2)}
+.pdfm div b{display:block;font-size:14.5px}
+.pdfm div span{display:block;font-size:13px;color:var(--mute)}
+.grp a + a{margin-left:-2px}
+.grp:first-of-type{margin-top:0}
+section.sec{margin-bottom:32px}
+.sec.hide,.card.hide,.grp.hide{display:none}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.sh .ic{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gc);color:#fff}
+:root[data-theme=dark] .sh .ic{color:#0d1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sh .ic{color:#0d1220}}
+.sh .ic b{font-size:18px}
+.sh h2{font-size:24px;line-height:1.15;margin:0;letter-spacing:-.015em;font-weight:800}
+.sh .step{font-size:12.5px;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,transparent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;margin-bottom:14px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--gc) 45%,var(--line));box-shadow:0 4px 18px -10px color-mix(in srgb,var(--gc) 60%,transparent)}
+.card h3{font-size:17.5px;line-height:1.3;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--gc)}
+.comp{font-size:12px;font-weight:700;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);border-radius:999px;padding:1px 9px}
+.lead{margin:2px 0 4px;color:var(--mute);font-size:15px}
+.snip{margin:12px 0 0}
+.lab{font-size:14.5px;margin:0 0 5px;font-weight:500}
+.cl{display:flex;align-items:stretch;border:1px solid var(--cline);border-radius:10px;background:var(--cbg);color:var(--cink);overflow:hidden}
+.cl pre{flex:1;margin:0;padding:10px 14px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:4}
+.cp{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfd8ea;font:inherit;font-size:13px;font-weight:600;padding:0 13px;min-width:48px;cursor:pointer}
+.cp:hover{background:rgba(255,255,255,.12);color:#fff}
+.cp.ok{color:#6ee7c8}
+.cp span{display:none}.cp.ok span{display:inline}
+.cl[data-r]{cursor:pointer;transition:border-color .15s}
+.cl[data-r]:hover{border-color:#5b6b8c}
+.run{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfd8ea;font:inherit;font-size:13px;font-weight:600;padding:0 13px;min-width:48px;cursor:pointer}
+.run:hover,.cl[data-r]:hover .run{background:rgba(110,231,200,.14);color:#6ee7c8}
+.run[aria-expanded="true"]{color:#6ee7c8;background:rgba(110,231,200,.1)}
+.run svg{transition:transform .15s}.run[aria-expanded="true"] svg{transform:rotate(90deg)}
+.snip.open .cl{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.res{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--bg2);padding:8px 14px 10px;font-size:14px}
+.res[hidden]{display:none}
+.res .rt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.res pre{margin:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.res .ctx{display:flex;gap:8px;align-items:baseline;margin:0 0 8px;padding:0 0 8px;border-bottom:1px dashed var(--line)}
+.res .ctx pre,.res .alt pre{color:var(--mute)}
+.res .ctx pre .ts,.res .ctx pre .tk,.res .ctx pre .tn,.res .ctx pre .tf,.res .alt pre span{color:inherit}
+.res .tag{flex:none;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6}
+.res .alt{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px}
+.res .nv{display:flex;gap:10px;align-items:baseline;margin:2px 0}
+.res .nv b{flex:none;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);border-radius:6px;padding:0 6px}
+.res .nv b::after{content:" vaut"}
+.res .err{color:var(--redl);font-weight:600}
+.res .info{margin:6px 0 0;font-size:13.5px;color:var(--mute);font-style:italic}
+.res pre + pre{margin-top:4px}
+@media (max-width:600px){.res .nv{display:block;margin:4px 0}.res .nv b{display:inline-block;margin-bottom:2px}.res{padding:8px 11px 10px}}
+@media (max-width:600px){.res .nv{display:block;margin:4px 0}.res .nv b{display:inline-block;margin-bottom:2px}.res{padding:8px 11px 10px}}
+.res .tw{overflow-x:auto;margin:2px 0 4px;-webkit-overflow-scrolling:touch}
+.res table.dfr{border-collapse:collapse;font:12.5px/1.4 "JetBrains Mono",monospace;width:auto;color:var(--ink)}
+.res table.dfr th,.res table.dfr td{padding:3px 9px;border:0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+.res table.dfr thead th{font-weight:700;color:var(--ink);font-size:12.5px;border-bottom:1.5px solid var(--mute)}
+.res table.dfr tbody th{font-weight:700;color:var(--mute)}
+.res table.dfr tbody tr:nth-child(odd){background:color-mix(in srgb,var(--line) 35%,transparent)}
+.res .dims{margin:4px 0 0;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.res img{display:block;max-width:100%;height:auto;border-radius:8px;background:#fff;margin:4px 0}
+.ts{color:#9fe3b0}.tk{color:#ff9fd2}.tn{color:#ffc58a}.tf{color:#8cc3ff}
+.tbl{overflow-x:auto;margin:12px 0 2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td svg{display:block}
+.notes{display:grid;gap:8px;margin-top:12px}
+.note{display:flex;gap:9px;align-items:flex-start;border-radius:11px;padding:9px 12px;font-size:15px;line-height:1.5}
+.note svg{flex:none;margin-top:3px}
+.tip{background:var(--amber)}.tip svg{color:var(--amberl)}
+.trap{background:var(--red)}.trap svg{color:var(--redl)}
+details.why{border-radius:11px;background:var(--why);font-size:15px}
+details.why summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--whyl);list-style:none;display:flex;align-items:center;gap:8px}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.why[open] summary::before{transform:rotate(45deg)}
+details.why div{padding:0 12px 10px 27px;line-height:1.55}
+.pt{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pt .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);background:var(--bg2);padding:7px 12px;border-bottom:1px solid var(--line)}
+.pt .cap b{color:var(--ink)}
+.pt table{font-size:13.5px}
+.pt td,.pt th{padding:6px 10px}
+.pt th{background:var(--bg2)}
+.pt td:first-child{font-family:"JetBrains Mono",monospace;font-weight:500}
+.pt .ty{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ty.num{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ty.txt{background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange)}
+.vb{display:flex;align-items:center;gap:8px;min-width:120px}
+.vb s{display:block;flex:1;height:8px;border-radius:9px;background:var(--bg2);text-decoration:none;overflow:hidden}
+.vb s i{display:block;height:100%;border-radius:9px;background:var(--redl)}
+.vb em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.6em;text-align:right}
+.vb.zero em{color:var(--mute)}
+.pt .ex{color:var(--mute);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.pt .nu{text-align:right;font-variant-numeric:tabular-nums}
+.iqr{position:relative;height:104px;margin:14px 6px 4px}
+.iqr .ax{position:absolute;left:0;right:0;top:51px;height:1px;background:var(--line)}
+.iqr .wh{position:absolute;top:51px;height:2px;background:var(--ink)}
+.iqr .tick{position:absolute;top:40px;width:2px;height:24px;background:var(--ink)}
+.iqr .box{position:absolute;top:36px;height:32px;border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:5px}
+.iqr .med{position:absolute;top:36px;width:2px;height:32px;background:var(--teal)}
+.iqr .dot{position:absolute;top:45px;width:12px;height:12px;border-radius:50%;background:var(--redl);transform:translateX(-50%)}
+.iqr .lb{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%);color:var(--mute)}
+.iqr .up{top:6px}.iqr .dn{top:76px}
+.iqr .lb b{color:var(--ink);font-weight:600}
+.figcap{font-size:14px;color:var(--mute);margin:4px 0 0}
+.empty{display:none;padding:34px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute)}
+.empty.show{display:block}
+footer{border-top:1px solid var(--line);padding:22px 0 44px;color:var(--mute);font-size:14px}
+.scrim{display:none}
+@media (max-width:920px){
+ #menu{display:inline-flex}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .toc{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;background:var(--bg);padding:18px 14px;border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .2s}
+ body.tocopen .toc{transform:none}
+ body.tocopen .scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4)}
+ .top .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{justify-self:start}
+}
+@media (max-width:600px){
+ html{scroll-padding-top:130px}
+ .bar .wrap{flex-wrap:wrap;justify-content:flex-end}
+ .search{order:9;flex-basis:100%}
+ #menu{margin-right:auto}
+ .tb .tx{display:none}
+ .legend{display:none}
+ .mini{grid-template-columns:repeat(4,18px)}
+ .sh h2{font-size:21px}
+ .sh .ic{width:36px;height:36px}
+ .card{padding:14px 14px 12px}
+ .tbl thead{display:none}
+ .tbl tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+ .tbl td{display:block;border:0;padding:2px 2px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+ .pt .hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.toc,.cp,.run,.hero{display:none}.layout{display:block}.card{break-inside:avoid}}
+mark.hl{background:#ffd54f;color:#141922;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px #e0b000}
+/*UX*/
+.grp a{display:none}
+.tb.home{text-decoration:none;color:inherit;flex:none}
+.grp::after{display:none}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.mcol>.card{margin-bottom:0}
+.card h3{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.card h3>a{flex:1 1 calc(100% - 80px);min-width:0}
+.card h3>.comp{order:10}
+.fav{margin-left:auto;order:9;flex:none;width:32px;height:32px;margin-top:-4px;margin-right:-6px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .15s,color .15s,background .15s,transform .15s}
+.card:hover .fav,.fav:focus-visible{opacity:1}
+.fav:hover{background:color-mix(in srgb,#e8a400 14%,transparent);color:#c98a00}
+.fav.on{opacity:1;color:#e8a400}
+.fav.on svg{fill:currentColor}
+.fav.pop{transform:scale(1.25)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,#e8a400 55%,transparent)}}
+#favall .fc{font-size:12px;font-weight:800;min-width:18px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,#e8a400 22%,transparent);color:inherit}
+#favall .fc:empty{display:none}
+.tpdf{margin:18px 0 10px;border-top:1px dashed var(--line);padding-top:10px}
+.tpdf summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:8px}
+.tpdf summary::-webkit-details-marker{display:none}
+.tpdf summary:hover{color:var(--ink);background:var(--bg2)}
+.tpdf summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;transition:transform .15s;opacity:.7}
+.tpdf[open] summary::after{transform:rotate(45deg)}
+.tpdf .tpb{margin:6px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.prow{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px}
+.prow .pn{flex:1;min-width:0;color:var(--mute);display:flex;align-items:center;gap:7px}
+.prow .pn::before{content:"";flex:none;width:8px;height:8px;border-radius:3px;background:var(--gc)}
+.prow.all .pn{color:var(--ink);font-weight:700}
+.prow.all .pn::before{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.prow a{flex:none;font-size:12px;font-weight:700;text-decoration:none;color:var(--gc);border:1.5px solid color-mix(in srgb,var(--gc) 35%,transparent);border-radius:999px;padding:1px 8px}
+.prow.all a{--gc:var(--blue)}
+.prow a:hover{background:color-mix(in srgb,var(--gc) 12%,transparent)}
+footer .fpdf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+footer .fpdf .prow{padding:12px 14px;border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:14px;background:var(--bg);font-size:14px}
+footer .fpdf .prow.all{border-top-color:var(--blue)}
+footer h2{font-size:20px;margin:0 0 4px;color:var(--ink)}
+footer .fsub{margin:0 0 16px}
+.see{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.see>span{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--mute);margin-right:2px}
+.see a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:color-mix(in srgb,var(--gc) 6%,var(--bg));border-radius:999px;padding:3px 10px 3px 4px;font-weight:600}
+.see a:hover{border-color:var(--gc);color:var(--gc)}
+.see a b{font-size:11px;font-weight:800;color:#fff;background:var(--mc);border-radius:999px;padding:1px 7px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px -10px rgba(15,25,50,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{color:var(--blue);border-color:var(--blue)}
+@media (max-width:700px){.totop{right:14px;bottom:14px;width:42px;height:42px}}
+.tg h4{cursor:pointer;user-select:none;border-radius:8px;padding:5px 8px;margin:0 0 4px;transition:background .15s}
+.tgall{display:flex;gap:6px;margin:0 0 12px;padding:0 2px}
+.tgall button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:5px 8px;cursor:pointer;transition:color .15s,border-color .15s}
+.tgall button:hover{color:var(--ink);border-color:var(--mute)}
+.tgall svg{flex:none}
+.tg h4:hover{background:color-mix(in srgb,var(--gc) 10%,transparent)}
+.tg h4 .tgn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--mute);display:none}
+.tg h4::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .15s;opacity:.7}
+.tg.shut h4::after{transform:rotate(-45deg);margin-top:0}
+.tg.shut h4 .tgn{display:inline}
+.tg.shut ol,.tg.shut .gnote{display:none}
+.tg.shut{margin-bottom:4px}
+.tg.empty{display:none}
+.lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lab .lang{margin-left:auto;flex:none;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:4px 8px;border-radius:6px;color:var(--lc);background:color-mix(in srgb,var(--lc) 13%,transparent);white-space:nowrap}
+.lang.lpy{--lc:#2f6fd6}.lang.lsh{--lc:#c25410}.lang.lnb{--lc:#7a4cc9}.lang.lfi{--lc:#5a6475}.lang.lsq{--lc:#2e7d32}
+.sh{padding-bottom:12px;border-bottom:2px solid color-mix(in srgb,var(--gc) 30%,transparent);margin-bottom:18px}
+.favbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:12px 16px;border:1px solid color-mix(in srgb,#e8a400 45%,var(--line));border-left:5px solid #e8a400;border-radius:14px;background:color-mix(in srgb,#e8a400 9%,var(--bg))}
+.favbar b{font-size:16px}
+.favbar span{color:var(--mute);font-size:14px}
+.favbar a{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;text-decoration:none;color:var(--bg);background:var(--blue);border-radius:10px;padding:8px 14px}
+.favbar a:hover{filter:brightness(1.1)}
+.bar .tb{--tc:var(--blue);color:var(--tc);border-color:color-mix(in srgb,var(--tc) 35%,var(--line));background:color-mix(in srgb,var(--tc) 9%,var(--bg));box-shadow:0 1px 2px rgba(15,25,50,.06);transition:background .15s,border-color .15s,color .15s}
+.bar .tb:hover{color:var(--tc);border-color:var(--tc);background:color-mix(in srgb,var(--tc) 17%,var(--bg))}
+.bar .tb[aria-pressed=true],.bar .pdfm[open] summary.tb{background:var(--tc);border-color:var(--tc);color:var(--bg)}
+.bar .tb[aria-pressed=true] .fc{background:color-mix(in srgb,var(--bg) 30%,transparent)}
+.bar .tb.home,#menu{--tc:var(--blue)}
+#whyall{--tc:var(--whyl)}
+#resall{--tc:var(--violet)}
+#favall{--tc:var(--amberl)}
+.bar .pdfm summary.tb{--tc:var(--redl)}
+#theme{--tc:var(--orange)}
+#son{--tc:var(--teal)}
+#favall[aria-pressed=true] svg{fill:currentColor}
+.pnav{display:flex;align-items:center;gap:12px;margin:34px 0 10px;padding:14px 0 0;border-top:1px solid var(--line)}
+.pnav .pc{flex:1;text-align:center;font-size:13.5px;font-weight:600;color:var(--mute)}
+.pnav button{font:inherit;font-size:15px;font-weight:700;color:var(--gc);background:color-mix(in srgb,var(--gc) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--gc) 35%,var(--line));border-radius:12px;padding:10px 16px;cursor:pointer;max-width:42%;text-align:left}
+.pnav button.nx{text-align:right}
+.pnav button:hover{background:color-mix(in srgb,var(--gc) 17%,var(--bg));border-color:var(--gc)}
+.pnav button small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.partoff{display:none!important}
+.gold{display:none!important}
+.grp.gfirst{margin-top:0}
+.nopart{display:none;margin:10px 0;padding:22px;border:1.5px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center;font-size:16px}
+.nopart.show{display:block}
+.backquiz{position:fixed;left:22px;bottom:22px;z-index:45;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--bg);background:var(--blue);border-radius:999px;padding:11px 18px;box-shadow:0 10px 26px -10px rgba(15,25,50,.6)}
+.backquiz:hover{filter:brightness(1.1)}
+.backcard{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:46;display:flex;align-items:center;max-width:calc(100vw - 120px);background:var(--ink);color:var(--bg);border-radius:999px;box-shadow:0 10px 26px -10px rgba(15,25,50,.6)}
+.backcard a{display:inline-flex;align-items:center;gap:8px;min-width:0;color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:11px 6px 11px 18px}
+.backcard a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.backcard button{flex:none;border:0;background:none;color:inherit;opacity:.7;font-size:15px;cursor:pointer;padding:11px 16px 11px 8px}
+.backcard button:hover,.backcard a:hover{opacity:1}
+@media (max-width:700px){.backcard{bottom:76px;max-width:calc(100vw - 28px)}.backcard a{font-size:14px;padding:10px 4px 10px 14px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-height:500px){header.top .hero{display:none}header.top .wrap{padding-top:14px;padding-bottom:18px}}
+@media (max-width:1100px){.bar .tb .tx{display:none}.bar .tb{padding:0 12px}}
+@media (max-width:600px){.bar .wrap{gap:5px}.bar .tb{padding:0 9px;min-height:42px}}
+@media (max-width:380px){.bar .wrap{gap:4px}.bar .tb{padding:0 7px;min-height:40px}}
+@media (max-width:700px){.backquiz{left:14px;bottom:14px;font-size:14px;padding:10px 14px}}
+.pas{order:8;flex:none;position:relative;width:26px;height:32px;margin-top:-4px;margin-left:auto;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.pas+.fav{margin-left:0}
+.pas>i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);opacity:.32;transition:opacity .15s,transform .15s}
+.card:hover .pas>i,.pas:focus-visible>i{opacity:.7}
+.pas:hover>i{transform:scale(1.2)}
+.pas[data-e]>i{opacity:1;border:0;width:13px;height:13px}
+.pas[data-e=v]>i,.pasm .v i{background:#2e9d5a}
+.pas[data-e=o]>i,.pasm .o i{background:#e8930c}
+.pas[data-e=r]>i,.pasm .r i{background:#d93a3a}
+.favbar .fsel{display:inline-flex;gap:5px;margin-right:6px}
+.favbar .fsel button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:700;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.favbar .fsel button.on{color:var(--ink);border-color:var(--ink)}
+.favbar .fsel button[data-z]{opacity:.5}
+.favbar .fsel i{display:block;width:10px;height:10px;border-radius:50%}
+.favbar .fsel .v i{background:#2e9d5a}.favbar .fsel .o i{background:#e8930c}.favbar .fsel .r i{background:#d93a3a}
+.pasm{position:absolute;z-index:30;right:0;top:34px;display:flex;flex-direction:row;align-items:center;gap:2px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 14px 30px -14px rgba(15,25,50,.5);font-size:14px;font-weight:500;text-align:left}
+.pasm button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:transparent;color:var(--ink);font:inherit;padding:0;border-radius:8px;cursor:pointer}
+.pasm button:hover{background:var(--bg2)}
+.pasm button.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px currentColor}
+.pasm .v{color:#2e9d5a}.pasm .o{color:#e8930c}.pasm .r{color:#d93a3a}
+.pasm i{display:block;width:16px;height:16px;border-radius:50%;flex:none}
+.pasm .mk{color:var(--mute);font-size:16px;line-height:1;border-left:1px solid var(--line);border-radius:0 8px 8px 0}
+.pasm .mk.on{color:var(--blue);background:var(--bg2)}
+.pas[data-m]::before{content:"⚑";position:absolute;left:-12px;top:50%;transform:translateY(-50%);font-size:12px;line-height:1;color:var(--blue)}
+.pasm .x{color:var(--mute);font-size:15px;line-height:1;border-left:1px solid var(--line);border-radius:0}
+.regl{margin:0 2px 12px;padding:9px 10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--bg2);font-size:12.5px;color:var(--mute)}
+.regl .rh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.regl .rh b{color:var(--ink);font-weight:650}
+.rbar{position:relative;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--mute) 22%,transparent);cursor:pointer}
+.rbar .rf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--blue) 55%,transparent)}
+.rbar .rm{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.rbar .rt{position:absolute;top:0;bottom:0;min-width:2px}
+.rbar .rt.v{background:#2e9d5a}.rbar .rt.o{background:#e8930c}.rbar .rt.r{background:#d93a3a}
+.regl .rgo{display:block;margin-top:7px;color:var(--ink);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.regl .rgo:hover{text-decoration:underline}
+.regl .rc{display:flex;gap:10px;margin-top:5px}
+.regl .rc a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none}.regl .rc a:hover{color:var(--ink)}
+.regl .rc i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.regl .rc .v{background:#2e9d5a}.regl .rc .o{background:#e8930c}.regl .rc .r{background:#d93a3a}
+footer{display:none}
+/*/UX*/
+/*SKIN*/
+/* Pleine largeur sur grand écran */
+.wrap{max-width:2400px}
+@media (min-width:921px){.layout{grid-template-columns:300px minmax(0,1fr);gap:40px}}
+main{max-width:none}
+/* Fond légèrement teinté */
+body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at 100% 0,color-mix(in srgb,var(--teal) 8%,transparent),transparent 70%),radial-gradient(900px 600px at 0 40%,color-mix(in srgb,var(--blue) 6%,transparent),transparent 70%);background-attachment:fixed}
+/* En-tête : motif de points */
+.top{background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px),linear-gradient(135deg,#1c3f8f,#2457c5 55%,#0f8a7e);background-size:18px 18px,auto}
+/* Chaque partie : un bandeau coloré */
+.grp{font-size:21px;letter-spacing:-.01em;padding:14px 18px;border-radius:16px;border-left:6px solid var(--gc);background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 16%,var(--bg)),color-mix(in srgb,var(--gc) 3%,var(--bg)) 70%);margin:52px 0 20px}
+.grp:first-of-type{margin-top:0}
+.grp::after{opacity:.6}
+/* Titres de section */
+.sh .ic{box-shadow:0 6px 16px -8px var(--gc)}
+.sh h2{font-size:25px}
+/* Les fiches : bande de couleur, ombre douce */
+.card{border-top:4px solid color-mix(in srgb,var(--gc) 40%,var(--line));background:var(--bg);box-shadow:0 1px 2px rgba(15,25,50,.05),0 8px 22px -18px rgba(15,25,50,.3);transition:border-color .18s,box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gc) 55%,var(--line));border-top-color:var(--gc);box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 30%,transparent),0 18px 38px -16px color-mix(in srgb,var(--gc) 55%,transparent)}
+.card h3{font-size:18px}
+.cl{box-shadow:0 6px 18px -12px rgba(0,0,0,.6)}
+.gold{box-shadow:0 12px 30px -22px rgba(15,25,50,.5)}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+/*/SKIN*/
+
+/*MLCSS*/
+.mfw{margin:12px 0 6px}
+.mfw.wide{margin-left:-4px;margin-right:-4px}
+.mf{display:block;width:100%;height:auto;max-height:330px;font-family:Inter,system-ui,sans-serif;overflow:visible}
+.mf text{fill:var(--ink);font-size:14.5px}
+.mf .s{font-size:14px}.mf .xs{font-size:12.8px}.mf .big{font-size:24px}
+.mf .b{font-weight:700}.mf .m{fill:var(--mute)}.mf .w{fill:#fff}
+.mf .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:12px}
+.mf .acc{fill:var(--violet)}.mf .acc2{fill:var(--orange)}
+.mf .fb{fill:var(--blue)}.mf .ft{fill:var(--teal)}.mf .fo{fill:var(--orange)}.mf .fp{fill:var(--pink)}.mf .fg{fill:var(--green)}.mf .fr{fill:var(--redl)}.mf .fa{fill:var(--amberl)}.mf .fv{fill:var(--violet)}.mf .fm{fill:var(--mute)}
+.mf .o1{fill-opacity:.1}.mf .o2{fill-opacity:.18}.mf .o3{fill-opacity:.3}
+.mf .sb{stroke:var(--blue)}.mf .st{stroke:var(--teal)}.mf .so{stroke:var(--orange)}.mf .sp{stroke:var(--pink)}.mf .sg{stroke:var(--green)}.mf .sr{stroke:var(--redl)}.mf .sv{stroke:var(--violet)}.mf .sk{stroke:var(--ink)}.mf .sm{stroke:var(--mute)}.mf .sa{stroke:var(--amberl)}
+.mf .sb,.mf .so,.mf .sp,.mf .sg,.mf .sr,.mf .sv,.mf .sk,.mf .sm,.mf .sa,.mf .st{stroke-width:1.5}
+.mf .w2{stroke-width:2}.mf .w3{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mf .w4{stroke-width:4;stroke-linecap:round}
+.mf .nf{fill:none}
+.mf .card0{fill:var(--bg2,var(--bg));stroke:var(--line);stroke-width:1.2}
+.mf .dash{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 5}
+.mf .dash2{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
+.mf .dash.so{stroke:var(--orange)}.mf .dash.sk{stroke:var(--ink)}.mf .sr.dash{stroke:var(--redl)}.mf .sv.dash2{stroke:var(--violet)}
+.mf .ar{stroke:var(--mute);stroke-width:1.6;fill:none}.mf .ar.sp{stroke:var(--pink)}.mf .ar.sv{stroke:var(--violet)}
+.mf .ah{fill:var(--mute)}
+.mf .gs1{stop-color:var(--redl)}.mf .gs2{stop-color:var(--amberl)}.mf .gs3{stop-color:var(--green)}
+.card.learn{background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 7%,var(--bg)),var(--bg) 320px)}
+.lrn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);background:color-mix(in srgb,var(--gc) 13%,transparent);border-radius:999px;padding:3px 10px 3px 8px;margin-bottom:8px}
+.lrn svg{width:14px;height:14px}
+.ana{position:relative;margin:10px 0 12px;padding:10px 14px 10px 14px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--gc) 55%,var(--line));background:color-mix(in srgb,var(--gc) 5%,var(--bg));font-size:15px;line-height:1.55}
+.ana span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:3px}
+.card.learn .why[open] summary{color:var(--gc)}
+.but{margin:10px 0 10px;padding:9px 13px;border-radius:12px;border-left:4px solid var(--gc);background:color-mix(in srgb,var(--gc) 7%,var(--bg));font-size:15px;line-height:1.55}
+.but span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gc);margin-bottom:2px}
+.but svg{width:14px;height:14px}
+.lire{margin:10px 0 4px;padding:10px 14px 8px;border-radius:12px;background:color-mix(in srgb,var(--green) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--green) 35%,var(--line))}
+.lire>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.dep{margin:12px 0 4px;border:1px dashed var(--line);border-radius:12px;padding:0 12px;background:var(--bg2)}
+.dep>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--mute)}
+.dep>summary::-webkit-details-marker{display:none}
+.dep>summary::before{content:"▸";font-size:12px;transition:transform .15s}
+.dep[open]>summary::before{transform:rotate(90deg)}
+.dep>summary b{color:var(--ink);font-weight:700}
+.dep>summary svg{width:14px;height:14px}
+.dep>summary:hover{color:var(--ink)}
+.dep .snip{margin-top:0}
+a.xref{color:var(--gc);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.lire ul{margin:0;padding-left:18px}.lire li{margin:0 0 5px;font-size:14.5px;line-height:1.5}
+.mfw{cursor:zoom-in}
+.mfz{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;padding:64px 12px 24px;cursor:zoom-out;-webkit-overflow-scrolling:touch}
+.mfz svg.mf{display:block;margin:0 auto;width:clamp(720px,94vw,1200px);max-height:none;max-width:none}
+.mfz p{max-width:70ch;text-align:center;color:var(--mute);font-size:15px;margin:14px auto 0}
+.mfz .mfh{display:none;margin:0 0 10px;font-size:13px}
+@media (max-width:760px){.mfz .mfh{display:block;position:sticky;left:0}}
+.mfz .x{position:fixed;top:12px;right:14px;font:700 15px Inter,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (max-width:640px){.mfw{overflow-x:auto;-webkit-overflow-scrolling:touch}.mfw svg.mf{min-width:500px}.mfw .figcap{position:sticky;left:0}}
+/*NEWCSS*/
+.qa{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.qa details{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:0 13px}
+.qa summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;line-height:1.45}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary b{color:var(--gc);margin-right:4px}
+.qa summary::after{content:"Voir la réponse";float:right;margin-left:10px;font-size:12px;font-weight:700;color:var(--gc);opacity:.85}
+.qa details[open] summary::after{content:"Masquer"}
+.qa details>div{padding:0 0 11px;font-size:15px;line-height:1.55;border-top:1px dashed var(--line);padding-top:9px}
+/*HERO*/
+header.top .wrap{padding-top:22px;padding-bottom:30px}
+.sub{max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stats span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:5px 12px 5px 10px;backdrop-filter:blur(4px)}
+.stats b{font-size:15px;font-weight:800}
+.stats svg{opacity:.85}
+header.top .hero{background:none;border:0;padding:0}
+.win{min-width:420px;background:rgba(11,16,32,.82);border:1px solid rgba(255,255,255,.22);border-radius:14px;overflow:hidden;color:#e6eaf2;box-shadow:0 28px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.15)}
+.wbar{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 12px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#c3cce0}
+.wdot{width:9px;height:9px;border-radius:3px;background:var(--hc,#7aa7ff)}
+.wc{margin-left:auto;display:flex}
+.wc i{font-style:normal;width:30px;text-align:center;opacity:.6;font-size:12px}
+.wcode{margin:0;padding:12px 16px 10px;font:13.5px/1.75 "DejaVu Sans Mono",ui-monospace,monospace;font-variant-ligatures:none;white-space:pre;background:none;border:0;color:#e6eaf2}
+.wcode .ln{display:inline-block;width:22px;color:#5d6987;user-select:none}
+.cv{color:#e6eaf2}.cn{color:#ffb86b}.cf{color:#7fd6ff}.ck{color:#c792ea}.cs{color:#9fe3b0}
+.wout{display:flex;align-items:center;gap:10px;padding:9px 16px 11px;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.22);font:13.5px "DejaVu Sans Mono",ui-monospace,monospace;color:#9fe3b0}
+.wl{font:700 11px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8b95b0}
+.caret{display:inline-block;width:8px;height:16px;background:#9fe3b0;margin-left:-6px}
+.pdhero{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.ggraph{display:block;margin:6px 4px 2px}
+.gl{fill:none;stroke-width:4;stroke-linecap:round}
+.gm{stroke:#7aa7ff}.gb{stroke:#ffa45c}
+.gc circle{fill:#0b1020;stroke:#7aa7ff;stroke-width:3.5}
+.gc.b circle{stroke:#ffa45c}
+.gc circle.mg{fill:#7aa7ff}
+.gt1{font:700 13px Inter,system-ui,sans-serif;fill:#7aa7ff}.gt1.tb{fill:#ffa45c}
+.gt2{font:600 11px "DejaVu Sans Mono",monospace;fill:#aab4cc;text-anchor:middle}.gt2.tb{fill:#ffcfa6}
+.push path{fill:none;stroke:#9fe3b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.push text{fill:#9fe3b0;text-anchor:start}
+@media (max-width:1100px){.win{min-width:0}}
+@media (max-width:600px){header.top .hero{display:none}.stats span{font-size:12.5px}}
+header.top{background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px),linear-gradient(135deg,#3a0a24,#8f1650 52%,#d9407e);background-size:18px 18px,auto}
+/*/HERO*/
+</style>
+<!--CARNET-->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/*CARNET*/
+:root{--paper:#f6f1e7;--panel:#fbf8f1;--strong:#2a2620;--ink2:#4a4338;--acc:#a0522d;--lines:rgba(120,100,70,.07);
+ --bg:#f6f1e7;--bg2:#efe8da;--ink:#2a2620;--mute:#685d4d;--line:#d9cdb6;--amber:#f7ecd2;--red:#f6e1d9;--why:#ebe9dc;--whyl:#4f6b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#16181d;--panel:#1d2027;--strong:#ece5d8;--ink2:#c9c0b0;--acc:#d9a066;--lines:rgba(233,226,212,.035);--bg:#16181d;--bg2:#1f2229;--ink:#ece5d8;--mute:#9a9283;--line:#34353b;--amber:#2a2518;--red:#2d1f1c;--why:#1f2620;--whyl:#a8c48d;--cbg:#0f1014;--cline:#2a2b31}}
+:root[data-theme=dark]{--paper:#16181d;--panel:#1d2027;--strong:#ece5d8;--ink2:#c9c0b0;--acc:#d9a066;--lines:rgba(233,226,212,.035);--bg:#16181d;--bg2:#1f2229;--ink:#ece5d8;--mute:#9a9283;--line:#34353b;--amber:#2a2518;--red:#2d1f1c;--why:#1f2620;--whyl:#a8c48d;--cbg:#0f1014;--cline:#2a2b31}
+body{background:var(--paper)!important;background-image:linear-gradient(var(--lines) 1px,transparent 1px)!important;background-size:100% 30px!important;font-family:"Lora",Georgia,serif!important}
+header.top{background:none!important;color:var(--ink)!important;border-bottom:2px solid var(--strong)}
+header.top .hero,header.top .stats{display:none!important}
+header.top h1{font:700 clamp(36px,5vw,56px)/1.05 "Lora",serif!important;color:var(--strong)!important}
+header.top .sub{color:var(--ink2)!important;font:18px/1.55 "Lora",serif!important;opacity:1!important}
+.bar{background:color-mix(in srgb,var(--paper) 94%,transparent)!important;border-bottom:1px solid var(--line)!important}
+.bar .tb{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:6px!important;font-family:"DM Sans",sans-serif!important}
+.bar .tb:hover{border-color:var(--acc)!important;color:var(--acc)!important}
+.search input{background:transparent!important;border:0!important;border-bottom:1.5px solid var(--strong)!important;border-radius:0!important;font-family:"DM Sans",sans-serif!important}
+.toc a{font-family:"DM Sans",sans-serif;color:var(--ink)}
+.tg h4{font-family:"Lora",serif;font-size:15px!important;letter-spacing:0}
+.toc a .ic{background:transparent!important;border:1px solid var(--line)}
+.regl,.tgall button{background:var(--panel)!important}
+.grp{background:none!important;border:0!important;border-bottom:2px solid var(--strong)!important;border-radius:0!important;padding:0 0 8px!important;font:700 32px/1.15 "Lora",serif!important;color:var(--strong)!important}
+.grp::before{content:"Partie";display:block;font:italic 16px "Lora",serif;color:var(--acc);margin-bottom:2px}
+.sh{border-bottom:1px solid var(--line)!important}
+.sh h2{font:700 26px "Lora",serif!important;color:var(--strong)}
+.sh .ic{background:transparent!important;color:var(--gc)!important;border:1.5px solid var(--gc);box-shadow:none!important;width:34px!important;height:34px!important;border-radius:8px!important}
+.card{background:var(--panel)!important;border:1px solid var(--line)!important;border-top:3px solid var(--gc)!important;border-radius:4px!important;box-shadow:none!important}
+.card:hover{transform:none!important;box-shadow:0 0 0 1px var(--gc)!important}
+.card h3{font:700 19px/1.3 "Lora",serif!important}
+.card h3 a{color:var(--strong)!important}
+.lead,.card p,.why div,.note{font-family:"Lora",serif}
+.lab{font-family:"DM Sans",sans-serif!important;color:var(--ink2)}
+.cl{border-radius:4px!important;box-shadow:none!important}
+.res{border-radius:0 0 4px 4px!important}
+.note{border-radius:4px!important}
+.tip{border-left:3px solid #c08a1e}.trap{border-left:3px solid #b5432f}
+details.why{border-radius:4px!important;border-left:3px solid var(--whyl)}
+table th{font-family:"DM Sans",sans-serif}
+p code,td code,.note code,.lead code,.why code{background:var(--bg2)!important;border-color:var(--line)!important}
+.lrn{background:transparent!important;border:1px solid var(--gc);font-family:"DM Sans",sans-serif}
+.pnav button{border-radius:4px!important;font-family:"Lora",serif!important}
+mark.hl{background:#f3d27a}
+/* Favoris */
+.chips{--blue:var(--acc)}
+.vues button.on{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--paper)!important}
+.memo{background:var(--panel)!important;border-radius:4px!important}
+.memo,.card h3,#ptitle{font-family:"Lora",serif}
+.chips button,.vues button{font-family:"DM Sans",sans-serif}
+:root{--tip:#f7ecd2;--trap:#f6e1d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tip:#2a2518;--trap:#2d1f1c}}
+:root[data-theme=dark]{--tip:#2a2518;--trap:#2d1f1c}
+@media print{body{background:#fff!important;background-image:none!important}header.top{border:0}}
+/* Fil d'Ariane, mémos voisins, badge Nouveau */
+.crumbw{display:block!important;padding-top:22px!important}
+.crumbw+.wrap{padding-top:6px!important}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0 0 6px;font:500 13px "DM Sans",sans-serif;letter-spacing:.02em}
+.crumb a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+.crumb a:hover{color:var(--acc);border-bottom-color:currentColor}
+.crumb a:last-child{color:var(--acc)}
+.crumb span{color:var(--line)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px!important;margin-bottom:10px!important}
+.pager a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.pager a:hover{border-color:var(--acc)}
+.pager .next{text-align:right;align-items:flex-end}
+.pager small{display:inline-flex;align-items:center;gap:4px;font:600 12px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.pager b{font:700 18px/1.2 "Lora",serif}
+.pager i{font-style:normal;font-size:13px;color:var(--mute)}
+@media (max-width:600px){.pager{grid-template-columns:1fr}.pager .vide{display:none}.pager .next{text-align:left;align-items:flex-start}}
+.nouveau{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--acc);border-radius:3px;font:700 10.5px/1.5 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);vertical-align:3px}
+@media print{.crumb,.pager,.nouveau{display:none!important}}
+/* Menu « ⋯ » (sous 1100 px) */
+.has-more .bar .pdfm{display:none!important}
+.more{position:relative}
+.more>summary{list-style:none;cursor:pointer}
+.more>summary::-webkit-details-marker{display:none}
+.more[open]>summary{border-color:var(--acc)!important;color:var(--acc)!important}
+.morep{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:250px;padding:6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:2px}
+.morep .tb{width:100%!important;justify-content:flex-start!important;border:0!important;background:none!important;padding:9px 10px!important;height:auto!important;color:var(--ink)!important;border-radius:3px!important}
+.morep .tb:hover,.morep .tb[aria-pressed=true]{background:var(--bg2)!important;color:var(--acc)!important}
+.morep .tb .tx,.morep .tb .mlab{display:inline!important;font:500 14.5px "DM Sans",sans-serif}
+.moreg{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.morek{padding:2px 10px 4px;font:600 11.5px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.morel{display:flex;flex-direction:column;padding:7px 10px;border-radius:3px;text-decoration:none;color:var(--ink)}
+.morel:hover{background:var(--bg2)}
+.morel b{font:600 14.5px "DM Sans",sans-serif}
+.morel span{font-size:12.5px;color:var(--mute)}
+@media print{.more{display:none!important}}
+/* Lisibilité : contrastes et focus clavier */
+.lang{color:color-mix(in srgb,var(--lc) 70%,var(--strong))!important}
+.see a b{color:color-mix(in srgb,var(--mc) 68%,var(--strong))!important;background:transparent!important;border:1px solid color-mix(in srgb,var(--mc) 60%,transparent)}
+:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+.card :focus-visible,.bar :focus-visible{border-radius:3px}
+input:focus-visible{outline-offset:0}
+/* Tableaux : un mot de code ne se coupe pas en deux (tuple, (4, 8)…) ; sur téléphone, les lignes deviennent des blocs */
+@media (min-width:601px){td code.nw{white-space:nowrap!important;overflow-wrap:normal!important}}
+/*/CARNET*/</style>
+<!--/CARNET-->
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cpL"><circle cx="17" cy="14" r="11"/></clipPath></defs></svg>
+
+<header class="top"><!--CRUMB--><div class="wrap crumbw"><nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Mes mémos</a><span aria-hidden="true">/</span><a href="index.html#fam7">Chapitre VII · Bonus · hors planning</a></nav></div><!--/CRUMB-->  <div class="wrap">    <div>
+      <h1>ML : DBSCAN, clustering hiérarchique et ACP</h1>
+      <p class="sub">Deux autres façons de regrouper sans étiquette, par densité (DBSCAN) et en arbre (clustering hiérarchique), puis l'ACP pour résumer beaucoup de colonnes en quelques-unes.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero" aria-hidden="true">
+      <div class="win">
+        <div class="wbar"><span class="wdot"></span>clustering.py<span class="wc"><i>&#8212;</i><i>&#9633;</i><i>&#10005;</i></span></div>
+        <pre class="wcode"><span class="ln">1</span><span class="cv">modele</span> = <span class="cf">DBSCAN</span>(eps=<span class="cn">0.25</span>, min_samples=<span class="cn">5</span>)
+<span class="ln">2</span><span class="cv">arbre</span> = <span class="cf">linkage</span>(X_scaled, method=<span class="cs">"ward"</span>)
+<span class="ln">3</span><span class="cv">acp</span> = <span class="cf">PCA</span>(n_components=<span class="cn">2</span>)</pre>
+        <div class="wout"><span class="wl">Résultat</span>2 groupes, 14 trajets isolés<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="tb home" href="index.html" title="Retour à l'accueil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/></svg><span class="tx">Accueil</span></a>
+    <button class="tb" id="menu" type="button" aria-label="Ouvrir le sommaire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="tx">Sommaire</span></button>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Je veux… (eps, bruit, dendrogramme, PCA, variance)" autocomplete="off" aria-label="Rechercher">
+    </div>
+    <button class="tb" id="whyall" type="button" aria-pressed="false" title="Afficher ou masquer toutes les explications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="tx">Tous les pourquoi</span></button>
+    <button class="tb" id="resall" type="button" aria-pressed="false" title="Afficher ou masquer tous les résultats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5l11 7-11 7z"/></svg><span class="tx">Tous les résultats</span></button>
+    <button class="tb" id="favall" type="button" aria-pressed="false" title="N'afficher que mes fiches favorites"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tx">Favoris</span><span class="fc" id="favcount"></span></button>
+    <details class="pdfm"><summary class="tb" title="Télécharger le mémo en PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="tx">PDF</span></summary>
+      <div><a href="pdf/memo-ml-plus-court.pdf" download><b>Version courte</b><span>le code, les astuces, les pièges</span></a><a href="pdf/memo-ml-plus.pdf" download><b>Version complète</b><span>avec tous les « Pourquoi ? »</span></a></div></details>
+    <button class="tb" id="theme" type="button" aria-label="Changer de thème" title="Clair / sombre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <button class="tb" id="son" type="button"></button>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" id="toc" aria-label="Sommaire"></nav>
+  <main id="main">
+    <div class="gold">
+      <h2>★ Les trois méthodes, en trois lignes chacune</h2>
+      <p>Toujours sur des colonnes mises à l'échelle. Et toujours un portrait des groupes, ou une lecture des poids, après.</p>
+      <div id="goldsnips"></div>
+    </div>
+    <div class="empty" id="empty">Rien trouvé. Essaie un autre mot : « densité », « -1 », « coude », « couper », « ward », « composante »…</div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<!--PAGER--><nav class="pager wrap" aria-label="Mémos voisins"><a class="prev" href="regex-fastapi.html"><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Mémo précédent</small><b>Regex &amp; FastAPI</b><i>Chapitre VII · Bonus · hors planning</i></a><a class="next" href="oral.html"><small>Mémo suivant<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></small><b>Présenter à l&#x27;oral</b><i>Chapitre VII · Bonus · hors planning</i></a></nav><!--/PAGER-->
+<footer>
+  <div class="wrap">
+    <p>Sources : cours bonus hors planning du parcours Data Analyst (DBSCAN ; Clustering hiérarchique ; ACP). Les résultats affichés sous le code sont ceux que montre le cours sur ses fichiers trajets_velo.csv, aliments.csv et logements.csv. Les fiches marquées « Complément » ne viennent pas du cours.</p>
+    <p>Raccourcis : <code>/</code> pour chercher, <code>Échap</code> pour effacer.</p>
+  </div>
+</footer>
+
+<script>/*SEE*/window.SEE={"db-densite": [["ml.html", "kmeans-limites", "Ce que le K-means ne sait pas faire", "Machine Learning"]], "db-preparer": [["ml.html", "echelle-pourquoi", "Pourquoi une colonne à grands nombres écrase les autres", "Machine Learning"]], "acp-echelle": [["ml.html", "echelle-pourquoi", "Pourquoi une colonne à grands nombres écrase les autres", "Machine Learning"]], "db-coude": [["ml.html", "nearest", "NearestNeighbors : qui ressemble à qui ?", "Machine Learning"]], "hi-portrait": [["ml.html", "kmeans-decrire", "Le vrai travail : dire qui sont les groupes", "Machine Learning"]], "hi-limites-liste": [["ml.html", "kmeans-limites", "Ce que le K-means ne sait pas faire", "Machine Learning"]], "acp-correlations": [["graphiques.html", "sns-heatmap", "heatmap : la carte des corrélations", "Graphiques"]]};/*/SEE*/</script>
+<script>
+{
+const c = String.raw;
+const GOLD = [["DBSCAN : des groupes là où c'est dense, -1 pour les points isolés", c`modele = DBSCAN(eps=0.25, min_samples=5)
+modele.fit(X_scaled)
+trajets["groupe"] = modele.labels_`], ["Le clustering hiérarchique : l'arbre d'abord, les groupes ensuite", c`arbre = linkage(X_scaled, method="ward")
+dendrogram(arbre, labels=aliments["aliment"].tolist(), leaf_rotation=90)
+aliments["groupe"] = AgglomerativeClustering(n_clusters=4).fit_predict(X_scaled)`], ["L'ACP : huit colonnes résumées en deux", c`acp = PCA(n_components=2, random_state=42)
+coordonnees = acp.fit_transform(X_scaled)
+acp.explained_variance_ratio_.sum()`]];
+const GROUPS = [
+{g:"DBSCAN : des groupes par densité", col:"orange", sections:[
+ {id:"db-idee", ic:"group", t:"L'idée : la densité", cards:[
+  {id:"db-densite", u:1, t:"Regrouper ce qui est serré, laisser de côté ce qui est seul", k:"dbscan densite bruit points isoles kmeans faiblesses nombre de groupes formes allongees parc",
+   lead:"Le **K-means** a trois faiblesses : il faut choisir le nombre de groupes avant de commencer ; il range **tous** les points, même ceux qui ne ressemblent à rien ; il fait des groupes **ronds**, et coupe mal les formes allongées ou courbées. **DBSCAN** part d'une autre idée : un groupe, c'est une zone **dense**.",
+   ana:"Un grand parc vu d'en haut, un dimanche. Tu vois tout de suite des groupes (une bande d'amis autour d'une nappe, une file devant le marchand de glaces) et des personnes seules (une joggeuse, un promeneur et son chien). Personne ne t'a dit combien de groupes chercher : tu les vois parce qu'à ces endroits, beaucoup de personnes sont proches.",
+   why:"La **densité**, c'est le nombre de points dans un petit espace. Une personne entourée de vide n'appartient à aucun groupe : c'est du **bruit**. D'où le nom, en anglais : regroupement spatial par densité, avec du bruit (Density-Based Spatial Clustering of Applications with Noise). Et le bruit est souvent le plus intéressant : un vélo sorti cinq heures pour 500 mètres est peut-être mal raccroché, ou volé."},
+  {id:"db-regles", u:1, fig:"dbroles", t:"Les deux réglages et les trois rôles", k:"eps epsilon rayon min_samples point central point de bordure bruit -1 propagation voisins",
+   tab:[["Réglage","Ce qu'il est"],["`eps` (epsilon)","un **rayon** : autour de chaque point, DBSCAN trace un cercle de ce rayon, et regarde qui est dedans (les voisins)"],["`min_samples`","le **nombre minimum** de points dans le cercle pour dire que la zone est dense. Le point lui-même compte"]],
+   lead:"Avec ces deux réglages, chaque point reçoit l'un de trois rôles : **central** (au moins `min_samples` points dans son cercle), **de bordure** (trop peu de voisins, mais dans le cercle d'un point central : il fait partie du groupe), ou **bruit** (ni l'un ni l'autre : il reçoit le numéro de groupe `-1`).",
+   why:"Le groupe se construit **de proche en proche**, comme une rumeur : DBSCAN part d'un point central, ajoute tous les points de son cercle, regarde parmi eux les autres points centraux, ajoute leurs voisins, et ainsi de suite. Deux conséquences : le **nombre de groupes n'est pas choisi**, il y en a autant que de zones denses séparées par du vide ; et un groupe peut avoir **n'importe quelle forme**, allongée ou courbée, tant que les points se touchent de proche en proche.",
+   tip:"Le cercle se mesure avec la distance « à vol d'oiseau », celle qu'on mesurerait avec une règle sur le graphique."}
+ ]},
+ {id:"db-code", ic:"code", t:"DBSCAN avec scikit-learn", cards:[
+  {id:"db-preparer", t:"Préparer : deux colonnes, mises à l'échelle", k:"trajets velo duree distance standardscaler mise a l'echelle set_output pandas eps unite",
+   lead:"564 trajets de vélos en libre-service, avec leur durée (`duree_min`), leur distance (`distance_km`), et deux colonnes 0/1 : `abonne` et `weekend`. Pour trouver les types de trajets, on donne à DBSCAN les deux colonnes qui décrivent le trajet lui-même ; les deux autres serviront à **décrire** les groupes.",
+   s:[["Charger, puis mettre à l'échelle la durée et la distance", c`import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+
+trajets = pd.read_csv("trajets_velo.csv")
+colonnes = ["duree_min", "distance_km"]
+scaler = StandardScaler().set_output(transform="pandas")
+X_scaled = scaler.fit_transform(trajets[colonnes])
+X_scaled.head().round(2)`]],
+   why:"DBSCAN mesure des distances avec **un seul rayon** pour toutes les colonnes. Or la durée va de 4 à 310 minutes, et la distance de 0 à 30 km : un écart de 10 minutes et un écart de 10 km n'ont rien à voir, mais dans un calcul de distance, ce sont deux fois le nombre 10. Après le scaler, `1` veut dire « un écart typique » dans les deux colonnes.",
+   trap:"Une fois les colonnes mises à l'échelle, `eps` n'est plus en minutes ni en kilomètres : il est dans l'unité commune du scaler. `eps=0.25` veut dire « un quart d'écart typique »."},
+  {id:"db-lancer", t:"Lancer DBSCAN, et lire labels_", k:"dbscan fit labels_ value_counts groupe -1 bruit sans y",
+   s:[["Créer, entraîner, ranger les groupes dans une colonne", c`from sklearn.cluster import DBSCAN
+
+modele = DBSCAN(eps=0.25, min_samples=5)
+modele.fit(X_scaled)
+
+trajets["groupe"] = modele.labels_
+trajets["groupe"].value_counts()`]],
+   why:"Comme pour tout clustering, il n'y a **pas de `y`** : on ne donne que les colonnes. Après le `fit`, `labels_` contient le numéro de groupe de chaque ligne. Résultat : deux groupes (0 et 1) et 14 trajets de bruit (`-1`). **Personne ne lui a demandé deux groupes.** D'où vient ce 0,25 ? Voir [[db-coude|la courbe des voisins]].",
+   trap:"DBSCAN n'a **pas de `predict`** : il range les lignes qu'on lui donne au `fit`, et c'est tout. Pour ranger de nouveaux trajets, il faut relancer DBSCAN sur l'ensemble, anciens et nouveaux."},
+  {id:"db-compter", t:"Compter les groupes et le bruit", k:"compter bruit nunique sum groupes sans le bruit part du bruit",
+   s:[["Deux calculs, même sur un gros fichier", c`nb_bruit = (trajets["groupe"] == -1).sum()
+nb_groupes = trajets.loc[trajets["groupe"] != -1, "groupe"].nunique()
+print("groupes :", nb_groupes, "- bruit :", nb_bruit)`]],
+   why:"`trajets[\"groupe\"] == -1` donne `True` pour chaque ligne de bruit, et `sum` compte les `True`. Pour les groupes, on **retire le -1 d'abord** (le bruit n'est pas un groupe), puis `nunique` compte les numéros différents. Le bruit pèse ici 2,5 % des trajets : `nb_bruit / len(trajets) * 100`."},
+  {id:"db-voir", t:"Voir les groupes sur un nuage de points", k:"scatterplot hue astype str couleur groupe seaborn",
+   s:[["Un point par trajet, une couleur par groupe", c`sns.scatterplot(data=trajets, x="duree_min", y="distance_km",
+                hue=trajets["groupe"].astype(str))
+plt.title("Les groupes trouvés par DBSCAN")
+plt.show()`]],
+   why:"Chaque bande de trajets (les courts, les longs) devient un groupe, **malgré sa forme allongée**, et les points perdus restent à part.",
+   tip:"`astype(str)` transforme les numéros en texte : seaborn donne alors une couleur bien distincte à chaque groupe, au lieu d'un dégradé."}
+ ]},
+ {id:"db-kmeans", ic:"split", t:"DBSCAN face au K-means", cards:[
+  {id:"db-comparer", t:"Comparer les deux rangements avec pd.crosstab", k:"comparer kmeans crosstab tableau croise croissants emboites formes bruit range de force",
+   lead:"Cas d'école : deux **croissants emboîtés**. Même avec le bon nombre de groupes (2), le K-means coupe le dessin en une moitié gauche et une moitié droite : il range chaque point avec le centre le plus proche. DBSCAN suit chaque croissant de proche en proche.",
+   s:[["Un K-means à 2 groupes, sur les mêmes colonnes", c`from sklearn.cluster import KMeans
+
+kmeans = KMeans(n_clusters=2, random_state=42)
+kmeans.fit(X_scaled)
+trajets["groupe_kmeans"] = kmeans.labels_`],["Une ligne par groupe DBSCAN, une colonne par groupe K-means", c`pd.crosstab(trajets["groupe"], trajets["groupe_kmeans"])`]],
+   why:"Les deux algorithmes sont presque d'accord sur les deux bandes. La différence est dans la ligne `-1` : les 14 trajets isolés, le K-means les a **rangés de force** (4 dans un groupe, 10 dans l'autre). Le vélo sorti 310 minutes pour 600 mètres devient une « balade » comme les autres, et il tire la moyenne de son groupe. Et avec 3 groupes demandés, le K-means en ferait 3, en coupant une bande en deux."}
+ ]},
+ {id:"db-eps", ic:"scale", t:"Régler eps", cards:[
+  {id:"db-effet", t:"L'effet de eps : trop petit, bien réglé, trop grand", k:"eps effet boucle trop petit trop grand min_samples bruit groupes emiettes",
+   s:[["Relancer DBSCAN avec plusieurs valeurs", c`for eps in [0.05, 0.1, 0.25, 0.5, 1]:
+    essai = DBSCAN(eps=eps, min_samples=5)
+    essai.fit(X_scaled)
+    etiquettes = pd.Series(essai.labels_)
+    nb_bruit = (etiquettes == -1).sum()
+    nb_groupes = etiquettes[etiquettes != -1].nunique()
+    print("eps =", eps, "— groupes :", nb_groupes, "- bruit :", nb_bruit)`]],
+   tab:[["eps","Ce qui se passe"],["**trop petit** (0,05)","le cercle est minuscule, presque personne n'a assez de voisins : 174 trajets deviennent du bruit, les groupes s'émiettent. À l'extrême, tout est bruit"],["**bien réglé** (0,25)","les deux bandes, et 14 trajets isolés"],["**trop grand** (1)","le cercle enjambe le vide entre les bandes : elles se fondent en un seul groupe. À l'extrême, tout le monde est ensemble, et il n'y a plus de bruit"]],
+   why:"`min_samples` joue dans l'autre sens : plus il est grand, plus il faut de voisins pour être central, donc **plus il y a de bruit**. 5 est la valeur par défaut et un bon départ ; sur des milliers de lignes, ou des mesures qui tremblent beaucoup, on monte à 10 ou 20.",
+   tip:"`pd.Series(essai.labels_)` transforme les numéros en colonne pandas, pour compter comme avec `trajets[\"groupe\"]`."},
+  {id:"db-coude", t:"Choisir eps avec la courbe des distances aux voisins", k:"choisir eps coude courbe nearestneighbors kneighbors distance 5e voisin sort_values reset_index",
+   lead:"Pour chaque trajet, une question : **quel rayon faudrait-il pour qu'il devienne central ?** Avec `min_samples=5`, c'est la distance jusqu'à son 5e voisin, en se comptant soi-même comme le premier. Un trajet au milieu d'une bande a ses voisins tout près ; un trajet isolé les a très loin.",
+   s:[["Les distances aux 5 plus proches voisins", c`from sklearn.neighbors import NearestNeighbors
+
+voisins = NearestNeighbors(n_neighbors=5)
+voisins.fit(X_scaled)
+distances, indices = voisins.kneighbors(X_scaled)
+distances[:3].round(3)`],["Ranger les rayons du plus petit au plus grand, et tracer", c`distance_5e = pd.Series(distances[:, 4]).sort_values().reset_index(drop=True)
+
+plt.plot(distance_5e)
+plt.xlabel("trajets, rangés du plus entouré au plus isolé")
+plt.ylabel("distance au 5e voisin")
+plt.show()`],["Zoomer sur la fin, avec la valeur envisagée", c`plt.plot(distance_5e.iloc[500:], marker="o")
+plt.axhline(0.25, color="red", linestyle="--")
+plt.show()
+distance_5e.iloc[544:553].round(2)`]],
+   why:"La courbe est presque **plate** pendant longtemps : la grande majorité des trajets n'a besoin que d'un petit rayon. Puis, tout à la fin, elle **se redresse d'un coup** : c'est le **coude**. Jusqu'au trajet 549, le rayon monte doucement jusqu'à 0,26 ; ensuite il saute à 0,51, puis au-dessus de 1 : ce sont les 14 trajets isolés. **La règle : on choisit `eps` juste avant le coude.**",
+   tip:"Sur des données réelles, le coude est rarement aussi net : il indique une **zone**, pas un chiffre exact. Prends une valeur dans la zone, lance DBSCAN, vérifie avec un graphique et un `value_counts`. Si deux valeurs voisines de `eps` donnent les mêmes groupes, c'est bon signe : le résultat est solide.",
+   trap:"`distances[:, 4]` : toutes les lignes, colonne numéro 4, c'est-à-dire la **5e** (on compte à partir de 0). La première colonne vaut toujours 0 : le plus proche voisin d'un trajet, c'est lui-même."}
+ ]},
+ {id:"db-decrire", ic:"search", t:"Dire qui sont les groupes, et regarder le bruit", cards:[
+  {id:"db-portrait", t:"Le portrait moyen de chaque groupe", k:"portrait moyen groupby mean unites d'origine part 0 1 abonne weekend utilitaire balade",
+   s:[["La moyenne de chaque colonne, dans les unités d'origine", c`colonnes_portrait = ["duree_min", "distance_km", "abonne", "weekend"]
+trajets.groupby("groupe")[colonnes_portrait].mean().round(2)`]],
+   tab:[["Groupe","Ce qu'on lit","Son nom"],["**0**","18 minutes et 4,5 km en moyenne, 91 % d'abonnés, 13 % le week-end : des trajets rapides, en semaine, par des habitués","trajet utilitaire"],["**1**","1 h 24 et 12,6 km, 78 % le week-end, surtout des tickets à l'unité : on roule lentement, pour le plaisir","balade"],["**-1**","une moyenne qui ne veut pas dire grand-chose : ce sont justement des trajets qui ne se ressemblent pas","à regarder un par un"]],
+   why:"Les numéros ne veulent rien dire : c'est à toi de dire ce que chaque groupe a de particulier. On ajoute les deux colonnes **qu'on n'avait pas données** à DBSCAN, et on reste dans les unités d'origine : c'est pour ça qu'on a gardé `trajets` à côté de `X_scaled`.",
+   tip:"Pour une colonne qui vaut 0 ou 1, **la moyenne est une part** : 0,91 dans `abonne` veut dire 91 % de trajets faits par des abonnés."},
+  {id:"db-nommer", t:"Nommer les groupes, sans oublier le -1", k:"nommer groupes dictionnaire map value_counts trajet anormal",
+   s:[["Un dictionnaire, puis map", c`noms = {-1: "trajet anormal", 0: "trajet utilitaire", 1: "balade"}
+trajets["type_trajet"] = trajets["groupe"].map(noms)
+trajets["type_trajet"].value_counts()`]]},
+  {id:"db-anomalies", t:"Regarder le bruit ligne par ligne", k:"anomalies bruit filtrer -1 sort_values gps vitesse velo mal raccroche maintenance",
+   s:[["Les trajets du groupe -1, triés par durée", c`anomalies = trajets[trajets["groupe"] == -1]
+anomalies[["trajet", "duree_min", "distance_km"]].sort_values("duree_min")`]],
+   why:"C'est souvent la partie la plus précieuse du travail. On y lit deux familles : des trajets **trop rapides pour être vrais** (14,5 km en 6 minutes, soit 145 km/h : sûrement un GPS qui décroche), et des vélos **sortis longtemps pour presque rien** (310 minutes pour 600 mètres : peut-être mal raccrochés à leur borne). Cette liste part à l'équipe de maintenance.",
+   trap:"Le bruit n'est **pas forcément une erreur** : c'est un trajet qui ne ressemble à aucun groupe. Certains sont des pannes, d'autres des usages rares mais normaux. DBSCAN les signale ; à toi d'aller voir."}
+ ]},
+ {id:"db-quand", ic:"compass", t:"Quand utiliser DBSCAN", cards:[
+  {id:"db-usages", t:"Ses usages et ses limites", k:"usages anomalies fraude carte latitude longitude limites densites differentes trop de colonnes pas de predict",
+   tab:[["Il est utile pour…","Exemple"],["**repérer des anomalies**","relevés de capteurs, mesures de machines, trajets : les cas normaux forment des groupes denses, les pannes tombent dans le bruit"],["**détecter une fraude**","une opération qui ne ressemble à aucune autre (montant inhabituel, heure étrange) sort en bruit, et on la vérifie à la main"],["**trouver des zones sur une carte**","avec la latitude et la longitude, les quartiers où se concentrent des signalements, quelle que soit leur forme (une rue, un bord de rivière). Ici `eps` peut se choisir directement comme une distance sur la carte"]],
+   trap:"Ses limites : des groupes de **densités très différentes** le gênent (un `eps` adapté au groupe serré transforme le groupe lâche en bruit) ; avec **beaucoup de colonnes**, tous les points finissent loin les uns des autres, et la densité devient difficile à mesurer ; tout repose sur `eps`, qu'il faut toujours vérifier ; et pas de `predict`."}
+ ]}
+]},
+{g:"Clustering hiérarchique : ranger en arbre", col:"teal", sections:[
+ {id:"hi-idee", ic:"layers", t:"L'idée et le dendrogramme", cards:[
+  {id:"hi-fusion", u:1, t:"Fusionner les deux plus proches, encore et encore", k:"clustering hierarchique fusion algorithme deux plus proches arbre genealogique poupees russes pas de hasard random_state",
+   lead:"Le clustering hiérarchique ne donne pas un découpage tout fait : il donne **l'arbre de toutes les ressemblances**, du plus petit groupe au plus grand, et c'est toi qui choisis où couper. L'algorithme n'a qu'une règle, qu'il répète :",
+   tab:[["Étape","Ce qui se passe"],["1","au départ, chaque point est **seul dans son groupe** : 6 points, 6 groupes"],["2","on cherche les **deux groupes les plus proches**, et on les fusionne : un groupe de moins"],["3","on recommence, jusqu'à ce qu'il ne reste **qu'un seul groupe** qui contient tout le monde"]],
+   ana:"Un arbre généalogique : les points les plus proches sont frères et sœurs, puis viennent les cousins, puis les cousins éloignés, jusqu'à l'ancêtre commun de tout le monde. Chaque groupe est fait de groupes plus petits, comme des **poupées russes** : d'où le mot « hiérarchique ».",
+   why:"Avec 6 points, il y a toujours 5 fusions ; avec 32 aliments, 31. Et **il n'y a pas de hasard** : l'algorithme part toujours des mêmes points et fusionne toujours les deux plus proches. Il donne exactement le même arbre à chaque exécution : pas besoin de `random_state`."},
+  {id:"hi-dendro", u:1, fig:"dendro", t:"Lire un dendrogramme : deux règles", k:"dendrogramme lire hauteur fusion branche longue feuilles ordre des feuilles",
+   lead:"Le **dendrogramme** (du grec « dendron », l'arbre) dessine toutes les fusions. On le lit **de bas en haut** : en bas, les feuilles (un point par feuille) ; chaque pont horizontal est une fusion ; la **hauteur du pont** est la distance entre les deux groupes au moment où ils fusionnent.",
+   tab:[["Règle","Ce qu'elle dit"],["**1. Plus deux feuilles se rejoignent bas, plus elles se ressemblent**","C et D se rejoignent presque au sol (0,85) : des jumeaux. A et C ne se rejoignent qu'au sommet (7,7) : presque rien en commun"],["**2. Une longue branche verticale, c'est un groupe bien séparé**","le groupe CDE est complet dès 1,6 et ne rejoint personne avant 7,7 : un vrai groupe, bien net. Une branche très courte signale une frontière floue"]],
+   trap:"**L'ordre des feuilles de gauche à droite ne veut rien dire** : le dessin les place pour que les branches ne se croisent pas. E à côté de C ne dit pas que E ressemble plus à C qu'à D. Seule la hauteur des fusions compte."}
+ ]},
+ {id:"hi-code", ic:"code", t:"Construire, dessiner, couper l'arbre", cards:[
+  {id:"hi-preparer", t:"Préparer : des nombres, sans trou, à la même échelle", k:"preparer aliments calories proteines glucides lipides fibres standardscaler pas de train test",
+   lead:"32 aliments du quotidien, avec pour 100 g leur énergie (`energie_kcal`) et leurs `proteines_g`, `glucides_g`, `lipides_g`, `fibres_g`. La colonne `aliment` est du texte : elle servira d'étiquette.",
+   s:[["Charger et mettre à l'échelle", c`import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+
+aliments = pd.read_csv("aliments.csv")
+colonnes = ["energie_kcal", "proteines_g", "glucides_g", "lipides_g", "fibres_g"]
+aliments.shape`],["La mise à l'échelle", c`scaler = StandardScaler().set_output(transform="pandas")
+X_scaled = scaler.fit_transform(aliments[colonnes])`]],
+   tab:[["Il faut…","Parce que"],["des colonnes **chiffrées**","une distance ne se calcule pas sur du texte"],["**pas de valeurs manquantes**","une distance avec une case vide ne se calcule pas"],["des colonnes **à la même échelle**","les calories vont de 15 à 884, les fibres de 0 à 12 : sans précaution, 100 calories d'écart écraseraient toutes les différences de fibres"]],
+   why:"Il n'y a pas de bonne réponse à vérifier, donc **pas de jeu d'entraînement ni de test** : on donne toutes les lignes à l'algorithme."},
+  {id:"hi-linkage", t:"Construire l'arbre avec linkage", k:"linkage scipy ward methode tableau fusions shape 31 4 lire ligne",
+   s:[["Toutes les fusions, de la première à la dernière", c`from scipy.cluster.hierarchy import linkage, dendrogram
+
+arbre = linkage(X_scaled, method="ward")
+arbre.shape`],["Les trois premières fusions", c`arbre[:3].round(2)`]],
+   why:"scikit-learn sait faire le clustering hiérarchique, mais il ne dessine pas de dendrogramme : pour l'arbre, on utilise **scipy**, installée avec scikit-learn. `method` dit comment mesurer la distance entre deux **groupes** de points. Garde `\"ward\"` : le réglage le plus courant, qui fusionne à chaque étape les deux groupes qui restent **le plus serrés** une fois réunis. Il donne des groupes compacts, de tailles raisonnables.",
+   tip:"Une ligne par fusion : les deux groupes fusionnés, la hauteur, le nombre de points du nouveau groupe. La première dit : l'aliment n°7 (la tomate) et le n°10 (la laitue) fusionnent à 0,09. Les numéros à partir de 32 désignent les groupes créés en route. Tu n'auras presque jamais besoin de lire ce tableau : le dendrogramme le rend lisible."},
+  {id:"hi-dessiner", t:"Dessiner l'arbre avec dendrogram, et le lire", k:"dendrogram labels leaf_rotation figsize dessiner arbre aliments",
+   s:[["Les noms des aliments sous les feuilles", c`plt.figure(figsize=(13, 5))
+dendrogram(arbre, labels=aliments["aliment"].tolist(), leaf_rotation=90)
+plt.ylabel("hauteur de fusion")
+plt.title("Le dendrogramme des 32 aliments")
+plt.show()`]],
+   tab:[["Ce qu'on voit","Ce qu'on en dit"],["**les fusions les plus basses**","la tomate, la laitue et la courgette se rejoignent presque au sol : trois légumes pleins d'eau"],["**les longues branches**","l'œuf, le saumon, le poulet, le steak et les fromages, complets vers 2, ne rejoignent personne avant 8,4 : un groupe bien séparé, riche en protéines. Même chose pour le beurre et l'huile d'olive"],["**tout à droite**","fruits, légumes, pâtes, riz, pomme de terre : une grande famille aux fusions toutes basses"]],
+   tip:"`labels` : les noms dans l'ordre des lignes du tableau. `leaf_rotation=90` écrit les noms à la verticale ; `figsize=(13, 5)` laisse la place aux 32 noms."},
+  {id:"hi-couper", t:"Couper l'arbre pour obtenir des groupes", k:"couper arbre ligne horizontale axhline color_threshold branches traversees nombre de groupes ou couper",
+   s:[["Une ligne à la hauteur 7, et une couleur par groupe dessous", c`plt.figure(figsize=(13, 5))
+dendrogram(arbre, labels=aliments["aliment"].tolist(), leaf_rotation=90, color_threshold=7)
+plt.axhline(y=7, color="gray", linestyle="--")
+plt.ylabel("hauteur de fusion")
+plt.title("On coupe l'arbre à la hauteur 7")
+plt.show()`]],
+   tab:[["Ligne à la hauteur","Branches traversées","Groupes"],["9,5","2","2"],["7","4","4"],["4,5","5","5"],["3","6","6"]],
+   why:"La règle : on **compte les branches verticales** que la ligne traverse. Chaque branche coupée est un groupe, avec tous les aliments qui pendent dessous. **Où couper ?** Là où la ligne peut monter et descendre longtemps sans changer le nombre de branches : ici, entre 5,3 et 8,3, elle traverse toujours 4 branches. Ce large espace vide est le signe de 4 groupes bien séparés.",
+   trap:"Le bon nombre de groupes **reste un choix** : l'arbre propose, toi tu décides. Pour séparer les oléagineux du pain et des légumes secs, on coupe plus bas et on prend 5 ou 6 groupes. Le bon découpage est celui qu'on peut **expliquer** à ceux qui l'utiliseront."},
+  {id:"hi-agglo", t:"Le groupe de chaque ligne : AgglomerativeClustering", k:"agglomerativeclustering n_clusters fit_predict ward value_counts membres boucle numeros couleurs",
+   s:[["Le numéro de groupe de chaque aliment", c`from sklearn.cluster import AgglomerativeClustering
+
+modele = AgglomerativeClustering(n_clusters=4)
+aliments["groupe"] = modele.fit_predict(X_scaled)
+aliments["groupe"].value_counts()`],["Les membres de chaque groupe", c`for numero in range(4):
+    print(numero, aliments[aliments["groupe"] == numero]["aliment"].tolist())`]],
+   why:"Le dendrogramme montre les groupes, mais ne les range pas dans le tableau. **Agglomératif** veut dire « qui rassemble » : c'est le nom savant de ce qu'on fait depuis le début. `n_clusters=4` est le nombre choisi en coupant l'arbre ; `\"ward\"` est le réglage par défaut, le même que dans `linkage` : les groupes sont donc ceux du dendrogramme. `fit_predict` construit l'arbre, le coupe, et rend le numéro de groupe de chaque ligne.",
+   trap:"**Les numéros ne sont pas les couleurs** : le groupe 0 n'est pas forcément la première branche à gauche du dendrogramme. Fie-toi aux **membres** de chaque groupe, pas à l'ordre des numéros."}
+ ]},
+ {id:"hi-decrire", ic:"search", t:"Dire qui sont les groupes", cards:[
+  {id:"hi-portrait", t:"Le portrait moyen, puis un nom par groupe", k:"portrait moyen groupby mean nommer map dictionnaire famille fibres legers proteines matieres grasses",
+   s:[["La moyenne de chaque colonne, en kilocalories et en grammes", c`aliments.groupby("groupe")[colonnes].mean().round(1)`],["Un nom par groupe", c`noms = {
+    0: "riches en fibres et en énergie",
+    1: "légers",
+    2: "riches en protéines",
+    3: "matières grasses",
+}
+aliments["famille"] = aliments["groupe"].map(noms)`]],
+   tab:[["Groupe","Les chiffres qui sortent du lot","Son nom"],["0","388 kcal, et le plus de fibres (7,4 g) : pain, légumes secs, fruits à coque, chocolat noir","riches en fibres et en énergie"],["1","57 kcal seulement, presque pas de lipides : fruits, légumes, féculents cuits, yaourt","légers"],["2","23,5 g de protéines, aucun glucide : viandes, poissons, œuf, fromages","riches en protéines"],["3","90 g de lipides sur 100 g, 800 kcal","matières grasses"]],
+   why:"L'algorithme a dit « ces aliments-là se ressemblent » ; c'est à toi de dire **en quoi**. On fait le portrait dans les **unités d'origine**, pas les valeurs mises à l'échelle, et on cherche dans chaque ligne les deux ou trois chiffres qui sortent du lot.",
+   tip:"Le clustering range **par ressemblance, pas par habitude** : les pâtes et le riz cuits tombent avec les fruits et les légumes, pas avec la baguette. Une fois cuits, ils sont pleins d'eau et peu caloriques pour 100 g. Ce n'est pas une erreur : c'est ce que disent les cinq colonnes données. D'autres colonnes donneraient d'autres groupes."}
+ ]},
+ {id:"hi-limites", ic:"compass", t:"Gros fichiers, limites, usages", cards:[
+  {id:"hi-gros", t:"Beaucoup de lignes : un arbre sans étiquettes, ou réduit", k:"beaucoup de lignes no_labels truncate_mode lastp p etiquettes illisibles",
+   s:[["Seulement les 4 dernières branches, avec leur nombre de lignes", c`plt.figure(figsize=(8, 4))
+dendrogram(arbre, truncate_mode="lastp", p=4)
+plt.ylabel("hauteur de fusion")
+plt.title("Le même arbre, réduit à ses 4 dernières branches")
+plt.show()`]],
+   why:"Avec 500 lignes, les étiquettes deviennent une bouillie illisible. `no_labels=True` les supprime et garde la forme de l'arbre, qui suffit pour choisir où couper. `truncate_mode=\"lastp\"` avec `p=4` ne dessine que les 4 branches du haut, avec sous chacune le nombre de lignes entre parenthèses : ici (2), (6), (8) et (16), les quatre groupes d'aliments."},
+  {id:"hi-limites-liste", t:"Ce qu'il ne sait pas faire, face au K-means", k:"limites pas de predict attributeerror gros jeux de donnees memoire fusion definitive comparaison kmeans usages biologie textes catalogues",
+   s:[["Pas de predict pour un nouveau point", c`modele.predict(X_scaled.head(1))`]],
+   tab:[["","Clustering hiérarchique","K-means"],["Nombre de groupes","choisi **après**, en coupant l'arbre","choisi **avant**, avec `n_clusters`"],["Ce qu'on regarde","tout l'arbre des ressemblances","seulement le découpage final"],["Hasard","aucun","oui, d'où `random_state`"],["Nouveau point","il faut tout reconstruire","`predict`"],["Taille des données","quelques milliers de lignes au plus","des millions de lignes"]],
+   why:"Pour trouver les deux groupes les plus proches, il compare chaque ligne à toutes les autres : 1 000 lignes, c'est près de 500 000 distances ; 100 000 lignes, 5 milliards, et la mémoire ne suffit plus. Et **une fusion est définitive** : deux points réunis tôt ne seront plus jamais séparés.",
+   tip:"Il brille quand **l'arbre lui-même a un sens** : l'arbre du vivant en biologie, des gènes qui s'activent ensemble, des articles rangés par thèmes puis sous-thèmes, ou un petit catalogue (produits, magasins, villes) qu'on veut montrer à plusieurs niveaux de détail."}
+ ]}
+]},
+{g:"ACP : résumer des colonnes qui disent la même chose", col:"violet", sections:[
+ {id:"acp-idee", ic:"layers", t:"L'idée de l'ACP", cards:[
+  {id:"acp-dimension", u:1, t:"Trop de colonnes : la réduction de dimension", k:"acp pca analyse en composantes principales reduction de dimension dimension colonnes non supervise pearson hotelling",
+   lead:"Une agence immobilière a 300 logements décrits par **huit colonnes** chiffrées. La directrice veut une **carte** : voir d'un coup d'œil lesquels se ressemblent. Mais un nuage de points n'a que deux axes : il faudrait 28 graphiques pour voir toutes les paires, et aucun ne montrerait le logement en entier.",
+   why:"Dans un tableau, chaque colonne chiffrée est une **dimension**. La **réduction de dimension** remplace beaucoup de colonnes par quelques-unes, en perdant le moins d'information possible. Elle sert à **dessiner** en 2D des données qui ont beaucoup de colonnes, à **comprendre** un tableau (ses 30 colonnes racontent peut-être trois histoires), à **accélérer** un modèle, ou à **compresser** des images. L'**ACP** (Analyse en Composantes Principales, PCA en anglais) est la méthode la plus ancienne et la plus utilisée.",
+   tip:"L'ACP ne connaît pas de colonne cible `y` : elle regarde seulement les colonnes et leurs ressemblances. C'est de l'apprentissage **non supervisé**."},
+  {id:"acp-correlations", t:"Repérer les colonnes qui disent la même chose", k:"correlation corr heatmap carte des correlations annot fmt coolwarm vmin vmax paquets logements",
+   s:[["La carte des corrélations des huit colonnes", c`import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+logements = pd.read_csv("logements.csv")
+colonnes = ["surface_m2", "nb_pieces", "nb_chambres", "distance_centre_km",
+            "temps_trajet_min", "nb_commerces_500m", "annee_construction", "conso_energie_kwh"]
+
+correlations = logements[colonnes].corr()
+sns.heatmap(correlations, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1)
+plt.title("Corrélations entre les colonnes des logements")
+plt.show()`]],
+   tab:[["Le paquet","Les colonnes","Corrélation"],["**la taille**","surface, pièces, chambres","entre 0,93 et 0,98"],["**l'éloignement**","distance au centre, temps de trajet ; les commerces, à l'envers","0,95 ; -0,94 et -0,93"],["**l'âge du bâtiment**","année de construction et consommation d'énergie, à l'envers","-0,92 (les logements anciens sont mal isolés)"]],
+   why:"Une corrélation proche de **1 ou de -1** veut dire la même chose pour nous : les deux colonnes racontent la même histoire, l'une à l'endroit, l'autre à l'envers. Huit colonnes, mais en réalité **deux ou trois histoires** : le terrain idéal pour une ACP. La colonne `type` (maison ou appartement) est du texte : on ne la donne pas à l'ACP, on la garde pour colorier la carte.",
+   tip:"`annot=True` écrit le chiffre dans chaque case, `fmt=\".2f\"` l'arrondit à deux décimales, et `vmin=-1, vmax=1` fixent les couleurs extrêmes."},
+  {id:"acp-fusionner", u:1, fig:"acp", t:"Fusionner les colonnes qui se ressemblent", k:"composantes principales pc1 pc2 nouvelles colonnes melange information variance utile miettes",
+   lead:"L'ACP fabrique de **nouvelles colonnes**, chacune un **mélange** des anciennes (un peu de surface, un peu de pièces, un peu de distance…), dosé pour résumer au mieux ce qu'elles ont en commun. Ce sont les **composantes principales**, nommées **PC1**, **PC2**, **PC3**… (Principal Component).",
+   why:"Il y en a autant que d'anciennes colonnes, mais elles **ne se valent pas** : l'ACP les range de la plus utile à la moins utile. Utile veut dire : qui garde le plus d'**information**, c'est-à-dire ce qui permet de **distinguer** les lignes. Une colonne où tous les logements auraient 70 m² ne distinguerait personne. PC1 distingue les logements le mieux possible à elle seule ; PC2 récupère ce que PC1 n'a pas su dire ; les dernières ne récupèrent presque plus rien : des miettes, qu'on peut jeter.",
+   tip:"Pourquoi PC1 fusionne six colonnes, et pas trois ? Les grands logements sont souvent loin du centre (corrélation de 0,5) : résumer taille et éloignement ensemble distingue déjà très bien les logements. **L'ACP ne suit pas nos idées, elle suit les données** : c'est en lisant le résultat qu'on découvre ce qu'elle a trouvé."}
+ ]},
+ {id:"acp-code", ic:"code", t:"L'ACP avec scikit-learn", cards:[
+  {id:"acp-echelle", t:"D'abord, mettre les colonnes à l'échelle", k:"mise a l'echelle standardscaler unites piege consommation surface poids sans echelle",
+   s:[["Toutes les colonnes à égalité", c`from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler().set_output(transform="pandas")
+X_scaled = scaler.fit_transform(logements[colonnes])`]],
+   why:"L'ACP cherche les colonnes qui distinguent le plus les lignes. Sur les colonnes brutes, elle se fait **piéger par les unités** : la consommation va de 40 à 439, le nombre de chambres de 0 à 7, et l'ACP croit que la consommation porte plus d'information, simplement parce que ses nombres sont plus grands. Sans mise à l'échelle, PC1 n'est presque que la consommation (poids 0,95), et PC2 presque que la surface (0,97).",
+   trap:"**Toujours mettre à l'échelle avant une ACP**, dès que les colonnes n'ont pas la même unité : des mètres carrés, des minutes, des années, des euros. Sinon l'ACP résume les colonnes aux plus grands nombres, pas celles qui se ressemblent."},
+  {id:"acp-pca", t:"PCA : de huit colonnes à deux", k:"pca n_components random_state fit_transform coordonnees shape decomposition",
+   s:[["Créer l'ACP, puis fit_transform", c`from sklearn.decomposition import PCA
+
+acp = PCA(n_components=2, random_state=42)
+coordonnees = acp.fit_transform(X_scaled)
+coordonnees.shape`],["Les coordonnées des cinq premiers logements", c`coordonnees[:5].round(2)`]],
+   tab:[["Morceau","Ce qu'il fait"],["`n_components=2`","le nombre de nouvelles colonnes à garder : deux, pour dessiner la carte"],["`random_state=42`","certains calculs internes peuvent faire intervenir le hasard sur les gros tableaux : on le fixe pour retrouver le même résultat"],["`fit_transform`","`fit` cherche les nouvelles colonnes, `transform` calcule la valeur de chaque logement dedans"]],
+   why:"Le résultat est un tableau numpy de 300 lignes et 2 colonnes : les **coordonnées** des logements dans PC1 et PC2. Le premier, une maison de 108 m² à 10,5 km du centre, a une PC1 de 2,51 : côté « grand et loin du centre ». Le cinquième, un appartement de 53 m² en plein centre, a -2,27 : côté « petit et en ville »."},
+  {id:"acp-carte", t:"La carte : un nuage de points en PC1 et PC2", k:"carte nuage de points scatterplot hue type dataframe index coordonnees signe inverse",
+   s:[["Ranger les coordonnées dans un DataFrame, avec le type", c`nouvelles = pd.DataFrame(coordonnees, columns=["PC1", "PC2"], index=logements.index)
+nouvelles["type"] = logements["type"]
+nouvelles.head().round(2)`],["Dessiner la carte, coloriée par type", c`sns.scatterplot(data=nouvelles, x="PC1", y="PC2", hue="type")
+plt.title("Les 300 logements, résumés en deux colonnes")
+plt.show()`]],
+   why:"Chaque point est un logement, ses huit colonnes résumées en deux. Les appartements sont presque tous à gauche (« petit et en ville »), les maisons à droite (« grand et loin du centre »). La hauteur ne sépare pas les types : il y a des maisons et des appartements anciens comme récents. **Deux points proches sont deux logements qui se ressemblent sur l'ensemble des huit colonnes.** Le point isolé tout en haut est une maison de 1900 qui consomme 439 kWh, la plus énergivore du fichier.",
+   tip:"`index=logements.index` aligne les lignes sur celles de `logements`, pour que chaque logement retrouve son type.",
+   trap:"Selon la version de scikit-learn, une composante peut sortir **à l'envers** : les maisons à gauche, et tous les signes de PC1 inversés. Ce n'est pas une erreur, c'est le même résumé lu dans l'autre sens. Lis toujours tes propres chiffres avant d'interpréter."}
+ ]},
+ {id:"acp-info", ic:"scale", t:"Combien d'information gardée, combien de colonnes", cards:[
+  {id:"acp-variance", t:"La part de l'information gardée : explained_variance_ratio_", k:"explained_variance_ratio_ variance part information gardee somme attribut tiret bas",
+   s:[["La part gardée par chaque nouvelle colonne", c`acp.explained_variance_ratio_`],["La part totale", c`acp.explained_variance_ratio_.sum()`]],
+   why:"Le mot anglais « variance » désigne ce qui fait varier les lignes, ce qui les distingue. PC1 garde **56 %** de l'information des huit colonnes, à elle seule ; PC2 en garde 24 % de plus. Ensemble, **79 %** : on a divisé le nombre de colonnes par quatre en ne perdant qu'un cinquième de ce qui distingue les logements. C'est pour ça que la carte est fidèle.",
+   tip:"Dans scikit-learn, les attributs qui se terminent par un **tiret bas** (`explained_variance_ratio_`, `components_`, `labels_`) sont ceux que l'objet a appris pendant le `fit` : ils n'existent pas avant."},
+  {id:"acp-combien", t:"Combien de nouvelles colonnes garder : la part cumulée", k:"combien de composantes cumsum somme cumulee coude 80 90 pourcent axhline",
+   s:[["Une ACP sans n_components : toutes les nouvelles colonnes", c`acp_complete = PCA(random_state=42)
+acp_complete.fit(X_scaled)
+acp_complete.explained_variance_ratio_.round(3)`],["La part cumulée, et sa courbe", c`cumul = acp_complete.explained_variance_ratio_.cumsum()
+
+plt.plot(range(1, 9), cumul, marker="o")
+plt.axhline(0.9, color="green", linestyle="--")
+plt.xlabel("nombre de nouvelles colonnes gardées")
+plt.ylabel("part de l'information gardée")
+plt.title("Part cumulée de l'information")
+plt.show()
+cumul.round(3)`]],
+   tab:[["Colonnes gardées","Part de l'information","Ce que la dernière apporte"],["2","79 %","PC2 : 24 %"],["**3**","**96 %**","PC3 : encore 17 %"],["4","97 %","PC4 : plus que 1 %"]],
+   why:"Deux colonnes, c'est le bon nombre pour **dessiner**. Pour résumer le tableau avant un modèle, on peut en garder plus. On cherche le **coude** de la courbe : le moment où ajouter une colonne ne rapporte presque plus rien. Ici, on garde **trois** nouvelles colonnes (96 %) ; les cinq autres sont du bruit. Et ce n'est pas un hasard : la carte des corrélations montrait trois histoires (la taille, l'éloignement, l'âge du bâtiment).",
+   tip:"En pratique, on vise souvent **80 à 90 %** de l'information gardée, mais c'est le coude qui compte le plus. Ici on n'a besoin que des parts, pas des coordonnées : un `fit` suffit. `cumsum` additionne au fur et à mesure : PC1, puis PC1 et PC2, puis les trois premières…"}
+ ]},
+ {id:"acp-lire", ic:"search", t:"Lire ce que résume chaque nouvelle colonne", cards:[
+  {id:"acp-poids", t:"components_ : le poids de chaque ancienne colonne", k:"components_ poids lire composante heatmap transposer T sort_values baptiser axe",
+   s:[["Les poids, rangés dans un DataFrame", c`poids = pd.DataFrame(acp.components_, columns=colonnes, index=["PC1", "PC2"])
+poids.round(2)`],["Plus lisible retourné (.T), en carte de chaleur", c`sns.heatmap(poids.T, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1)
+plt.title("Le poids de chaque ancienne colonne")
+plt.show()`],["Les anciennes colonnes qui comptent le plus dans PC2", c`poids.loc["PC2"].sort_values().round(2)`]],
+   tab:[["Le poids","Ce qu'il dit"],["**proche de 0**","l'ancienne colonne ne compte pas dans la nouvelle"],["**loin de 0, positif**","quand l'ancienne colonne monte, la nouvelle monte aussi"],["**loin de 0, négatif**","l'ancienne colonne compte **à l'envers** : quand elle monte, la nouvelle descend"]],
+   why:"On lit chaque nouvelle colonne en cherchant ses cases les plus fortes, en oubliant le signe d'abord, puis en regardant le sens. **PC1** : surface, pièces, chambres, distance et temps de trajet pèsent tous 0,41, les commerces -0,40 ; l'année et la consommation sont presque à 0. On la baptise « petit et en ville, ou grand et loin du centre ». **PC2** : seules l'année (-0,70) et la consommation (0,70) comptent : « récent et économe, ou ancien et énergivore ». C'est ce travail qui transforme deux colonnes abstraites en **deux axes qu'une directrice comprend**.",
+   tip:"Trier une ligne de `poids` met les colonnes qui comptent **aux deux bouts** du classement."}
+ ]},
+ {id:"acp-limites", ic:"compass", t:"Ce que l'ACP ne sait pas faire", cards:[
+  {id:"acp-limites-liste", t:"Quatre limites à connaître", k:"limites acp texte cases vides echelle moins parlantes ligne droite courbe perte information",
+   tab:[["Limite","Ce que ça veut dire"],["**des colonnes chiffrées, complètes, à la même échelle**","le texte est mis de côté, les cases vides se traitent avant, la mise à l'échelle est indispensable"],["**des nouvelles colonnes moins parlantes**","« PC1 = 1,8 » ne dit rien tant qu'on n'a pas lu les poids. Devant une équipe métier : la carte avec des axes **nommés**, jamais les poids bruts"],["**seulement les ressemblances en ligne droite**","la corrélation mesure si deux colonnes montent ou descendent ensemble régulièrement : des liens en forme de courbe lui échappent"],["**elle perd toujours un peu**","avec 79 % gardés, deux logements proches sur la carte peuvent différer sur un point que la carte ne montre pas"]]}
+ ]}
+]}
+];
+
+
+/* ---------------- Outils ---------------- */
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt0 = (s) => esc(s).split(/(`[^`]+`)/).map((p) => p.startsWith("`") && p.endsWith("`") && p.length > 1 ? "<code>" + p.slice(1, -1) + "</code>" : p.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")).join("");
+const fmt = (s) => fmt0(s).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a class="xref" href="#$1" data-go="$1">$2</a>');
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function hl(src){
+  const re = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(from|import|as|def|return|if|else|and|or|not|in|lambda|True|False|None)\b|\b(\d+(?:\.\d+)?)\b|\b(pd|np|df)\b/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    out += '<span class="' + (m[1] ? "ts" : m[2] ? "tk" : m[3] ? "tn" : "tf") + '">' + esc(m[0]) + "</span>";
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const P = {file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 4v16"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',dots:'<circle cx="5" cy="16" r="1.8"/><circle cx="9" cy="13" r="1.8"/><circle cx="13" cy="15" r="1.8"/><circle cx="20" cy="5" r="2"/>',cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>',pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h1M14 12h1M9 16h1M14 16h1"/>',tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',group:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/>',check:'<path d="M4 12l5 5L20 6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',scale:'<path d="M12 3v18M5 21h14M4 8h16"/><path d="M4 8l-2 6a3 3 0 0 0 4 0zM20 8l-2 6a3 3 0 0 0 4 0z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/>',loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 3M15 4l-1.5 3M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',venn:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',fx:'<path d="M14 4c-3 0-4 2-4 5v11M7 10h7M15 13l5 6M20 13l-5 6"/>',bolt:'<path d="M13 3L4 14h7l-1 7 9-11h-7z"/>',pkg:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',brush:'<path d="M4 20c3 0 5-1 5-4a3 3 0 0 1 3-3l8-8-2-2-8 8a3 3 0 0 1-3-3"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19l-3 1 1-3 7.5-7.5a4 4 0 0 1-3-3z"/><path d="M5 5l4 4"/>',braces:'<path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/>',terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',window:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',cloud:'<path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4.2 1.5 4.5 4"/>',refresh:'<path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',rocket:'<path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 13l2 2M14.5 4.5c3-1.5 5-1.5 5-1.5s0 2-1.5 5L12 14l-4-4z"/><circle cx="15" cy="9" r="1.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',split:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M3 15h18"/>',chart:'<path d="M4 20V4M4 20h16"/><circle cx="8" cy="15" r="1.3"/><circle cx="12" cy="11" r="1.3"/><circle cx="17" cy="8" r="1.3"/><path d="M6 17L19 6"/>',ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'};
+const icon = (k, s) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (P[k] || "") + "</svg>";
+const ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const ICON_OK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const ICON_TIP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+const ICON_TRAP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
+/*OUT*/const OUT = {"db-preparer#0": {"out": [["t", "<table class=\"dataframe dfr\">\n  <thead>\n    <tr>\n      <th></th>\n      <th>duree_min</th>\n      <th>distance_km</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>-0.37</td>\n      <td>0.04</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>-0.30</td>\n      <td>-0.03</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>1.39</td>\n      <td>1.07</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>2.41</td>\n      <td>-0.01</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>-0.79</td>\n      <td>-0.88</td>\n    </tr>\n  </tbody>\n</table>"]]}, "db-lancer#0": {"out": [["o", "groupe\n 0    380\n 1    170\n-1     14\nName: count, dtype: int64"], ["i", "Deux groupes (0 et 1) et 14 trajets de bruit (-1)."]]}, "db-compter#0": {"out": [["o", "groupes : 2 - bruit : 14"]]}, "db-comparer#1": {"out": [["t", "<table class=\"dataframe dfr\">\n  <thead>\n    <tr>\n      <th>groupe_kmeans</th>\n      <th>0</th>\n      <th>1</th>\n    </tr>\n    <tr>\n      <th>groupe</th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>-1</th>\n      <td>4</td>\n      <td>10</td>\n    </tr>\n    <tr>\n      <th>0</th>\n      <td>380</td>\n      <td>0</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2</td>\n      <td>168</td>\n    </tr>\n  </tbody>\n</table>"], ["i", "La ligne `-1` : les 14 trajets isolés, rangés de force par le K-means (4 d'un côté, 10 de l'autre)."]]}, "db-effet#0": {"out": [["o", "eps = 0.05 — groupes : 4 - bruit : 174\neps = 0.1 — groupes : 5 - bruit : 43\neps = 0.25 — groupes : 2 - bruit : 14\neps = 0.5 — groupes : 2 - bruit : 13\neps = 1 — groupes : 1 - bruit : 12"]]}, "db-coude#0": {"out": [["o", "array([[0.   , 0.016, 0.025, 0.026, 0.037],\n       [0.   , 0.039, 0.039, 0.04 , 0.045],\n       [0.   , 0.078, 0.174, 0.174, 0.193]])"], ["i", "La première colonne vaut toujours 0 (le trajet lui-même). La dernière est le rayon dont chaque trajet a besoin pour devenir central : 0,037 pour le premier, 0,193 pour le troisième."]]}, "db-coude#2": {"out": [["o", "544    0.19\n545    0.20\n546    0.21\n547    0.21\n548    0.22\n549    0.26\n550    0.51\n551    0.83\n552    1.34"], ["i", "Le saut après 549 : ce sont les 14 trajets isolés. 0,25 est juste avant le coude."]]}, "db-portrait#0": {"out": [["t", "<table class=\"dataframe dfr\">\n  <thead>\n    <tr>\n      <th></th>\n      <th>duree_min</th>\n      <th>distance_km</th>\n      <th>abonne</th>\n      <th>weekend</th>\n    </tr>\n    <tr>\n      <th>groupe</th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>-1</th>\n      <td>117.71</td>\n      <td>9.56</td>\n      <td>0.57</td>\n      <td>0.14</td>\n    </tr>\n    <tr>\n      <th>0</th>\n      <td>17.71</td>\n      <td>4.45</td>\n      <td>0.91</td>\n      <td>0.13</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>83.64</td>\n      <td>12.61</td>\n      <td>0.23</td>\n      <td>0.78</td>\n    </tr>\n  </tbody>\n</table>"]]}, "db-nommer#0": {"out": [["o", "type_trajet\ntrajet utilitaire    380\nbalade               170\ntrajet anormal        14\nName: count, dtype: int64"]]}, "db-anomalies#0": {"out": [["t", "<table class=\"dataframe dfr\">\n  <thead>\n    <tr>\n      <th></th>\n      <th>trajet</th>\n      <th>duree_min</th>\n      <th>distance_km</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>489</th>\n      <td>490</td>\n      <td>6.0</td>\n      <td>14.5</td>\n    </tr>\n    <tr>\n      <th>237</th>\n      <td>238</td>\n      <td>12.0</td>\n      <td>19.0</td>\n    </tr>\n    <tr>\n      <th>441</th>\n      <td>442</td>\n      <td>22.0</td>\n      <td>0.1</td>\n    </tr>\n    <tr>\n      <th>289</th>\n      <td>290</td>\n      <td>38.0</td>\n      <td>19.5</td>\n    </tr>\n    <tr>\n      <th>329</th>\n      <td>330</td>\n      <td>45.0</td>\n      <td>2.0</td>\n    </tr>\n    <tr>\n      <th>96</th>\n      <td>97</td>\n      <td>70.0</td>\n      <td>22.0</td>\n    </tr>\n    <tr>\n      <th>460</th>\n      <td>461</td>\n      <td>90.0</td>\n      <td>2.5</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>4</td>\n      <td>130.0</td>\n      <td>7.0</td>\n    </tr>\n    <tr>\n      <th>282</th>\n      <td>283</td>\n      <td>140.0</td>\n      <td>30.0</td>\n    </tr>\n    <tr>\n      <th>220</th>\n      <td>221</td>\n      <td>150.0</td>\n      <td>1.2</td>\n    </tr>\n    <tr>\n      <th>102</th>\n      <td>103</td>\n      <td>185.0</td>\n      <td>0.3</td>\n    </tr>\n    <tr>\n      <th>218</th>\n      <td>219</td>\n      <td>210.0</td>\n      <td>15.0</td>\n    </tr>\n    <tr>\n      <th>187</th>\n      <td>188</td>\n      <td>240.0</td>\n      <td>0.1</td>\n    </tr>\n    <tr>\n      <th>399</th>\n      <td>400</td>\n      <td>310.0</td>\n      <td>0.6</td>\n    </tr>\n  </tbody>\n</table>"]]}, "hi-preparer#0": {"out": [["v", "(32, 6)"]]}, "hi-linkage#0": {"out": [["v", "(31, 4)"]]}, "hi-linkage#1": {"out": [["o", "array([[ 7.  , 10.  ,  0.09,  2.  ],\n       [ 8.  , 32.  ,  0.11,  3.  ],\n       [ 0.  ,  2.  ,  0.15,  2.  ]])"], ["i", "La tomate (n°7) et la laitue (n°10) fusionnent à 0,09 ; puis la courgette (n°8) rejoint le groupe n°32, le leur."]]}, "hi-agglo#0": {"out": [["o", "groupe\n1    16\n2     8\n0     6\n3     2\nName: count, dtype: int64"]]}, "hi-agglo#1": {"out": [["o", "0 ['baguette', 'lentilles cuites', 'pois chiches cuits', 'amandes', 'noix', 'chocolat noir']\n1 ['pomme', 'banane', 'orange', 'fraise', 'raisin', 'kiwi', 'carotte', 'tomate', 'courgette', …]\n2 ['poulet', 'steak', 'saumon', 'thon', 'œuf', 'jambon', 'emmental', 'camembert']\n3 ['beurre', \"huile d'olive\"]"], ["i", "La liste du groupe 1 (16 aliments) est coupée à l'affichage. Ce sont bien les 4 couleurs du dendrogramme coupé à 7."]]}, "hi-portrait#0": {"out": [["t", "<table class=\"dataframe dfr\">\n  <thead>\n    <tr>\n      <th></th>\n      <th>energie_kcal</th>\n      <th>proteines_g</th>\n      <th>glucides_g</th>\n      <th>lipides_g</th>\n      <th>fibres_g</th>\n    </tr>\n    <tr>\n      <th>groupe</th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>388.2</td>\n      <td>11.3</td>\n      <td>33.3</td>\n      <td>25.0</td>\n      <td>7.4</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>56.7</td>\n      <td>1.8</td>\n      <td>12.4</td>\n      <td>0.5</td>\n      <td>1.8</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>215.4</td>\n      <td>23.5</td>\n      <td>0.4</td>\n      <td>12.8</td>\n      <td>0.0</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>800.5</td>\n      <td>0.4</td>\n      <td>0.0</td>\n      <td>90.5</td>\n      <td>0.0</td>\n    </tr>\n  </tbody>\n</table>"]]}, "hi-limites-liste#0": {"out": [["e", "AttributeError: 'AgglomerativeClustering' object has no attribute 'predict'"], ["i", "Pour ranger un nouvel aliment, il faut l'ajouter au tableau et reconstruire tout l'arbre : les fusions, et les numéros des groupes, peuvent changer."]]}, "acp-pca#0": {"out": [["v", "(300, 2)"]]}, "acp-pca#1": {"out": [["o", "array([[ 2.51, -0.57],\n       [ 0.24, -2.17],\n       [ 2.58, -2.13],\n       [ 2.13,  0.07],\n       [-2.27, -0.23]])"]]}, "acp-carte#0": {"out": [["t", "<table class=\"dataframe dfr\">\n  <thead>\n    <tr>\n      <th></th>\n      <th>PC1</th>\n      <th>PC2</th>\n      <th>type</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>2.51</td>\n      <td>-0.57</td>\n      <td>maison</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>0.24</td>\n      <td>-2.17</td>\n      <td>appartement</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>2.58</td>\n      <td>-2.13</td>\n      <td>maison</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>2.13</td>\n      <td>0.07</td>\n      <td>maison</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>-2.27</td>\n      <td>-0.23</td>\n      <td>appartement</td>\n    </tr>\n  </tbody>\n</table>"]]}, "acp-variance#0": {"out": [["o", "array([0.55642547, 0.23677449])"]]}, "acp-variance#1": {"out": [["o", "0.7931999615158662"], ["i", "79 % de l'information des huit colonnes, gardée dans deux."]]}, "acp-combien#0": {"out": [["o", "array([0.556, 0.237, 0.169, 0.011, 0.01 , 0.008, 0.006, 0.003])"]]}, "acp-combien#1": {"out": [["o", "array([0.556, 0.793, 0.962, 0.972, 0.983, 0.991, 0.997, 1.   ])"], ["i", "La valeur de `cumul`, sous la courbe : 96 % à trois colonnes, puis presque plus rien."]]}, "acp-poids#2": {"out": [["o", "annee_construction   -0.70\ndistance_centre_km   -0.10\ntemps_trajet_min     -0.09\nnb_chambres          -0.01\nnb_pieces             0.00\nsurface_m2            0.01\nnb_commerces_500m     0.08\nconso_energie_kwh     0.70\nName: PC2, dtype: float64"], ["i", "Les colonnes qui comptent se retrouvent aux deux bouts du classement."]]}};
+/*/OUT*/
+const SNIPS = [];
+const ICON_RUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+function result(key){
+  const r = OUT[key]; if (!r) return "";
+  let h = '<p class="rt">Résultat</p>';
+  if (r.ctx) h += '<div class="ctx"><span class="tag">Avec</span><pre>' + hl(r.ctx) + "</pre></div>";
+  r.out.forEach((o) => {
+    if (o[0] === "o" || o[0] === "v") h += "<pre>" + esc(o[1]) + "</pre>";
+    else if (o[0] === "t") h += '<div class="tw">' + o[1] + "</div>";
+    else if (o[0] === "img") h += '<img src="' + o[1] + '" alt="' + esc(o[2] || "Graphique du résultat") + '">';
+    else if (o[0] === "e") h += '<pre class="err">' + esc(o[1]) + "</pre>";
+    else if (o[0] === "a") h += '<div class="alt"><span class="tag">Puis</span><pre>' + hl(o[1]) + "</pre></div>";
+    else if (o[0] === "i") h += '<p class="info">' + fmt(o[1]) + "</p>";
+    else if (o[0] === "l") h += '<div class="lire"><span>Comment lire ce résultat</span><ul>' + o[1].split("\n").map((x) => "<li>" + fmt(x) + "</li>").join("") + "</ul></div>";
+  });
+  return h;
+}
+let nRes = 0;
+function snip([lab, code], key){
+  SNIPS.push(code);
+  const id = "r" + (nRes++), has = !!OUT[key];
+  return '<div class="snip"><p class="lab">' + fmt(lab) + '</p><div class="cl"' + (has ? ' data-r="' + id + '"' : "") + '><pre><code>' + hl(code) + "</code></pre>"
+    + (has ? '<button class="run" type="button" aria-expanded="false" aria-controls="' + id + '" title="Voir le résultat" aria-label="Voir le résultat : ' + esc(lab) + '">' + ICON_RUN + "</button>" : "")
+    + '<button class="cp" type="button" data-i="' + (SNIPS.length - 1) + '" title="Copier" aria-label="Copier : ' + esc(lab) + '">' + ICON_COPY + "<span>Copié</span></button></div>"
+    + (has ? '<div class="res" id="' + id + '" hidden>' + result(key) + "</div>" : "") + "</div>";
+}
+function venn(kind){
+  const L = '<circle cx="17" cy="14" r="11"', R = '<circle cx="31" cy="14" r="11"', f = ' fill="var(--teal)" fill-opacity=".45"', o = ' fill="none" stroke="var(--teal)" stroke-width="1.6"/>';
+  const fill = kind === "left" ? L + f + "/>" : kind === "right" ? R + f + "/>" : kind === "inner" ? R + f + ' clip-path="url(#cpL)"/>' : L + f + "/>" + R + f + "/>";
+  return '<svg width="48" height="28" viewBox="0 0 48 28" aria-label="' + kind + '">' + fill + L + o + R + o + "</svg>";
+}
+const cell = (v) => v.startsWith("@venn:") ? venn(v.slice(6)) : fmt(v);
+const table = (rows) => '<div class="tbl"><table><thead><tr>' + rows[0].map((h) => "<th>" + fmt(h) + "</th>").join("") + "</tr></thead><tbody>"
+  + rows.slice(1).map((r) => "<tr>" + r.map((v, j) => '<td data-l="' + esc(rows[0][j].replace(/`/g, "")) + '">' + cell(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+
+/* Schémas du mémo : SVG en ligne, couleurs du thème (clair / sombre). */
+const SV = (vb, body, cap, cls) => '<figure class="mfw' + (cls ? " " + cls : "") + '"><svg class="mf" viewBox="' + vb + '" role="img" aria-label="' + cap.replace(/<[^>]+>/g, "").replace(/"/g, "") + '">' + body + '</svg><figcaption class="figcap">' + cap + "</figcaption></figure>";
+const TX = (x, y, s, cls, anc) => '<text x="' + x + '" y="' + y + '"' + (cls ? ' class="' + cls + '"' : "") + (anc ? ' text-anchor="' + anc + '"' : "") + ">" + s + "</text>";
+const BOX = (x, y, w, h, cls, r) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 10 : r) + '" class="' + cls + '"/>';
+const AR = (x1, y1, x2, y2, cls) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + (cls || "ar") + '" marker-end="url(#mfa)"/>';
+const DEFS = '<defs><marker id="mfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>';
+const DOT = (x, y, cls, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 6) + '" class="' + cls + '"/>';
+const SQ = (x, y, cls) => '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="12" rx="2" class="' + cls + '"/>';
+const TRI = (x, y, cls) => '<path d="M' + x + " " + (y - 7) + "L" + (x + 7) + " " + (y + 6) + "L" + (x - 7) + " " + (y + 6) + 'z" class="' + cls + '"/>';
+
+const FIGS = {
+  /* DBSCAN : point central, point de bordure, bruit */
+  dbroles: () => {
+    let h = DEFS;
+    const pts = [[100, 100], [118, 124], [130, 96], [142, 120], [124, 148], [150, 146], [160, 100], [176, 138]];
+    pts.forEach(([x, y]) => { h += DOT(x, y, "fb", 6); });
+    h += '<circle cx="172" cy="118" r="54" class="nf sb dash"/>';
+    h += DOT(172, 118, "fb", 8) + '<circle cx="172" cy="118" r="13" class="nf sb w2"/>';
+    h += AR(172, 118, 160, 66, "ar sb") + TX(150, 60, "eps", "xs b", "end");
+    h += '<circle cx="224" cy="128" r="7" class="nf sb w2"/>';
+    h += '<circle cx="224" cy="128" r="54" class="nf sm dash2"/>';
+    h += '<path d="M538 104 l14 14 M552 104 l-14 14" class="nf sp w3"/>';
+    h += '<circle cx="545" cy="111" r="46" class="nf sm dash2"/>';
+    h += TX(140, 210, "point central", "xs b", "middle") + TX(140, 226, "au moins min_samples points", "xs m", "middle") + TX(140, 240, "dans son cercle", "xs m", "middle");
+    h += TX(330, 112, "point de bordure", "xs b") + TX(330, 128, "trop peu de voisins,", "xs m") + TX(330, 142, "mais dans le cercle", "xs m") + TX(330, 156, "d'un point central", "xs m");
+    h += AR(324, 124, 236, 128, "ar");
+    h += TX(545, 182, "bruit", "xs b", "middle") + TX(545, 198, "personne autour", "xs m", "middle") + TX(545, 212, "étiquette -1", "xs m", "middle");
+    return SV("0 0 600 250", h, "Avec min_samples = 5 : le point central a au moins 5 points dans son cercle de rayon eps ; le point de bordure n'en a que 3 dans le sien, mais il est dans le cercle d'un point central, donc dans le groupe ; le point isolé est du bruit.");
+  },
+
+  /* Six points fusionnés deux par deux, et leur dendrogramme */
+  dendro: () => {
+    let h = DEFS;
+    const P = {A: [70, 160], B: [104, 182], C: [196, 70], D: [214, 82], E: [238, 52], F: [40, 60]};
+    h += '<rect x="20" y="30" width="240" height="176" rx="10" class="card0"/>';
+    h += '<ellipse cx="205" cy="76" rx="22" ry="16" class="nf sv dash2"/>';
+    h += '<ellipse cx="216" cy="68" rx="40" ry="30" class="nf sv dash2"/>';
+    h += '<ellipse cx="87" cy="171" rx="30" ry="20" class="nf so dash2"/>';
+    Object.entries(P).forEach(([k, [x, y]]) => { h += DOT(x, y, "fv", 6) + TX(x + 10, y - 8, k, "xs b"); });
+    h += TX(140, 224, "les six points", "xs m", "middle");
+    const X0 = 330, base = 200, sc = 20;
+    const L = {E: X0, C: X0 + 40, D: X0 + 80, A: X0 + 140, B: X0 + 180, F: X0 + 220};
+    const Y = (v) => base - v * sc;
+    const br = (x1, h1, x2, h2, hh, cls) => '<path d="M' + x1 + " " + Y(h1) + " V" + Y(hh) + " H" + x2 + " V" + Y(h2) + '" class="nf ' + cls + ' w2"/>';
+    h += '<path d="M' + (X0 - 24) + " " + Y(0) + " H" + (X0 + 236) + '" class="nf sm"/>';
+    h += br(L.C, 0, L.D, 0, 0.85, "sv");
+    h += br(L.A, 0, L.B, 0, 1.1, "so");
+    const cd = (L.C + L.D) / 2, ab = (L.A + L.B) / 2;
+    h += br(L.E, 0, cd, 0.85, 1.6, "sv");
+    h += br(ab, 1.1, L.F, 0, 3.6, "so");
+    const cde = (L.E + cd) / 2, abf = (ab + L.F) / 2;
+    h += br(cde, 1.6, abf, 3.6, 7.7, "sk");
+    Object.entries(L).forEach(([k, x]) => { h += TX(x, base + 18, k, "xs b", "middle"); });
+    h += TX(cd + 6, Y(0.85) - 6, "0,85", "xs m") + TX(cde - 30, Y(1.6) - 6, "1,6", "xs m") + TX((cde + abf) / 2, Y(7.7) - 8, "7,7 : la dernière fusion", "xs m", "middle");
+    h += '<path d="M' + cde + " " + Y(1.6) + " V" + Y(7.7) + '" class="nf sv" stroke-width="9" opacity=".25"/>';
+    h += TX(cde + 12, Y(5.6), "longue branche :", "xs acc") + TX(cde + 12, Y(5.6) + 15, "CDE bien séparé", "xs acc");
+    return SV("0 0 600 232", h, "À gauche, les six points : C et D fusionnent d'abord, puis A et B, puis E rejoint C et D, puis F rejoint A et B, puis tout le monde. À droite, le dendrogramme : la hauteur de chaque pont est la distance au moment de la fusion.");
+  },
+
+  /* L'ACP : huit anciennes colonnes, deux nouvelles */
+  acp: () => {
+    let h = DEFS;
+    const cols = ["surface_m2", "nb_pieces", "nb_chambres", "distance_centre_km", "temps_trajet_min", "nb_commerces_500m", "annee_construction", "conso_energie_kwh"];
+    cols.forEach((c, i) => {
+      const y = 18 + i * 28;
+      h += BOX(20, y, 176, 22, "card0", 6) + TX(30, y + 15, c, "mono");
+      const toPC1 = i < 6, inv = i === 5 || i === 6;
+      const ty = toPC1 ? 92 : 198;
+      h += '<line x1="196" y1="' + (y + 11) + '" x2="350" y2="' + ty + '" class="' + (inv ? "dash2" : "ar") + (toPC1 ? " sv" : " sp") + '" marker-end="url(#mfa)"/>';
+    });
+    h += BOX(356, 60, 220, 64, "fv o2", 10) + TX(370, 84, "PC1", "b") + TX(420, 84, "garde 56 %", "xs b acc") + TX(370, 104, "petit et en ville, ou", "xs") + TX(370, 118, "grand et loin du centre", "xs");
+    h += BOX(356, 168, 220, 64, "fp o2", 10) + TX(370, 192, "PC2", "b") + TX(420, 192, "garde 24 %", "xs b") + TX(370, 212, "récent et économe, ou", "xs") + TX(370, 226, "ancien et énergivore", "xs");
+    h += TX(20, 254, "pointillés : la colonne compte à l'envers", "xs m");
+    return SV("0 0 600 262", h, "Les six premières colonnes fusionnent dans PC1, les deux dernières dans PC2. Ensemble, les deux nouvelles colonnes gardent 79 % de l'information des huit.", "wide");
+  },
+};
+
+
+/* ---------------- Rendu ---------------- */
+const main = document.getElementById("main"), tocEl = document.getElementById("toc");
+document.getElementById("goldsnips").innerHTML = GOLD.map((p, i) => snip(p, "gold#" + i)).join("");
+let html = "", toc = "";
+const ALL = [];
+GROUPS.forEach((G, gi) => {
+  const gc = "--gc:var(--" + G.col + ")";
+  const isSteps = G.sections.some((s) => s.step);
+  const pdf = "pdf/memo-ml-plus-" + (gi + 1) + "-" + norm(G.g).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
+  (window.PDFP = window.PDFP || []).push([G.g, pdf, G.col]);
+  html += '<p class="grp" data-g="' + gi + '" style="' + gc + '">' + esc(G.g) + "</p>";
+  toc += '<div class="tg" style="' + gc + '"><h4>' + esc(G.g) + "</h4>" + (G.note ? '<p class="gnote">' + esc(G.note) + "</p>" : "") + '<ol class="' + (isSteps ? "steps" : "") + '">';
+  G.sections.forEach((s) => {
+    s.g = gi;
+    const badge = s.step ? "<b>" + s.step + "</b>" : icon(s.ic, 20);
+    html += '<section class="sec" id="' + s.id + '" style="' + gc + '"><div class="sh"><span class="ic">' + badge + "</span><h2>" + esc(s.t) + "</h2>" + "" + "</div>";
+    s.cards.forEach((cd) => {
+      cd.hay = norm([cd.t, cd.k, cd.lead || "", cd.ana || "", cd.but || "", (cd.s || []).map((x) => x.join(" ")).join(" "), cd.why || "", cd.tip || "", cd.trap || "", (cd.qa || []).map((x) => x.join(" ")).join(" "), (cd.tab || []).map((x) => x.join(" ")).join(" "), s.t].join(" "));
+      html += '<article class="card' + (cd.u ? " learn" : "") + '" id="' + cd.id + '">' + (cd.u ? '<span class="lrn">' + icon("book", 14) + "Comprendre</span>" : "") + '<h3><a href="#' + cd.id + '">' + esc(cd.t) + "</a>" + (cd.comp ? '<span class="comp">Complément</span>' : "") + "</h3>"
+        + (cd.lead ? '<p class="lead">' + fmt(cd.lead) + "</p>" : "")
+        + (cd.ana ? '<div class="ana"><span>L’image</span>' + fmt(cd.ana) + "</div>" : "")
+        + (cd.fig ? FIGS[cd.fig]() : "")
+        + (cd.u && cd.tab ? table(cd.tab) : "")
+        + (cd.but ? '<div class="but"><span>' + icon("target", 14) + "Ce qu’on cherche</span>" + fmt(cd.but) + "</div>" : "")
+        + (cd.dep ? '<details class="dep"><summary>' + icon("rocket", 14) + "<b>Point de départ</b> · " + fmt(cd.dep.lab) + "</summary>" + snip(["Le code à lancer avant cette fiche", cd.dep.code], cd.id + "#dep") + "</details>" : "")
+        + (cd.s || []).map((p, i) => snip(p, cd.id + "#" + i)).join("")
+        + (!cd.u && cd.tab ? table(cd.tab) : "")
+        + (cd.qa ? '<div class="qa">' + cd.qa.map((p, i) => '<details><summary><b>' + (i + 1) + ".</b> " + fmt(p[0]) + "</summary><div>" + fmt(p[1]) + "</div></details>").join("") + "</div>" : "")
+        + ((cd.why || cd.tip || cd.trap) ? '<div class="notes">'
+          + (cd.tip ? '<div class="note tip">' + ICON_TIP + "<div><strong>Astuce.</strong> " + fmt(cd.tip) + "</div></div>" : "")
+          + (cd.trap ? '<div class="note trap">' + ICON_TRAP + "<div><strong>Piège.</strong> " + fmt(cd.trap) + "</div></div>" : "")
+          + (cd.why ? '<details class="why"' + (cd.u ? " open" : "") + '><summary>Pourquoi ?</summary><div>' + fmt(cd.why) + "</div></details>" : "")
+          + "</div>" : "")
+        + "</article>";
+    });
+    html += "</section>";
+    toc += '<li data-s="' + s.id + '"><a href="#' + s.id + '"><span class="ic">' + (s.step ? s.step : icon(s.ic, 15)) + "</span><span>" + esc(s.t) + "</span></a></li>";
+    ALL.push(s);
+  });
+  toc += "</ol></div>";
+});
+main.insertAdjacentHTML("beforeend", html);
+tocEl.innerHTML = toc;
+
+/* ---------------- Copier ---------------- */
+function fallbackCopy(txt){
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); return ok;
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".cp"); if (!b) return;
+  const txt = SNIPS[+b.dataset.i];
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (err) { ok = fallbackCopy(txt); }
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+  b.innerHTML = ICON_OK + "<span>Copié</span>"; b.classList.add("ok");
+  setTimeout(() => { b.innerHTML = ICON_COPY + "<span>Copié</span>"; b.classList.remove("ok"); }, 1400);
+});
+
+/* ---------------- Menu PDF ---------------- */
+const pdfm = document.querySelector(".pdfm");
+document.addEventListener("click", (e) => { if (pdfm.open && !pdfm.contains(e.target)) pdfm.open = false; });
+pdfm.addEventListener("click", (e) => { if (e.target.closest("a")) pdfm.open = false; });
+
+/* ---------------- Résultats : un clic sur le code ---------------- */
+function toggleRes(cl, on){
+  const res = document.getElementById(cl.dataset.r), b = cl.querySelector(".run");
+  if (on === undefined) on = res.hidden;
+  res.hidden = !on; b.setAttribute("aria-expanded", on); cl.parentElement.classList.toggle("open", on);
+}
+document.addEventListener("click", (e) => {
+  const cl = e.target.closest(".cl[data-r]"); if (!cl || e.target.closest(".cp")) return;
+  if (!e.target.closest(".run") && String(getSelection()).trim()) return;
+  toggleRes(cl);
+});
+const resBtn = document.getElementById("resall");
+resBtn.addEventListener("click", () => {
+  const on = resBtn.getAttribute("aria-pressed") !== "true";
+  resBtn.setAttribute("aria-pressed", on);
+  document.querySelectorAll(".cl[data-r]").forEach((cl) => toggleRes(cl, on));
+});
+
+/* ---------------- Surligner les mots cherchés (comme Ctrl + F) ---------------- */
+const fold1 = (ch) => ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function clearMarks(){
+  document.querySelectorAll("mark.hl").forEach((m) => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+  document.querySelectorAll("details.why[data-auto]").forEach((d) => { d.open = false; d.removeAttribute("data-auto"); });
+}
+function markIn(root, words){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: (n) => n.parentElement.closest("button, .res[hidden], .comp") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  let found = 0;
+  nodes.forEach((node) => {
+    const t = node.nodeValue; let f = ""; const map = [];
+    for (let i = 0; i < t.length; i++) { const c = fold1(t[i]); for (let k = 0; k < c.length; k++) { f += c[k]; map.push(i); } }
+    let r = [];
+    words.forEach((w) => { let i = f.indexOf(w); while (i !== -1) { r.push([map[i], map[i + w.length - 1] + 1]); i = f.indexOf(w, i + w.length); } });
+    if (!r.length) return;
+    r.sort((a, b) => a[0] - b[0]);
+    const merged = [r[0]]; r.slice(1).forEach((x) => { const l = merged[merged.length - 1]; if (x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else merged.push(x); });
+    const frag = document.createDocumentFragment(); let last = 0;
+    merged.forEach(([a, b]) => { frag.append(t.slice(last, a)); const m = document.createElement("mark"); m.className = "hl"; m.textContent = t.slice(a, b); frag.append(m); last = b; });
+    frag.append(t.slice(last)); node.replaceWith(frag); found += merged.length;
+  });
+  return found;
+}
+function highlight(words){
+  clearMarks();
+  words = words.filter((w) => w.length >= 2);
+  if (!words.length) return;
+  document.querySelectorAll(".card:not(.hide)").forEach((cd) => {
+    markIn(cd, words);
+    cd.querySelectorAll("details.why:not([open])").forEach((d) => { if (d.querySelector("mark.hl")) { d.open = true; d.setAttribute("data-auto", ""); } });
+  });
+}
+
+/* ---------------- Recherche ---------------- */
+const q = document.getElementById("q"), emptyEl = document.getElementById("empty");
+const gold = document.querySelector(".gold");
+function search(){
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  let shown = 0; const gCount = {};
+  ALL.forEach((s) => {
+    let inSec = 0;
+    s.cards.forEach((cd) => {
+      const ok = words.every((w) => cd.hay.includes(w));
+      document.getElementById(cd.id).classList.toggle("hide", !ok);
+      if (ok) inSec++;
+    });
+    document.getElementById(s.id).classList.toggle("hide", !inSec);
+    tocEl.querySelector('li[data-s="' + s.id + '"]').classList.toggle("hide", !inSec);
+    gCount[s.g] = (gCount[s.g] || 0) + inSec;
+    shown += inSec;
+  });
+  document.querySelectorAll(".grp").forEach((el) => el.classList.toggle("hide", !gCount[el.dataset.g]));
+  gold.style.display = words.length ? "none" : "";
+  emptyEl.classList.toggle("show", shown === 0);
+  highlight(words);
+}
+let wasSearching = false;
+q.addEventListener("input", () => {
+  search();
+  const s = q.value.trim() !== "";
+  if (s && !wasSearching) window.scrollTo({top: document.querySelector(".bar").offsetTop});
+  wasSearching = s;
+});
+q.addEventListener("keydown", (e) => { if (e.key === "Escape") { q.value = ""; search(); wasSearching = false; } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === "Escape") document.body.classList.remove("tocopen");
+});
+
+/* ---------------- Tous les pourquoi ---------------- */
+const whyBtn = document.getElementById("whyall");
+whyBtn.addEventListener("click", () => {
+  const on = whyBtn.getAttribute("aria-pressed") !== "true";
+  whyBtn.setAttribute("aria-pressed", on);
+  document.querySelectorAll("details.why").forEach((d) => { d.open = on; });
+});
+
+/* ---------------- Sommaire : tiroir sur téléphone, section active ---------------- */
+document.getElementById("menu").addEventListener("click", () => document.body.classList.add("tocopen"));
+document.getElementById("scrim").addEventListener("click", () => document.body.classList.remove("tocopen"));
+tocEl.addEventListener("click", (e) => { if (e.target.closest("a")) document.body.classList.remove("tocopen"); });
+const secObserver = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) tocEl.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, {rootMargin: "-90px 0px -65% 0px"});
+document.querySelectorAll("section.sec").forEach((s) => secObserver.observe(s));
+
+/* ---------------- Thème ---------------- */
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+try { const t = localStorage.getItem("memo-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+themeBtn.addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("memo-theme", root.dataset.theme); } catch (e) {}
+});
+
+/* ---------------- PDF dans la version Claude ----------------
+   Sur GitHub Pages, les liens « download » marchent tout seuls.
+   Dans la version Claude, la page passe par la fenêtre de confirmation de téléchargement. */
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then((dl) => {
+    if (!dl) return;
+    document.addEventListener("click", async (e) => {
+      const a = e.target.closest("a[download]"); if (!a) return;
+      e.preventDefault();
+      try {
+        const blob = await (await fetch(a.href)).blob();
+        await dl.save({filename: a.getAttribute("href").split("/").pop(), data: blob});
+      } catch (err) { /* refusé ou indisponible : rien à faire */ }
+    });
+  }).catch(() => {});
+}
+/*UXJS*/
+(function(){
+/* ---------- Favoris (communs à tous les mémos) ---------- */
+const KEY = "memos-favoris";
+let mem = {};
+function loadF(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return mem; } }
+function saveF(f){ mem = f; try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) {} }
+const memoA = document.querySelector('.pdfm a[href*="pdf/memo-"]');
+const MEMO = memoA ? (memoA.getAttribute("href").match(/memo-([a-z-]+?)(?=-court|-\d|\.pdf|-$|$)/) || [0, "memo"])[1] : "memo";
+const PAGE = {python: "python.html", pandas: "pandas-nettoyage.html", git: "git.html", ml: "ml.html", sql: "sql.html", cloud: "cloud.html", projet: "projet.html", culture: "culture.html", powerbi: "powerbi.html", graphiques: "graphiques.html", datastudio: "datastudio.html", collecte: "collecte.html", streamlit: "streamlit.html", tableur: "tableur.html", "regex-fastapi": "regex-fastapi.html", "ml-plus": "ml-plus.html", oral: "oral.html"}[MEMO] || location.pathname.split("/").pop();
+const TITLE = document.querySelector(".top h1") ? document.querySelector(".top h1").textContent.trim() : document.title;
+const STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+const k = (id) => PAGE + "#" + id;
+const secOf = {};
+ALL.forEach((s) => s.cards.forEach((cd) => { secOf[cd.id] = s; }));
+document.querySelectorAll(".card").forEach((cd) => {
+  const h = cd.querySelector("h3"); if (!h || h.querySelector(".fav")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "fav"; b.innerHTML = STAR;
+  h.appendChild(b);
+});
+document.querySelectorAll(".comp").forEach((c) => { c.title = "Ne vient pas de mes cours : ajout utile"; });
+let favMode = false, favSel = "f";
+function paint(){
+  const f = loadF(); let n = 0;
+  document.querySelectorAll(".card").forEach((cd) => {
+    const on = !!f[k(cd.id)]; if (on) n++;
+    const b = cd.querySelector(".fav"); if (!b) return;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    b.title = on ? "Retirer des favoris" : "Ajouter aux favoris";
+  });
+  const fc = document.getElementById("favcount"); if (fc) fc.textContent = n || "";
+  return f;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".fav"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const cd = b.closest(".card"), f = loadF(), key = k(cd.id);
+  if (f[key]) delete f[key];
+  else { const s = secOf[cd.id]; f[key] = {page: PAGE, memo: TITLE, id: cd.id, t: cd.querySelector("h3 a").textContent, sec: s ? s.t : "", at: Date.now()}; }
+  saveF(f); paint();
+  b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 180);
+  if (favMode) search();
+}, true);
+
+/* ---------- Filtre « Favoris » branché sur la recherche ---------- */
+const emptyP = document.getElementById("empty"), emptyTxt = emptyP ? emptyP.innerHTML : "";
+const baseSearch = search;
+search = function(){
+  baseSearch();
+  if (favMode) {
+    const f = loadF(), EM = loadE(), gCount = {}; let shown = 0;
+    ALL.forEach((s) => {
+      let inSec = 0;
+      s.cards.forEach((cd) => {
+        const el = document.getElementById(cd.id);
+        if (favSel === "f" ? !f[k(cd.id)] : (EM[k(cd.id)] !== favSel)) el.classList.add("hide");
+        if (!el.classList.contains("hide")) inSec++;
+      });
+      document.getElementById(s.id).classList.toggle("hide", !inSec);
+      const li = tocEl.querySelector('li[data-s="' + s.id + '"]'); if (li) li.classList.toggle("hide", !inSec);
+      gCount[s.g] = (gCount[s.g] || 0) + inSec; shown += inSec;
+    });
+    document.querySelectorAll(".grp").forEach((el) => el.classList.toggle("hide", !gCount[el.dataset.g]));
+    gold.style.display = "none";
+    if (emptyP) {
+      emptyP.innerHTML = favSel !== "f" ? "Aucune fiche de cette couleur dans ce mémo" + (q.value.trim() ? " pour ta recherche." : " : clique sur le petit rond d'une fiche pour lui donner une couleur.") : Object.keys(f).some((x) => x.indexOf(PAGE + "#") === 0) ? "Aucun favori ne correspond à ta recherche." : "Pas encore de favori dans ce mémo : clique sur l'étoile en haut à droite d'une fiche.";
+      emptyP.classList.toggle("show", shown === 0);
+    }
+  } else if (emptyP) emptyP.innerHTML = emptyTxt;
+  applyPart();
+  layout();
+  if (typeof openG !== "undefined") { openG = null; if (typeof spy === "function") spy(); }
+  tocEl.querySelectorAll(".tg").forEach((g) => g.classList.toggle("empty", !g.querySelector("li[data-s]:not(.hide)")));
+  favBar();
+};
+const favBtn = document.getElementById("favall");
+/* Le bouton Favoris ouvre la page qui regroupe tout (★ et couleurs, tous mémos) */
+if (favBtn) {
+  const a = document.createElement("a");
+  a.id = favBtn.id; a.className = favBtn.className; a.innerHTML = favBtn.innerHTML;
+  a.href = "favoris.html?memo=" + PAGE; a.title = "Mes favoris ★ et mes fiches de couleur, tous mémos";
+  a.addEventListener("click", () => { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} });
+  favBtn.replaceWith(a);
+}
+
+/* ---------- Mode Favoris : bandeau avec le PDF de ce mémo ---------- */
+function favBar(){
+  let bar = document.getElementById("favbar");
+  if (!favMode) { if (bar) bar.remove(); return; }
+  const f = loadF(), n = Object.keys(f).filter((x) => x.indexOf(PAGE + "#") === 0).length;
+  if (!bar) { bar = document.createElement("div"); bar.id = "favbar"; bar.className = "favbar"; main.insertBefore(bar, main.firstChild); }
+  const EM = loadE(), nc = {v: 0, o: 0, r: 0}; Object.keys(EM).forEach((x) => { if (x.indexOf(PAGE + "#") === 0 && nc[EM[x]] !== undefined) nc[EM[x]]++; });
+  const NOMS = {f: ["fiche favorite", "fiches favorites"], r: ["fiche rouge", "fiches rouges"], o: ["fiche orange", "fiches orange"], v: ["fiche verte", "fiches vertes"]};
+  const cur = favSel === "f" ? n : nc[favSel];
+  bar.innerHTML = '<span class="fsel">' + ["f", "r", "o", "v"].map((x) => '<button type="button" data-fsel="' + x + '" class="' + x + (x === favSel ? " on" : "") + '"' + (x !== "f" && !nc[x] && x !== favSel ? " data-z" : "") + '>' + (x === "f" ? "★ " + n : "<i></i>" + nc[x]) + "</button>").join("") + "</span>"
+    + "<b>" + cur + " " + NOMS[favSel][cur > 1 ? 1 : 0] + "</b><span>dans ce mémo</span>" + (favSel === "f" && n ? '<a href="favoris.html?memo=' + PAGE + '" data-favpdf="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Ces favoris en PDF</a>' : "");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fsel]"); if (!b) return;
+  favSel = b.dataset.fsel; search();
+});
+function voirCouleur(c){
+  favSel = c; if (!favMode) { favMode = true; if (favBtn) favBtn.setAttribute("aria-pressed", true); }
+  search(); document.body.classList.remove("tocopen"); window.scrollTo({top: document.querySelector(".bar").offsetTop});
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-favpdf]")) { try { sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
+
+/* ---------- Fiches en colonnes sans trous ---------- */
+const mq = matchMedia("(min-width:1400px)");
+function layout(){
+  const two = mq.matches;
+  document.querySelectorAll("section.sec").forEach((sec) => {
+    if (!sec._cards) sec._cards = Array.from(sec.querySelectorAll(".card"));
+    const old = sec.querySelector(".mcols");
+    if (!two || sec._cards.length < 2) {
+      if (old) { sec._cards.forEach((c) => sec.appendChild(c)); old.remove(); }
+      return;
+    }
+    const box = document.createElement("div"); box.className = "mcols";
+    const cols = [document.createElement("div"), document.createElement("div")];
+    cols.forEach((c) => { c.className = "mcol"; box.appendChild(c); });
+    if (old) old.replaceWith(box); else sec.appendChild(box);
+    sec._cards.forEach((c) => {
+      const t = c.classList.contains("hide") ? cols[0] : (cols[1].offsetHeight < cols[0].offsetHeight ? cols[1] : cols[0]);
+      t.appendChild(c);
+    });
+  });
+}
+let rt; let lastW = innerWidth;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40 || mq.matches !== (lastW >= 1400)) { lastW = innerWidth; layout(); } }, 200); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+/* ---------- PDF : en bas du sommaire et en bas de page ---------- */
+const parts = window.PDFP || [];
+const whole = document.querySelector('.pdfm a[href$="-court.pdf"]') ? document.querySelector('.pdfm a[href$="-court.pdf"]').getAttribute("href").replace("-court.pdf", ".pdf") : null;
+const DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const row = (name, pdf, col, all) => '<div class="prow' + (all ? " all" : "") + '" style="--gc:var(--' + col + ')"><span class="pn">' + name + '</span><a href="' + pdf.replace(".pdf", "-court.pdf") + '" download title="Version courte">court</a><a href="' + pdf + '" download title="Version complète, avec les « Pourquoi ? »">complet</a></div>';
+const rows = (whole ? row("Tout le mémo", whole, "blue", true) : "") + parts.map((p) => row(esc(p[0]), p[1], p[2])).join("");
+if (rows && !tocEl.querySelector(".tpdf")) tocEl.insertAdjacentHTML("beforeend", '<details class="tpdf"><summary>' + DL + "Télécharger en PDF</summary><div class=\"tpb\">" + rows + "</div></details>");
+
+
+/* ---------- Voir aussi ---------- */
+const SEE = window.SEE || {};
+const MC = {"python.html": "var(--blue)", "pandas-nettoyage.html": "var(--teal)", "git.html": "var(--orange)", "ml.html": "#c0306a", "sql.html": "#2e7d32", "cloud.html": "#1a7fc1", "projet.html": "#b7791f", "culture.html": "#6d3fd0", "powerbi.html": "#9c7a00", "graphiques.html": "#0e7490", "datastudio.html": "#c5221f", "collecte.html": "#4338ca", "streamlit.html": "#a21caf", "tableur.html": "#15803d", "regex-fastapi.html": "#b45309", "ml-plus.html": "#be185d", "oral.html": "#0369a1"};
+const LINK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+Object.keys(SEE).forEach((id) => {
+  const cd = document.getElementById(id); if (!cd || cd.querySelector(".see")) return;
+  cd.insertAdjacentHTML("beforeend", '<div class="see"><span>' + LINK + "Voir aussi</span>" + SEE[id].map((l) => '<a href="' + (l[0] === PAGE ? "#" + l[1] : l[0]) + '" data-page="' + l[0] + '" data-go="' + l[1] + '" style="--mc:' + (MC[l[0]] || "var(--blue)") + '">' + (l[0] === PAGE ? "" : "<b>" + esc(l[3]) + "</b>") + esc(l[2]) + "</a>").join("") + "</div>");
+});
+function flashTo(el){
+  reveal(el);
+  const go = (how) => { const bar = document.querySelector(".bar"); window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 14), behavior: how}); };
+  requestAnimationFrame(() => { go("smooth"); setTimeout(() => go("instant"), 900); setTimeout(() => go("instant"), 1150); });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700);
+}
+window.flashTo = flashTo; window.showBack = (...a) => showBack(...a);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".see a"); if (!a) return;
+  if (a.dataset.page === PAGE) {
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.go);
+    if (el && el.classList.contains("hide")) { q.value = ""; if (favMode) favBtn.click(); else search(); }
+    if (el) flashTo(el);
+  } else { try { sessionStorage.setItem("memos-goto", a.dataset.go); } catch (x) {} }
+  const from = a.closest("article.card"), h = from && from.querySelector("h3");
+  if (from) { try { sessionStorage.setItem("memos-from", JSON.stringify({p: PAGE, id: from.id, t: h ? h.textContent.trim() : ""})); } catch (x) {} }
+  if (a.dataset.page === PAGE) showBack();
+});
+/* ---------- Retour à la fiche d'où l'on vient (après un « Voir aussi ») ---------- */
+function showBack(){
+  let o = null; try { o = JSON.parse(sessionStorage.getItem("memos-from") || "null"); } catch (x) {}
+  const old = document.getElementById("backcard"); if (old) old.remove();
+  if (!o || !o.id) return;
+  const t = o.t.length > 42 ? o.t.slice(0, 40) + "…" : o.t;
+  document.body.insertAdjacentHTML("beforeend", '<div class="backcard" id="backcard"><a href="' + (o.p === PAGE ? "#" + o.id : o.p) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Retour à « ' + esc(t) + ' »</span></a><button type="button" aria-label="Fermer" title="Fermer">✕</button></div>');
+  const bc = document.getElementById("backcard");
+  const clear = () => { try { sessionStorage.removeItem("memos-from"); } catch (x) {} bc.remove(); };
+  bc.querySelector("button").addEventListener("click", clear);
+  bc.querySelector("a").addEventListener("click", (e) => {
+    if (o.p === PAGE) { e.preventDefault(); const el = document.getElementById(o.id); clear(); if (el) flashTo(el); }
+    else { try { sessionStorage.setItem("memos-goto", o.id); sessionStorage.removeItem("memos-from"); } catch (x) {} }
+  });
+}
+showBack();
+
+/* ---------- Dernière fiche vue + bouton haut de page ---------- */
+const topBtn = document.createElement("button");
+topBtn.className = "totop"; topBtn.type = "button"; topBtn.title = "Haut de page"; topBtn.setAttribute("aria-label", "Revenir en haut de la page");
+topBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+topBtn.addEventListener("click", () => { pinned = null; window.scrollTo({top: 0, behavior: "instant"}); });
+document.body.appendChild(topBtn);
+let st = null;
+function saveLast(){
+  let best = null, bt = 1e9;
+  document.querySelectorAll(".card:not(.hide)").forEach((cd) => {
+    const r = cd.getBoundingClientRect();
+    if (r.bottom > 120 && r.top < innerHeight * 0.6 && r.top < bt) { bt = r.top; best = cd; }
+  });
+  if (!best) return;
+  const s = secOf[best.id];
+  try { localStorage.setItem("memos-derniere", JSON.stringify({page: PAGE, memo: TITLE, id: best.id, t: best.querySelector("h3 a").textContent, sec: s ? s.t : "", at: Date.now()})); } catch (x) {}
+}
+addEventListener("scroll", () => {
+  topBtn.classList.toggle("show", scrollY > 250);
+  clearTimeout(st); st = setTimeout(() => { if (scrollY > 300) saveLast(); }, 700);
+}, {passive: true});
+
+/* ---------- Pastille de suivi sur chaque fiche (vert / orange / rouge) ---------- */
+const EKEY = "memos-etat", LKEY = "memos-repere";
+const LAB = {v: "Vert", o: "Orange", r: "Rouge"};
+function loadE(){ try { return JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (x) { return {}; } }
+function saveE(o){ try { localStorage.setItem(EKEY, JSON.stringify(o)); } catch (x) {} }
+const ORDERIDS = ALL.flatMap((s) => s.cards.map((c) => c.id));
+function paintPas(){
+  const E = loadE();
+  document.querySelectorAll(".card .pas").forEach((b) => {
+    const v = E[k(b.closest(".card").id)];
+    if (v) b.dataset.e = v; else delete b.dataset.e;
+    b.title = v ? "Pastille " + LAB[v].toLowerCase() + " (cliquer pour changer)" : "Mettre une pastille de couleur";
+    const M = loadL()[PAGE]; if (M && M.id === b.closest(".card").id) { b.dataset.m = "1"; b.title += " · je me suis arrêté ici"; } else delete b.dataset.m;
+  });
+  regl();
+}
+document.querySelectorAll(".card").forEach((cd) => {
+  const h = cd.querySelector("h3"); if (!h || h.querySelector(".pas")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "pas"; b.innerHTML = "<i></i>"; b.setAttribute("aria-label", "Pastille de suivi");
+  const f = h.querySelector(".fav"); h.insertBefore(b, f);
+});
+function closePas(){ document.querySelectorAll(".pasm").forEach((m) => m.remove()); }
+document.addEventListener("click", (e) => {
+  const opt = e.target.closest(".pasm button");
+  if (opt) {
+    const cd = opt.closest(".card");
+    if (opt.classList.contains("mk")) {
+      const all = loadL(); if (all[PAGE] && all[PAGE].id === cd.id) delete all[PAGE];
+      else { const sec = ALL.find((x) => x.cards.some((c) => c.id === cd.id)); all[PAGE] = {id: cd.id, t: cd.querySelector("h3 a").textContent, sec: sec ? sec.t : "", at: Date.now()}; }
+      try { localStorage.setItem(LKEY, JSON.stringify(all)); } catch (x) {}
+      closePas(); paintPas(); return;
+    }
+    const E = loadE(), key = k(cd.id);
+    if (opt.dataset.v) E[key] = opt.dataset.v; else delete E[key];
+    saveE(E); closePas(); paintPas(); if (favMode) search(); return;
+  }
+  const b = e.target.closest(".pas");
+  if (b) {
+    const open = b.querySelector(".pasm"); closePas(); if (open) return;
+    const cur = loadE()[k(b.closest(".card").id)];
+    const m = document.createElement("div"); m.className = "pasm";
+    m.innerHTML = ["v", "o", "r"].map((v) => '<button type="button" class="' + v + (cur === v ? " on" : "") + '" data-v="' + v + '" title="' + LAB[v] + '" aria-label="' + LAB[v] + '"><i></i></button>').join("")
+      + (cur ? '<button type="button" class="x" data-v="" title="Retirer" aria-label="Retirer la pastille">✕</button>' : "")
+      + (function(){ const on = (loadL()[PAGE] || {}).id === b.closest(".card").id; return '<button type="button" class="mk' + (on ? " on" : "") + '" title="' + (on ? "Retirer le repère" : "Je m\'arrête ici") + '" aria-label="' + (on ? "Retirer le repère" : "Je m\'arrête ici") + '">⚑</button>'; })();
+    b.appendChild(m); e.stopPropagation(); return;
+  }
+  if (!e.target.closest(".pasm")) closePas();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePas(); });
+
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-coul]"); if (a) { try { sessionStorage.setItem("memos-favvue", a.dataset.coul); sessionStorage.setItem("memos-favpdf", PAGE); } catch (x) {} } });
+/* ---------- Réglette : où j'en suis dans ce mémo ---------- */
+function loadL(){ try { return JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch (x) { return {}; } }
+function regl(){
+  const toc = document.getElementById("toc"); if (!toc) return;
+  let box = document.getElementById("regl");
+  if (!box) { box = document.createElement("div"); box.id = "regl"; box.className = "regl"; toc.insertBefore(box, toc.firstChild); }
+  const L = loadL()[PAGE], E = loadE(), n = ORDERIDS.length;
+  const pos = L ? ORDERIDS.indexOf(L.id) : -1;
+  const pct = (i) => (n ? (i / n) * 100 : 0).toFixed(3) + "%", mid = (i) => (n ? ((i + 0.5) / n) * 100 : 0).toFixed(3) + "%", w = "calc(" + (n ? 100 / n : 0).toFixed(3) + "% + 0.5px)";
+  const cnt = {v: 0, o: 0, r: 0}, ticks = [];
+  ORDERIDS.forEach((id, i) => { const v = E[k(id)]; if (v) { cnt[v]++; ticks.push('<span class="rt ' + v + '" style="left:' + pct(i) + ';width:' + w + '"></span>'); } });
+  box.innerHTML = '<div class="rh"><b>Où j\'en suis</b><span>' + (pos >= 0 ? "fiche " + (pos + 1) + " / " + n : n + " fiches") + "</span></div>"
+    + '<div class="rbar" title="' + (pos >= 0 ? "Aller à mon repère" : "Pas de repère : clique sur le rond d\'une fiche, puis sur ⚑") + '">' + ticks.join("") + (pos >= 0 ? '<span class="rm" style="left:' + mid(pos) + '"></span>' : "") + "</div>"
+    + (pos >= 0 ? '<a class="rgo" href="#' + L.id + '" title="' + esc(L.t) + '">↳ ' + esc(L.t) + "</a>" : "")
+    + (cnt.v + cnt.o + cnt.r ? '<div class="rc">' + ["r", "o", "v"].filter((v) => cnt[v]).map((v) => '<a href="favoris.html?vue=' + v + '&memo=' + PAGE + '" data-coul="' + v + '" title="Voir mes fiches de cette couleur"><i class="' + v + '"></i>' + cnt[v] + "</a>").join("") + "</div>" : "");
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#regl .rbar, #regl .rgo")) return;
+  e.preventDefault();
+  const L = loadL()[PAGE], el = L && document.getElementById(L.id); if (!el) return;
+  if (el.classList.contains("hide")) { try { q.value = ""; search(); } catch (x) {} }
+  reveal(el); layout();
+  setTimeout(() => { el.scrollIntoView({block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 60);
+  document.body.classList.remove("tocopen");
+});
+addEventListener("storage", (e) => { if (e.key === EKEY || e.key === LKEY) paintPas(); });
+paintPas();
+
+/* ---------- Étiquette du langage sur chaque bloc de code ---------- */
+const SHELL = /^(git|pip|cd|python|py|ls|mkdir|uv|echo|rm|rmdir|grep|pwd|touch|cat|mv|cp|code|source|explorer|history|head|tail|find|clear|bash|deactivate|which|where|chmod|flake8|black|jupyter|Username:)(\s|$)/;
+function langOf(code){
+  const t = code.trimStart();
+  if (/^[!%]pip\b/.test(t)) return ["Notebook", "lnb"];
+  if (/^\.venv\\Scripts\\/.test(t)) return ["PowerShell", "lsh"];
+  if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
+  if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
+  if (/^<[a-z]/.test(t)) return ["HTML", "lfi"];
+  if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
+  if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
+  if (PAGE === "collecte.html") { if (/^</.test(t)) return ["HTML", "lfi"]; if (/^document\./.test(t)) return ["Console du navigateur", "lfi"]; if (/^User-agent/.test(t)) return ["robots.txt", "lfi"]; if (/^https?:/.test(t)) return ["Adresse à ouvrir", "lfi"]; if (/^\{/.test(t)) return ["data/restaurants.json", "lfi"]; }
+  if (PAGE === "streamlit.html" && /^streamlit\n/.test(t)) return ["requirements.txt", "lfi"];
+  if (PAGE === "streamlit.html" && /^(streamlit run|cd app)/.test(t)) return ["Terminal", "lsh"];
+  if (PAGE === "streamlit.html" && !SHELL.test(t) && !/[└├]/.test(t)) return ["app.py", "lpy"];
+  if (PAGE === "tableur.html") return /^=/.test(t) ? ["Formule", "lsq"] : ["Résultat", "lfi"];
+  if (PAGE === "oral.html") return /^1\. /.test(t) || /^UNE /.test(t) || !/^«/.test(t) ? ["À retenir", "lfi"] : ["À dire", "lnb"];
+  if (PAGE === "regex-fastapi.html") { if (/^(pip install|fastapi dev|uvicorn)/.test(t)) return ["Terminal", "lsh"]; if (/^https?:/.test(t)) return ["Adresse à ouvrir", "lfi"]; if (/@app\.|FastAPI\(|^produits = /.test(t)) return ["main.py", "lpy"]; }
+  if (PAGE === "datastudio.html") return /^\s*SELECT\b/.test(t) ? ["BigQuery (SQL)", "lsq"] : /^Exclure/.test(t) ? ["Filtre", "lfi"] : ["Formule Data Studio", "lfi"];
+  if (PAGE === "powerbi.html") return /\w\[[^\]]+\]|CALCULATE\(/.test(t) ? ["DAX", "lsq"] : ["Power Query", "lfi"];
+  if (PAGE === "culture.html" && !/^(df|import|sns)\b/.test(t)) return ["À retenir", "lfi"];
+  if (PAGE === "cloud.html") { if (/^(python -m venv|pip install|git status)/.test(t)) return ["Terminal de VS Code", "lsh"]; if (/^GOOGLE_APPLICATION_CREDENTIALS=/.test(t)) return [".env", "lfi"]; if (/^cle_bigquery\.json\n/.test(t)) return [".gitignore", "lfi"]; if (/^Produit,/.test(t)) return ["ventes.csv", "lfi"]; if (/^\{/.test(t)) return ["Politique IAM (JSON)", "lfi"]; if (/^(SELECT|CREATE|-- Au|SAFE\.)/.test(t)) return ["BigQuery (SQL)", "lsq"]; }
+  if (/^gcloud\s/.test(t) || (PAGE === "cloud.html" && SHELL.test(t))) return ["Cloud Shell", "lsh"];
+  if (/^-- models\//.test(t)) return ["dbt (SQL)", "lsq"];
+  if (/[└├]/.test(t)) return ["Schéma", "lfi"];
+  if (/^[\w.\[\]-]+@[\w.\[\]-]+\.com$/.test(t.trim())) return ["Identifiant", "lfi"];
+  if (SHELL.test(t)) return ["Git Bash", "lsh"];
+  if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|SHOW|USE|DESCRIBE|START|SET|TRUNCATE)\b/.test(t)) return ["SQL", "lsq"];
+  return ["Python", "lpy"];
+}
+document.querySelectorAll(".snip").forEach((sn) => {
+  const lab = sn.querySelector(".lab"), code = sn.querySelector("pre code");
+  if (!lab || !code || lab.querySelector(".lang")) return;
+  const [name, cls] = langOf(code.textContent);
+  lab.insertAdjacentHTML("beforeend", '<span class="lang ' + cls + '">' + name + "</span>");
+});
+
+/* ---------- Sommaire : parties repliables ---------- */
+const groupsT = Array.from(tocEl.querySelectorAll(".tg"));
+groupsT.forEach((g) => {
+  const h = g.querySelector("h4"), n = g.querySelectorAll("li[data-s]").length;
+  if (h && !h.querySelector(".tgn")) h.insertAdjacentHTML("beforeend", '<span class="tgn">' + n + "</span>");
+  if (h) h.addEventListener("click", () => { if (filtering()) g.classList.toggle("shut"); else toggleGroup(groupsT.indexOf(g)); });
+});
+if (!tocEl.querySelector(".tgall")) {
+  const UNF = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>';
+  const FLD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>';
+  tocEl.insertAdjacentHTML("afterbegin", '<div class="tgall"><button type="button" data-all="1" title="Ouvrir toutes les parties">' + UNF + 'Tout déplier</button><button type="button" data-all="0" title="Replier toutes les parties">' + FLD + 'Tout replier</button></div>');
+  tocEl.querySelector(".tgall").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-all]"); if (!b) return;
+    const on = b.dataset.all === "1";
+    if (filtering()) { groupsT.forEach((g) => g.classList.toggle("shut", !on)); return; }
+    openSet = on ? new Set(GROUPS.map((_, i) => i)) : new Set();
+    saveOpen(); applyPart(); layout(); spy();
+  });
+}
+var openG = null;
+function accordion(){ if (typeof syncToc === "function" && typeof openSet !== "undefined") syncToc(); }
+
+/* ---------- Sommaire : surligner la bonne section ---------- */
+if (typeof secObserver !== "undefined") secObserver.disconnect();
+const tocLinks = Array.from(tocEl.querySelectorAll("li[data-s] a"));
+let pinned = null, spyRaf = 0;
+function setActive(id){
+  accordion(id);
+  tocLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+  const a = tocLinks.find((x) => x.getAttribute("href") === "#" + id);
+  if (a && tocEl.scrollHeight > tocEl.clientHeight) {
+    const r = a.getBoundingClientRect(), t = tocEl.getBoundingClientRect();
+    if (r.top < t.top + 10 || r.bottom > t.bottom - 10) tocEl.scrollTop += r.top - t.top - t.height / 3;
+  }
+}
+function spy(){
+  spyRaf = 0;
+  if (pinned) { setActive(pinned); return; }
+  const off = document.querySelector(".bar").offsetHeight + 40;
+  let cur = null;
+  document.querySelectorAll("section.sec:not(.hide):not(.partoff)").forEach((s) => { if (s.getBoundingClientRect().top <= off) cur = s; });
+  if (!cur) cur = document.querySelector("section.sec:not(.hide):not(.partoff)");
+  if (cur) setActive(cur.id);
+}
+addEventListener("scroll", () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, {passive: true});
+tocEl.addEventListener("click", (e) => { const a = e.target.closest("li[data-s] a"); if (a) { pinned = a.getAttribute("href").slice(1); setActive(pinned); } });
+["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (ev === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return; pinned = null; }, {passive: true}));
+spy();
+
+/* ---------- Parties ouvertes dans le sommaire = parties affichées ---------- */
+var openSet = new Set([0]);
+const PKEY = "memos-parties-" + PAGE, NG = GROUPS.length;
+document.querySelectorAll("main section.sec").forEach((sec) => { const x = ALL.find((y) => y.id === sec.id); if (x) sec.dataset.g = x.g; });
+GROUPS.forEach((G, gi) => {
+  const secs = ALL.filter((x) => x.g === gi); if (!secs.length || document.getElementById("pnav" + gi)) return;
+  const btn = (to, cls, txt) => '<button type="button" class="' + cls + '" data-to="' + to + '" style="--gc:var(--' + GROUPS[to].col + ')"><small>' + (cls === "pv" ? "Partie précédente" : "Partie suivante") + "</small>" + txt + "</button>";
+  document.getElementById(secs[secs.length - 1].id).insertAdjacentHTML("afterend", '<nav class="pnav" id="pnav' + gi + '" data-g="' + gi + '">'
+    + (gi > 0 ? btn(gi - 1, "pv", "← " + esc(GROUPS[gi - 1].g)) : "<span></span>")
+    + '<span class="pc">Partie ' + (gi + 1) + " sur " + NG + "</span>"
+    + (gi < NG - 1 ? btn(gi + 1, "nx", esc(GROUPS[gi + 1].g) + " →") : "<span></span>") + "</nav>");
+});
+if (!document.getElementById("nopart")) main.insertAdjacentHTML("beforeend", '<p class="nopart" id="nopart">Toutes les parties sont repliées. Ouvre une partie dans le sommaire, à gauche, pour l\'afficher ici.</p>');
+main.addEventListener("click", (e) => { const b = e.target.closest(".pnav button[data-to]"); if (b) showGroup(+b.dataset.to); });
+function filtering(){ return !!q.value.trim() || favMode; }
+function saveOpen(){ try { localStorage.setItem(PKEY, JSON.stringify(Array.from(openSet))); } catch (x) {} }
+function syncToc(){
+  if (filtering()) { groupsT.forEach((g) => g.classList.remove("shut")); return; }
+  groupsT.forEach((g, i) => g.classList.toggle("shut", !openSet.has(i)));
+}
+function applyPart(){
+  const f = filtering();
+  main.querySelectorAll("[data-g]").forEach((el) => {
+    const g = +el.dataset.g;
+    el.classList.toggle("partoff", el.classList.contains("pnav") ? (f || openSet.size !== 1 || !openSet.has(g)) : (!f && !openSet.has(g)));
+  });
+  document.getElementById("nopart").classList.toggle("show", !f && openSet.size === 0);
+  if (!f) gold.style.display = openSet.has(0) ? "" : "none";
+  const firstG = f ? -1 : Math.min(...openSet);
+  main.querySelectorAll(".grp").forEach((el) => el.classList.toggle("gfirst", !f && !openSet.has(0) && +el.dataset.g === firstG));
+  syncToc();
+}
+function toggleGroup(i){
+  if (openSet.has(i)) openSet.delete(i); else openSet.add(i);
+  saveOpen(); applyPart(); layout(); spy();
+}
+function showGroup(g, noScroll){
+  openSet = new Set([Math.max(0, Math.min(NG - 1, g))]); saveOpen();
+  applyPart(); layout();
+  const first = ALL.find((x) => openSet.has(x.g));
+  if (first) { pinned = first.id; setActive(first.id); }
+  if (!noScroll) window.scrollTo({top: Math.max(0, main.getBoundingClientRect().top + scrollY - document.querySelector(".bar").offsetHeight - 14), behavior: "instant"});
+}
+function reveal(el){
+  const sec = el && el.closest("section.sec");
+  if (sec && sec.classList.contains("partoff")) { openSet.add(+sec.dataset.g); saveOpen(); applyPart(); layout(); }
+}
+try { const v = JSON.parse(localStorage.getItem(PKEY) || "null"); if (Array.isArray(v)) openSet = new Set(v.filter((x) => x >= 0 && x < NG)); } catch (x) {}
+applyPart(); spy();
+
+/* ---------- Thème : soleil en mode sombre, lune en mode clair ---------- */
+const SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>';
+const MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+function themeIcon(){ const d = isDark(); themeBtn.innerHTML = d ? SUN : MOON; themeBtn.title = d ? "Passer en mode clair" : "Passer en mode sombre"; themeBtn.setAttribute("aria-label", themeBtn.title); }
+themeBtn.addEventListener("click", themeIcon);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeIcon);
+themeIcon();
+
+/* ---------- Venu de la révision : retour à la question ---------- */
+let fromQuiz = false; try { fromQuiz = !!sessionStorage.getItem("memos-quiz"); } catch (x) {}
+if (fromQuiz && !document.getElementById("backquiz")) {
+  document.body.insertAdjacentHTML("beforeend", '<a class="backquiz" id="backquiz" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour à ma question</a>');
+  document.getElementById("backquiz").addEventListener("click", () => { try { sessionStorage.setItem("memos-retour-quiz", "1"); sessionStorage.removeItem("memos-quiz"); } catch (x) {} });
+}
+document.addEventListener("click", (e) => { if (e.target.closest(".tb.home")) { try { sessionStorage.removeItem("memos-quiz"); } catch (x) {} } });
+
+/* ---------- Arrivée depuis l'accueil (favoris, recherche, reprendre) ---------- */
+paint(); layout();
+let go = null; try { go = sessionStorage.getItem("memos-goto"); sessionStorage.removeItem("memos-goto"); } catch (e) {}
+const target = go || (location.hash ? location.hash.slice(1) : "");
+const el = target && document.getElementById(target);
+if (el) { reveal(el); layout(); }
+if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
+})();
+/*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
+}
+</script>
+<script>/*MLZOOM*/
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a.xref"); if (!a) return;
+  const el = document.getElementById(a.dataset.go); if (!el) return;
+  e.preventDefault();
+  if (el.classList.contains("hide") && typeof search === "function") { try { q.value = ""; search(); } catch (x) {} }
+  const from = a.closest("article.card"), h3 = from && from.querySelector("h3");
+  if (from) { try { sessionStorage.setItem("memos-from", JSON.stringify({p: (location.pathname.split("/").pop() || "index.html"), id: from.id, t: h3 ? h3.textContent.trim() : ""})); } catch (x) {} }
+  if (typeof flashTo === "function") flashTo(el); else el.scrollIntoView({block: "center"});
+  if (typeof showBack === "function") showBack();
+});
+document.addEventListener("click", (e) => {
+  const f = e.target.closest("figure.mfw"); if (!f || e.target.closest(".mfz")) return;
+  const z = document.createElement("div"); z.className = "mfz"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Schéma agrandi");
+  z.innerHTML = '<button class="x" type="button">Fermer ✕</button>' + '<p class="mfh">Fais glisser pour voir tout le schéma</p>' + f.querySelector("svg").outerHTML + '<p>' + f.querySelector("figcaption").innerHTML + "</p>";
+  const close = () => { z.remove(); document.removeEventListener("keydown", esc); };
+  const esc = (ev) => { if (ev.key === "Escape") close(); };
+  z.addEventListener("click", close); document.addEventListener("keydown", esc);
+  document.body.appendChild(z);
+});
+</script>
+<script>/*SON*/
+(function(){
+  const KEY = "memos-son", btn = document.getElementById("son"); if (!btn) return;
+  let on = false; try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  let ctx = null;
+  function audio(){ if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); } if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  function note(f, t0, dur, type, vol, f2){
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function burst(t0, freq, vol){
+    const a = audio(); if (!a) return;
+    const n = Math.floor(a.sampleRate * 0.01), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
+    src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start(a.currentTime + t0);
+  }
+  const S = {
+    bois: () => { note(1350, 0, 0.045, "sine", 0.16, 700); note(2700, 0, 0.02, "triangle", 0.04); },
+    bulle: () => note(380, 0, 0.06, "sine", 0.13, 1100),
+    clavier: () => { burst(0, 1900, 0.16); burst(0.028, 1300, 0.1); },
+    tick: () => {
+      const a = audio(); if (!a) return;
+      const n = Math.floor(a.sampleRate * 0.012), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = 1.2; g.gain.value = 0.18;
+      src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start();
+    },
+    ok: () => { note(1046.5, 0, 0.18, "triangle", 0.1); note(1318.5, 0.09, 0.3, "triangle", 0.1); },
+    ko: () => { note(392, 0, 0.2, "triangle", 0.1); note(311.1, 0.1, 0.32, "triangle", 0.1); },
+    act: () => note(880, 0, 0.1, "sine", 0.06),
+    favOn: () => { note(700, 0, 0.12, "sine", 0.11, 1400); note(1760, 0.08, 0.18, "sine", 0.05); },
+    favOff: () => note(520, 0, 0.16, "sine", 0.08, 300),
+    copy: () => { note(1500, 0, 0.05, "square", 0.025); note(2200, 0.045, 0.06, "square", 0.02); },
+    run: () => note(620, 0, 0.09, "triangle", 0.07, 880)
+  };
+  function joue(k){ if (on && S[k]) try { S[k](); } catch (e) {} }
+  function peint(){ btn.innerHTML = on ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>'; btn.title = on ? "Couper les sons" : "Activer les sons (essai)"; btn.setAttribute("aria-label", btn.title); btn.setAttribute("aria-pressed", on); }
+  btn.addEventListener("click", () => { on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} peint(); if (on) { audio(); note(659.25, 0, 0.2); note(987.77, 0.1, 0.35, "sine", 0.08); } });
+  peint();
+  // accueil : survol des cartes et révision
+  const grid = document.getElementById("grid");
+  if (grid && document.querySelector(".mc")) {
+    let dernier = null;
+    grid.addEventListener("mouseover", (e) => { const c = e.target.closest(".mc"); if (!c || c === dernier) return; dernier = c; const a = c.querySelector("h2 a"), k = a && a.getAttribute("href"); joue("bulle"); });
+    grid.addEventListener("mouseleave", () => { dernier = null; });
+  }
+  const has = document.getElementById("hasard");
+  if (has) has.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-r]"); if (r) { joue(r.dataset.r); return; }
+    if (e.target.closest("[data-act=voir],[data-act=passer],[data-memo]")) joue("act");
+  }, true);
+  // mémos : étoile, copier, résultat (écoute avant les autres gestionnaires)
+  window.addEventListener("click", (e) => {
+    const f = e.target.closest(".fav"); if (f) { joue(f.classList.contains("on") ? "favOff" : "favOn"); return; }
+    if (e.target.closest(".cp")) { joue("copy"); return; }
+    const cl = e.target.closest(".cl[data-r]");
+    if (cl && !e.target.closest(".cp")) { const res = document.getElementById(cl.dataset.r); if (res && res.hidden) joue("run"); }
+  }, true);
+})();
+/*/SON*/</script>
+<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"acp-combien": "2026-12-11", "db-lancer": "2026-12-11", "db-compter": "2026-12-11", "db-preparer": "2026-12-11", "db-regles": "2026-12-11", "acp-pca": "2026-12-11", "db-portrait": "2026-12-11", "db-nommer": "2026-12-11", "hi-couper": "2026-12-11", "hi-agglo": "2026-12-11", "db-usages": "2026-12-11", "db-comparer": "2026-12-11", "acp-fusionner": "2026-12-11", "acp-carte": "2026-12-11", "db-voir": "2026-12-11", "acp-echelle": "2026-12-11", "hi-portrait": "2026-12-11", "db-anomalies": "2026-12-11", "acp-correlations": "2026-12-11", "acp-dimension": "2026-12-11", "hi-limites-liste": "2026-12-11", "hi-gros": "2026-12-11", "db-densite": "2026-12-11", "hi-dessiner": "2026-12-11", "hi-linkage": "2026-12-11", "acp-limites-liste": "2026-12-11", "acp-poids": "2026-12-11", "hi-dendro": "2026-12-11", "hi-preparer": "2026-12-11", "db-coude": "2026-12-11", "db-effet": "2026-12-11", "acp-variance": "2026-12-11", "hi-fusion": "2026-12-11"},J=14,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
+<!--MORE--><script>/*MORE*/(function(){
+  /* Codes courts des tableaux : jamais coupés (tuple, [1, 2, 2]) ; les longs peuvent passer à la ligne entre deux mots. */
+  function nw(){ document.querySelectorAll('td code:not(.nw)').forEach(function (c) { if (c.textContent.length <= 18) c.classList.add('nw'); }); }
+  nw(); if (window.MutationObserver) new MutationObserver(nw).observe(document.body, {childList: true, subtree: true});
+})();
+(function(){
+  /* Sous ~1100 px, les boutons moins utilisés passent dans un menu « ⋯ » avec leur nom en clair. */
+  var bar = document.querySelector(".bar .wrap"), theme = document.getElementById("theme");
+  if (!bar || !theme || document.querySelector(".more")) return;
+  var ids = ["whyall", "resall", "son"].map(function (i) { return document.getElementById(i); }).filter(Boolean);
+  var pdf = bar.querySelector(".pdfm");
+  var d = document.createElement("details"); d.className = "more";
+  d.innerHTML = '<summary class="tb" aria-label="Plus d\'options" title="Plus d\'options"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary><div class="morep" role="menu"></div>';
+  var panel = d.querySelector(".morep");
+  var marks = ids.map(function (b) { var m = document.createComment("place"); b.parentNode.insertBefore(m, b); return m; });
+  if (pdf) {
+    var links = pdf.querySelectorAll("a");
+    if (links.length) {
+      var g = document.createElement("div"); g.className = "moreg";
+      g.innerHTML = '<span class="morek">PDF</span>';
+      links.forEach(function (a) { var c = a.cloneNode(true); c.className = "morel"; g.appendChild(c); });
+      panel.appendChild(g);
+    }
+  }
+  function label(b) {
+    if (b.id === "son" && !b.querySelector(".mlab")) {
+      var s = document.createElement("span"); s.className = "mlab"; b.appendChild(s);
+    }
+    var l = b.querySelector(".mlab"); if (l) l.textContent = b.getAttribute("aria-pressed") === "true" ? "Son activé" : "Son coupé";
+  }
+  var mq = matchMedia("(max-width: 1100px)");
+  function place() {
+    if (mq.matches) {
+      if (!d.parentNode) theme.parentNode.insertBefore(d, theme);
+      ids.slice().reverse().forEach(function (b) { panel.insertBefore(b, panel.firstChild); });
+      document.documentElement.classList.add("has-more");
+    } else {
+      ids.forEach(function (b, k) { marks[k].parentNode.insertBefore(b, marks[k].nextSibling); });
+      d.open = false; if (d.parentNode) d.parentNode.removeChild(d);
+      document.documentElement.classList.remove("has-more");
+    }
+    var son = document.getElementById("son"); if (son && mq.matches) label(son);
+  }
+  (mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place));
+  place();
+  var son = document.getElementById("son");
+  if (son && window.MutationObserver) new MutationObserver(function () { if (mq.matches) label(son); }).observe(son, {attributes: true, attributeFilter: ["aria-pressed", "title"]});
+  document.addEventListener("click", function (e) {
+    if (!d.open) return;
+    if (!d.contains(e.target)) { d.open = false; return; }
+    if (e.target.closest(".morel")) d.open = false;
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+})();/*/MORE*/</script><!--/MORE-->
+<script>/*PWA*/
+if ("serviceWorker" in navigator && /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+  addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+/*/PWA*/</script>
+</body>
+</html>
