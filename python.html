@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!--NOFLASH--><meta name="color-scheme" content="light dark"><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--PWA-->
 <link rel="manifest" href="manifest.webmanifest">
@@ -525,6 +526,8 @@ mark.hl{background:#f3d27a}
 :focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
 .card :focus-visible,.bar :focus-visible{border-radius:3px}
 input:focus-visible{outline-offset:0}
+/* Tableaux : un mot de code ne se coupe pas en deux (tuple, (4, 8)…) ; sur téléphone, les lignes deviennent des blocs */
+@media (min-width:601px){td code.nw{white-space:nowrap!important;overflow-wrap:normal!important}}
 /*/CARNET*/</style>
 <!--/CARNET-->
 </head>
@@ -589,7 +592,6 @@ input:focus-visible{outline-offset:0}
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"lambda": [["pandas-nettoyage.html", "lambda", "La même chose en une ligne (lambda)", "Pandas"]], "creer-fonction": [["pandas-nettoyage.html", "apply", "Appliquer sa propre fonction (apply)", "Pandas"]], "split-join": [["pandas-nettoyage.html", "str-split", "Plusieurs valeurs dans une case : split + explode", "Pandas"]], "methodes-chaine": [["pandas-nettoyage.html", "str-base", "Espaces, majuscules, caractères à remplacer", "Pandas"], ["sql.html", "texte", "Les fonctions de texte", "SQL"]], "and-or-not": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"]], "creer-dict": [["pandas-nettoyage.html", "map-replace", "Remplacer des valeurs", "Pandas"], ["collecte.html", "js-descendre", "Descendre dans l'imbrication", "Collecter la donnée"]], "trier-liste": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "set-doublons": [["pandas-nettoyage.html", "doublons-compter", "Compter et voir les doublons", "Pandas"], ["cloud.html", "ing-filtrer", "Ne charger que les lignes nouvelles", "Cloud & data"]], "types-base": [["pandas-nettoyage.html", "types", "Comprendre les types de colonnes", "Pandas"]], "convertir": [["pandas-nettoyage.html", "astype", "Changer le type d'une colonne", "Pandas"]], "importer": [["pandas-nettoyage.html", "importer", "Importer pandas", "Pandas"]], "lire-erreur": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "print-debug": [["git.html", "debogueur", "Le débogueur en trois gestes", "Git & VS Code"]], "creer-module": [["git.html", "lancer-script", "Exécuter un script Python", "Git & VS Code"]], "flake8": [["git.html", "pip", "Installer et regarder ses bibliothèques", "Git & VS Code"]], "catalogue-erreurs": [["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "parcourir-liste": [["ml.html", "stop-words", "Retirer les mots vides et la ponctuation", "Machine Learning"]], "f-string": [["cloud.html", "gcs-python", "Le script upload_data.py", "Cloud & data"]], "poo-lire": [["ml.html", "standard-scaler", "StandardScaler : fit sur le train, transform sur le test", "Machine Learning"]], "pyd-erreur": [["python.html", "try-except", "Attraper une erreur : try / except", "Python"]], "try-except": [["python.html", "pyd-erreur", "Une ligne refusée : ValidationError", "Python"]], "pyd-annotations": [["cloud.html", "ing-hash", "row_hash : l'empreinte d'une ligne", "Cloud & data"]], "name-main": [["cloud.html", "ing-main", "if __name__ == \"__main__\" : lancé ou importé ?", "Cloud & data"]], "trois-briques": [["culture.html", "hist-algo", "Les premiers algorithmes", "Culture data"]], "for-ou-while": [["culture.html", "hist-babbage", "Babbage et Ada Lovelace : le premier programme", "Culture data"]], "dict-imbrique": [["collecte.html", "js-format", "Un JSON, c'est un dictionnaire écrit", "Collecter la donnée"]], "comprehension": [["collecte.html", "sc-fonction", "Une fonction par fiche, puis le tableau et le CSV", "Collecter la donnée"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -4220,6 +4222,7 @@ function langOf(code){
   if (/^\.venv\\Scripts\\/.test(t)) return ["PowerShell", "lsh"];
   if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
   if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
+  if (/^<[a-z]/.test(t)) return ["HTML", "lfi"];
   if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
@@ -4446,8 +4449,13 @@ if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el
   }, true);
 })();
 /*/SON*/</script>
-<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"poo-heritage": "2026-12-10", "pyd-resume": "2026-12-10", "pyd-facultatif": "2026-12-10", "poo-classe-objet": "2026-12-10", "poo-pourquoi": "2026-12-10", "poo-quand": "2026-12-10", "poo-redefinir": "2026-12-10", "poo-methodes": "2026-12-10", "poo-lire": "2026-12-10", "poo-principes": "2026-12-10", "pyd-aller-retour": "2026-12-10", "poo-str": "2026-12-10", "poo-init": "2026-12-10", "pyd-annotations": "2026-12-10", "pyd-pourquoi": "2026-12-10", "pyd-erreur": "2026-12-10", "pyd-basemodel": "2026-12-10", "pyd-field": "2026-12-10", "poo-self": "2026-12-10", "pyd-liste": "2026-12-10"},J=14,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
+<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"poo-heritage": "2026-12-10", "poo-redefinir": "2026-12-10", "poo-principes": "2026-12-10", "poo-classe-objet": "2026-12-10", "pyd-aller-retour": "2026-12-10", "poo-pourquoi": "2026-12-10", "pyd-pourquoi": "2026-12-10", "poo-init": "2026-12-10", "poo-quand": "2026-12-10", "poo-self": "2026-12-10", "pyd-facultatif": "2026-12-10", "pyd-field": "2026-12-10", "poo-methodes": "2026-12-10", "poo-lire": "2026-12-10", "pyd-basemodel": "2026-12-10", "pyd-erreur": "2026-12-10", "poo-str": "2026-12-10", "pyd-annotations": "2026-12-10", "pyd-liste": "2026-12-10", "pyd-resume": "2026-12-10"},J=14,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
 <!--MORE--><script>/*MORE*/(function(){
+  /* Codes courts des tableaux : jamais coupés (tuple, [1, 2, 2]) ; les longs peuvent passer à la ligne entre deux mots. */
+  function nw(){ document.querySelectorAll('td code:not(.nw)').forEach(function (c) { if (c.textContent.length <= 18) c.classList.add('nw'); }); }
+  nw(); if (window.MutationObserver) new MutationObserver(nw).observe(document.body, {childList: true, subtree: true});
+})();
+(function(){
   /* Sous ~1100 px, les boutons moins utilisés passent dans un menu « ⋯ » avec leur nom en clair. */
   var bar = document.querySelector(".bar .wrap"), theme = document.getElementById("theme");
   if (!bar || !theme || document.querySelector(".more")) return;

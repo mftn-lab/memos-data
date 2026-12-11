@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!--NOFLASH--><meta name="color-scheme" content="light dark"><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--PWA-->
 <link rel="manifest" href="manifest.webmanifest">
@@ -580,6 +581,8 @@ mark.hl{background:#f3d27a}
 :focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
 .card :focus-visible,.bar :focus-visible{border-radius:3px}
 input:focus-visible{outline-offset:0}
+/* Tableaux : un mot de code ne se coupe pas en deux (tuple, (4, 8)…) ; sur téléphone, les lignes deviennent des blocs */
+@media (min-width:601px){td code.nw{white-space:nowrap!important;overflow-wrap:normal!important}}
 /*/CARNET*/</style>
 <!--/CARNET-->
 </head>
@@ -643,7 +646,6 @@ input:focus-visible{outline-offset:0}
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"group-by": [["pandas-nettoyage.html", "groupby", "Un calcul par groupe (groupby)", "Pandas"], ["cloud.html", "bq-agreger", "Une première requête d'agrégation", "Cloud & data"]], "agregats": [["pandas-nettoyage.html", "agg", "Plusieurs calculs d'un coup (agg)", "Pandas"]], "inner-join": [["pandas-nettoyage.html", "merge", "Relier deux tableaux par une colonne commune (merge)", "Pandas"]], "full-join": [["pandas-nettoyage.html", "merge-ou-concat", "merge ou concat ?", "Pandas"]], "where-base": [["pandas-nettoyage.html", "filtre", "Garder les lignes qui respectent une condition", "Pandas"]], "and-or": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"], ["python.html", "and-or-not", "Combiner des conditions : and, or, not", "Python"]], "order-by": [["pandas-nettoyage.html", "trier", "Trier", "Pandas"]], "distinct": [["pandas-nettoyage.html", "doublons-compter", "Compter et voir les doublons", "Pandas"]], "is-null": [["pandas-nettoyage.html", "vides-compter", "Compter les cases vides", "Pandas"]], "null-agregats": [["pandas-nettoyage.html", "dropna", "Supprimer les lignes qui ont des vides", "Pandas"]], "case-when": [["pandas-nettoyage.html", "cut", "Découper en tranches", "Pandas"], ["powerbi.html", "pq-conditionnelle", "La colonne conditionnelle : le CASE WHEN de Power Query", "Power BI"], ["datastudio.html", "cc-case", "Ranger avec CASE", "Data Studio"]], "pivot": [["pandas-nettoyage.html", "pivot", "Croiser deux colonnes (pivot_table)", "Pandas"]], "types": [["pandas-nettoyage.html", "types", "Comprendre les types de colonnes", "Pandas"]], "texte": [["python.html", "methodes-chaine", "Les méthodes à connaître", "Python"]], "ligne-commande": [["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "orphelins": [["sql.html", "sq-colonne", "La sous-requête colonne : IN et NOT IN", "SQL"]], "sq-colonne": [["sql.html", "orphelins", "Trouver ce qui n'a pas de correspondance", "SQL"]], "pieges-jointures": [["sql.html", "v-perf-entreprise", "v_perf_entreprise : CA, commandes et panier moyen par client", "SQL"]], "v-perf-entreprise": [["sql.html", "pieges-jointures", "Trois pièges des jointures", "SQL"], ["sql.html", "part-total", "La part de chaque ligne dans le total", "SQL"]], "part-total": [["sql.html", "v-perf-entreprise", "v_perf_entreprise : CA, commandes et panier moyen par client", "SQL"], ["powerbi.html", "calc-part", "La part du total", "Power BI"]], "with-cte": [["sql.html", "v-credit-client", "v_credit_client : une CTE sur une vue, et des CASE", "SQL"]], "v-credit-client": [["sql.html", "with-cte", "La clause WITH (CTE) : donner un nom à une sous-requête", "SQL"]], "faits-dimensions": [["sql.html", "fait-payment", "fait_payment : ta table de faits des paiements", "SQL"], ["sql.html", "denormaliser", "Quand on dénormalise volontairement", "SQL"], ["cloud.html", "etoile-gold", "La couche Gold : le schéma en étoile", "Cloud & data"], ["powerbi.html", "mod-relation", "Créer les relations de l'étoile", "Power BI"], ["datastudio.html", "mo-etoile", "Faits, dimensions, clés", "Data Studio"]], "fait-payment": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"]], "auto-jointure": [["sql.html", "brief-base", "La base classicmodels et ses règles", "SQL"]], "brief-base": [["sql.html", "auto-jointure", "L'auto-jointure : une table avec elle-même", "SQL"]], "regles-mld": [["sql.html", "create-table", "Créer une table : nom, type, contraintes", "SQL"]], "create-table": [["sql.html", "regles-mld", "Les trois règles de transformation", "SQL"]], "normalisation": [["sql.html", "oltp-olap", "OLTP pour enregistrer, OLAP pour analyser", "SQL"]], "oltp-olap": [["sql.html", "normalisation", "Normaliser : découper pour supprimer la répétition", "SQL"], ["cloud.html", "oltp-olap-cloud", "OLTP pour enregistrer, OLAP pour analyser", "Cloud & data"]], "denormaliser": [["sql.html", "faits-dimensions", "Faits et dimensions : le schéma en étoile", "SQL"]], "ordre-logique": [["sql.html", "top-n", "Le top N de chaque groupe", "SQL"], ["powerbi.html", "pq-recette", "Power Query enregistre une recette", "Power BI"]], "top-n": [["sql.html", "ordre-logique", "On écrit dans un ordre, SQL lit dans un autre", "SQL"]], "transaction": [["sql.html", "update", "Modifier des lignes : UPDATE", "SQL"]], "update": [["sql.html", "transaction", "Les transactions : tout ou rien", "SQL"]], "vues": [["sql.html", "table-ou-vue", "Étape 7 : table chargée ou vue ?", "SQL"]], "table-ou-vue": [["sql.html", "vues", "Les vues : une requête enregistrée dans la base", "SQL"]], "sq-correlee": [["sql.html", "partition-by", "PARTITION BY : un calcul par groupe, toutes les lignes gardées", "SQL"]], "partition-by": [["sql.html", "sq-correlee", "La sous-requête corrélée : rejouée pour chaque ligne", "SQL"]], "ntile": [["ml.html", "kmeans-comprendre", "Comment le K-means trouve ses groupes", "Machine Learning"]], "etl-elt": [["cloud.html", "etl-elt-cloud", "ETL ou ELT : nettoyer avant ou après avoir rangé", "Cloud & data"], ["powerbi.html", "mod-import", "Import ou DirectQuery", "Power BI"]], "joindre": [["cloud.html", "bq-join", "Croiser deux tables : JOIN", "Cloud & data"]], "left-join": [["datastudio.html", "mo-combiner", "Combiner les données (une jointure gauche)", "Data Studio"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -754,12 +756,12 @@ SELECT DATABASE();`],["Lister les tables de la base", c`SHOW TABLES;`],["Affiche
    tip:"Optimisations possibles au MPD : un index sur les colonnes souvent recherchées (l'email), une contrainte de validation (prix > 0), des vues pour simplifier les requêtes complexes."}
  ]},
  {id:"normaliser", ic:"cut", t:"Pourquoi plusieurs tables : la normalisation", cards:[
-  {id:"normalisation", u:1, t:"Normaliser : découper pour supprimer la répétition", k:"normalisation forme normale 1nf 2nf 3nf repetition anomalie mise a jour insertion suppression",
-   lead:"Pourquoi découper en plusieurs tables plutôt que tout mettre dans une seule ? La réponse tient en un mot : **la répétition**.",
+  {id:"normalisation", u:1, t:"Normaliser : découper pour supprimer la répétition", k:"normalisation forme normale normal form 1nf 2nf 3nf premiere deuxieme troisieme repetition anomalie mise a jour insertion suppression cle entiere dependance",
+   lead:"Pourquoi découper en plusieurs tables plutôt que tout mettre dans une seule ? La réponse tient en un mot : **la répétition**. Pour découper proprement, on suit trois règles appelées **formes normales** : 1NF, 2NF, 3NF (NF pour « Normal Form », forme normale en anglais).",
    fig:"normal",
-   tab:[["Forme","Règle","Dans l'exemple"],["1NF","une seule valeur par case, jamais une liste","« Souris MX, Clavier K70 » éclaté en une ligne par produit"],["2NF","chaque colonne dépend de la clé entière, pas d'un morceau","le client dépend de la vente seule, la catégorie du produit seul : on sépare `sale`, `customer`, `product`, `sale_product`"],["3NF","aucune colonne ordinaire n'en détermine une autre","le nom de catégorie sort de `product` dans sa propre table `category`"]],
+   tab:[["Forme","En clair","La question à se poser","Dans l'exemple"],["**1NF** · 1re forme normale","une seule valeur par case, jamais une liste","« Y a-t-il plusieurs valeurs dans une même case ? »","la case « Souris, Clavier » devient deux lignes, une par produit"],["**2NF** · 2e forme normale","quand la clé est faite de plusieurs colonnes, chaque colonne dépend de la clé **entière**, pas d'un seul morceau","« Cette colonne a-t-elle besoin de toute la clé, ou d'une partie seulement ? »","dans `sale_product`, la clé est `(sale_id, product_id)`. Le nom du produit ne dépend que de `product_id` : il part dans `product`. Seule `quantity` a besoin des deux"],["**3NF** · 3e forme normale","une colonne ordinaire ne doit pas dépendre d'une **autre colonne ordinaire** : seulement de la clé","« Si je connais cette autre colonne, est-ce que je connais déjà celle-ci ? »","dans `product`, connaître `category_id` suffit pour connaître `category_name` : le nom de catégorie part dans sa propre table `category`"]],
    why:"Une table unique crée trois anomalies. **Mise à jour** : Alice change d'email, il faut modifier toutes ses lignes, et en oublier une crée deux vérités. **Insertion** : impossible d'enregistrer un client qui n'a rien acheté. **Suppression** : on supprime une vente, on perd l'existence même du client.",
-   tip:"Le schéma final de `sales_db` est en 3NF, et ce n'est pas un hasard : c'est le résultat de cette démarche. En pratique, la 3NF suffit dans l'immense majorité des cas. Cette semaine, on te demande de **savoir lire** un schéma normalisé, pas de normaliser seul."},
+   tip:"Les trois formes s'empilent comme des marches : une table en 3NF respecte forcément la 1NF et la 2NF. Le schéma final de `sales_db` est en 3NF, et ce n'est pas un hasard : c'est le résultat de cette démarche. En pratique, la 3NF suffit dans l'immense majorité des cas. Cette semaine, on te demande de **savoir lire** un schéma normalisé, pas de normaliser seul."},
   {id:"denormaliser", but:"Afficher le nom de la catégorie à côté de chaque produit, alors qu'il est rangé dans une autre table.", t:"Quand on dénormalise volontairement", k:"denormaliser denormalisation jointure performance repeter category_name decision",
    s:[["En 3NF, afficher le nom de catégorie demande une jointure", c`SELECT p.product_name, c.category_name
 FROM product p
@@ -2469,14 +2471,6 @@ if (window.claude && typeof window.claude.use === "function") {
     });
   }).catch(() => {});
 }
-/*STATSJS*/
-(function(){
-  const el = document.getElementById("stats"); if (!el) return;
-  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
-  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
-  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
-})();
-/*/STATSJS*/
 /*UXJS*/
 (function(){
 /* ---------- Favoris (communs à tous les mémos) ---------- */
@@ -2773,6 +2767,7 @@ function langOf(code){
   if (/^\.venv\\Scripts\\/.test(t)) return ["PowerShell", "lsh"];
   if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
   if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
+  if (/^<[a-z]/.test(t)) return ["HTML", "lfi"];
   if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
@@ -2923,6 +2918,14 @@ if (el) { reveal(el); layout(); }
 if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el.closest("section.sec"); if (sc) { pinned = sc.id; setActive(sc.id); } } el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1700); }, 250);
 })();
 /*/UXJS*/
+/*STATSJS*/
+(function(){
+  const el = document.getElementById("stats"); if (!el) return;
+  const nCards = ALL.reduce((a, s) => a + s.cards.length, 0), nRun = document.querySelectorAll("main .run").length, nComp = document.querySelectorAll("main .comp").length;
+  const I = {"sec": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>", "card": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/></svg>", "run": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5l11 7-11 7z\"/></svg>", "comp": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>"};
+  el.innerHTML = '<span>' + I.sec + "<b>" + ALL.length + "</b> sections</span><span>" + I.card + "<b>" + nCards + "</b> fiches</span>";
+})();
+/*/STATSJS*/
 }
 </script>
 <script>/*SQLZOOM*/
@@ -3003,6 +3006,11 @@ document.addEventListener("click", (e) => {
 })();
 /*/SON*/</script>
 <!--MORE--><script>/*MORE*/(function(){
+  /* Codes courts des tableaux : jamais coupés (tuple, [1, 2, 2]) ; les longs peuvent passer à la ligne entre deux mots. */
+  function nw(){ document.querySelectorAll('td code:not(.nw)').forEach(function (c) { if (c.textContent.length <= 18) c.classList.add('nw'); }); }
+  nw(); if (window.MutationObserver) new MutationObserver(nw).observe(document.body, {childList: true, subtree: true});
+})();
+(function(){
   /* Sous ~1100 px, les boutons moins utilisés passent dans un menu « ⋯ » avec leur nom en clair. */
   var bar = document.querySelector(".bar .wrap"), theme = document.getElementById("theme");
   if (!bar || !theme || document.querySelector(".more")) return;

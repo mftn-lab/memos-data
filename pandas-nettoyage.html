@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!--NOFLASH--><meta name="color-scheme" content="light dark"><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--PWA-->
 <link rel="manifest" href="manifest.webmanifest">
@@ -534,6 +535,8 @@ mark.hl{background:#f3d27a}
 :focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
 .card :focus-visible,.bar :focus-visible{border-radius:3px}
 input:focus-visible{outline-offset:0}
+/* Tableaux : un mot de code ne se coupe pas en deux (tuple, (4, 8)…) ; sur téléphone, les lignes deviennent des blocs */
+@media (min-width:601px){td code.nw{white-space:nowrap!important;overflow-wrap:normal!important}}
 /*/CARNET*/</style>
 <!--/CARNET-->
 </head>
@@ -599,7 +602,6 @@ input:focus-visible{outline-offset:0}
   </div>
 </footer>
 
-<script>/*SEE*/window.SEE={"lambda": [["python.html", "lambda", "La fonction lambda", "Python"]], "apply": [["python.html", "creer-fonction", "Créer et appeler une fonction", "Python"]], "str-split": [["python.html", "split-join", "Découper et recoller : split / join", "Python"], ["collecte.html", "js-meta", "meta : remonter chercher le contexte", "Collecter la donnée"]], "str-base": [["python.html", "methodes-chaine", "Les méthodes à connaître", "Python"]], "filtre-plusieurs": [["python.html", "and-or-not", "Combiner des conditions : and, or, not", "Python"], ["sql.html", "and-or", "Combiner des conditions : AND, OR, parenthèses", "SQL"], ["streamlit.html", "st-filtres", "Plusieurs filtres à la suite", "Streamlit"], ["pandas-nettoyage.html", "np-masque", "Filtrer avec un masque", "Pandas"]], "map-replace": [["python.html", "creer-dict", "Créer et lire un dictionnaire", "Python"], ["ml.html", "map-binaire", "Deux valeurs : map ou factorize", "Machine Learning"]], "trier": [["python.html", "trier-liste", "Trier : sorted ou sort", "Python"], ["sql.html", "order-by", "Trier le résultat : ORDER BY", "SQL"], ["streamlit.html", "st-colonnes", "Côte à côte : st.columns", "Streamlit"]], "doublons-compter": [["python.html", "set-doublons", "Enlever les doublons, compter les valeurs différentes", "Python"], ["sql.html", "distinct", "Supprimer les doublons du résultat : DISTINCT", "SQL"]], "types": [["python.html", "types-base", "Créer une variable et connaître son type", "Python"], ["sql.html", "types", "Les types de données", "SQL"]], "astype": [["python.html", "convertir", "Convertir un type", "Python"]], "importer": [["python.html", "importer", "Importer : les quatre formes", "Python"], ["git.html", "gd-trois", "Les trois vérifications qui tranchent", "Git & VS Code"]], "lire": [["git.html", "notebook-local", "Ses notebooks en local", "Git & VS Code"], ["git.html", "chemins", "Chemin absolu, chemin relatif", "Git & VS Code"], ["cloud.html", "gcs-challenge", "Challenge : nettoyer avec pandas, déposer dans clean/", "Cloud & data"], ["collecte.html", "sc-fonction", "Une fonction par fiche, puis le tableau et le CSV", "Collecter la donnée"]], "to-csv": [["git.html", "gitignore-contenu", "Ce qu'on n'envoie jamais", "Git & VS Code"]], "remplir-groupe": [["ml.html", "manquants-ml", "Plus aucune case vide avant le modèle", "Machine Learning"]], "dropna": [["ml.html", "manquants-ml", "Plus aucune case vide avant le modèle", "Machine Learning"], ["sql.html", "null-agregats", "NULL dans les calculs : compter, moyenner, diviser", "SQL"]], "get-dummies": [["ml.html", "get-dummies", "Trois valeurs ou plus : get_dummies", "Machine Learning"]], "drop-colonnes": [["ml.html", "choisir-x", "Garder les colonnes qui décrivent, pas celles qui identifient", "Machine Learning"]], "regarder-colonne": [["ml.html", "equilibre", "Regarder l'équilibre des classes : quand une classe est rare, l'accuracy ment", "Machine Learning"], ["streamlit.html", "gr-integres", "Les graphiques intégrés : une ligne", "Streamlit"]], "groupby": [["ml.html", "kmeans-decrire", "Le vrai travail : dire qui sont les groupes", "Machine Learning"], ["sql.html", "group-by", "Regrouper : GROUP BY", "SQL"]], "remplir-mediane": [["ml.html", "simple-imputer", "SimpleImputer : remplir les cases vides avec une valeur apprise", "Machine Learning"]], "agg": [["sql.html", "agregats", "Résumer une colonne : COUNT, SUM, AVG, MIN, MAX", "SQL"]], "merge": [["sql.html", "inner-join", "INNER JOIN : seulement ce qui correspond", "SQL"]], "merge-ou-concat": [["sql.html", "full-join", "FULL OUTER JOIN : tout, des deux côtés", "SQL"]], "filtre": [["sql.html", "where-base", "WHERE et les opérateurs", "SQL"], ["collecte.html", "co-selecteurs", "Un sélecteur CSS, c'est une adresse", "Collecter la donnée"]], "vides-compter": [["sql.html", "is-null", "Les valeurs absentes : IS NULL", "SQL"]], "cut": [["sql.html", "case-when", "CASE WHEN : des tranches qui viennent du métier", "SQL"]], "pivot": [["sql.html", "pivot", "L'agrégat conditionnel : un tableau croisé en SQL", "SQL"], ["powerbi.html", "pq-depivoter", "Dépivoter : des colonnes d'années aux lignes", "Power BI"]], "remplir-choisir": [["cloud.html", "gcs-challenge", "Challenge : nettoyer avec pandas, déposer dans clean/", "Cloud & data"]], "doublons-supprimer": [["powerbi.html", "pq-lignes", "Filtrer, trier, dédoublonner, remplacer", "Power BI"]], "iqr": [["graphiques.html", "lg-boxplot", "Lire une boîte à moustaches", "Graphiques"]], "boxplot-groupes": [["graphiques.html", "lg-groupes", "Comparer des groupes côte à côte", "Graphiques"]], "to-datetime": [["datastudio.html", "ds-date", "Une date lue comme du texte : la réparer", "Data Studio"], ["streamlit.html", "st-saisie", "Saisir du texte, une date", "Streamlit"]], "astype-str": [["collecte.html", "sc-encoding", "r.encoding : le £ qui devient Â£", "Collecter la donnée"]], "str-contains": [["streamlit.html", "st-filtres", "Plusieurs filtres à la suite", "Streamlit"]], "np-masque": [["pandas-nettoyage.html", "filtre-plusieurs", "Combiner plusieurs conditions", "Pandas"]]};/*/SEE*/</script>
 <script>
 {
 const c = String.raw;
@@ -634,7 +636,7 @@ print(np.eye(3))            # 1 sur la diagonale, 0 ailleurs`]],
 print(ventes.ndim)    # nombre de dimensions
 print(ventes.size)    # nombre total de valeurs
 print(ventes.dtype)   # type des valeurs`]],
-   tab:[["Dimensions","Exemple","shape"],["1D : un vecteur","`np.array([1, 2, 3, 4])`","(4,)"],["2D : une matrice, comme une feuille Excel","4 régions × 8 mois","(4, 8)"],["3D : une pile de matrices","une image couleur (lignes, colonnes, rouge-vert-bleu)","(2, 2, 3)"]],
+   tab:[["Dimensions","Exemple","shape"],["1D : un vecteur","`np.array([1, 2, 3, 4])`","`(4,)`"],["2D : une matrice, comme une feuille Excel","4 régions × 8 mois","`(4, 8)`"],["3D : une pile de matrices","une image couleur (lignes, colonnes, rouge-vert-bleu)","`(2, 2, 3)`"]],
    why:"Le nombre de dimensions, c'est le nombre de paires de crochets imbriqués. En analyse de données, on travaille presque toujours en 1D et 2D ; la 3D apparaît avec les images et le deep learning.",
    trap:"Toutes les valeurs ont le même type. Un seul décimal suffit pour tout passer en décimaux : `np.array([12, 8.5])` donne `[12. , 8.5]` (`float64`). Et un seul texte, par exemple `'2'` au lieu de `2`, passe tout le tableau en texte (`dtype('<U21')`) : plus aucun calcul possible. C'est cette règle du type unique qui permet à NumPy d'aller vite."}
  ]},
@@ -1593,6 +1595,7 @@ function langOf(code){
   if (/^\.venv\\Scripts\\/.test(t)) return ["PowerShell", "lsh"];
   if (/^"terminal\./.test(t)) return ["settings.json", "lfi"];
   if (/^(<{7}|# Portfolio)/.test(t)) return ["README.md", "lfi"];
+  if (/^<[a-z]/.test(t)) return ["HTML", "lfi"];
   if (/^\.(env|venv\/)/.test(t)) return [".gitignore", "lfi"];
   if (/^mysql\s/.test(t)) return ["Terminal", "lsh"];
   if (PAGE === "projet.html") return ["Modèle à copier", "lfi"];
@@ -1819,8 +1822,13 @@ if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el
   }, true);
 })();
 /*/SON*/</script>
-<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"np-masque": "2026-12-10", "np-decrire": "2026-12-10", "np-reshape": "2026-12-10", "np-hasard": "2026-12-10", "np-pourquoi": "2026-12-10", "np-calculer": "2026-12-10", "np-creer": "2026-12-10", "np-axis": "2026-12-10", "np-index": "2026-12-10", "date-fr": "2026-12-10", "date-fr-affichage": "2026-12-10"},J=14,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
+<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"np-decrire": "2026-12-10", "np-pourquoi": "2026-12-10", "np-index": "2026-12-10", "np-axis": "2026-12-10", "np-hasard": "2026-12-10", "np-reshape": "2026-12-10", "np-creer": "2026-12-10", "np-calculer": "2026-12-10", "np-masque": "2026-12-10", "date-fr-affichage": "2026-12-10", "date-fr": "2026-12-10"},J=14,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
 <!--MORE--><script>/*MORE*/(function(){
+  /* Codes courts des tableaux : jamais coupés (tuple, [1, 2, 2]) ; les longs peuvent passer à la ligne entre deux mots. */
+  function nw(){ document.querySelectorAll('td code:not(.nw)').forEach(function (c) { if (c.textContent.length <= 18) c.classList.add('nw'); }); }
+  nw(); if (window.MutationObserver) new MutationObserver(nw).observe(document.body, {childList: true, subtree: true});
+})();
+(function(){
   /* Sous ~1100 px, les boutons moins utilisés passent dans un menu « ⋯ » avec leur nom en clair. */
   var bar = document.querySelector(".bar .wrap"), theme = document.getElementById("theme");
   if (!bar || !theme || document.querySelector(".more")) return;
