@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<!--NOFLASH--><meta name="color-scheme" content="light dark"><style>@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.15s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";var m=document.querySelector('meta[name=color-scheme]');if(m&&t)m.content=t;addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
+<!--NOFLASH--><meta name="color-scheme" content="light dark"><link rel="expect" href="#page-prete" blocking="render"><style>@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.15s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";var m=document.querySelector('meta[name=color-scheme]');if(m&&t)m.content=t;addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--PWA-->
 <link rel="manifest" href="manifest.webmanifest">
@@ -300,5 +300,5 @@ if ("serviceWorker" in navigator && /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1
   addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
 }
 /*/PWA*/</script>
-</body>
+<div id="page-prete" hidden></div></body>
 </html>
