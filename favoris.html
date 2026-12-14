@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<!--NOFLASH--><meta name="color-scheme" content="light dark"><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
+<!--NOFLASH--><meta name="color-scheme" content="light dark"><style>@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.15s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("memo-theme")}catch(e){}if(t)r.dataset.theme=t;var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.style.background=d?"#16181d":"#f6f1e7";var m=document.querySelector('meta[name=color-scheme]');if(m&&t)m.content=t;addEventListener("DOMContentLoaded",function(){r.style.background=""})})()</script><!--/NOFLASH-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--PWA-->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1c3f8f">
+<meta name="theme-color" content="#f6f1e7">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
