@@ -942,12 +942,29 @@ pip list`],["Dans le notebook : sur quel Python tourne le noyau", c`import sys; 
    tip:"Le dossier ouvert, l'interpréteur des scripts et le kernel du notebook sont trois réglages distincts : les trois doivent pointer sur le même projet.",
    comp:true}
  ]},
- {id:"uv", ic:"bolt", t:"Aller plus loin : uv", cards:[
-  {id:"uv-equivalences", t:"pip et venv, ou uv : les équivalences", k:"uv pip venv rust rapide pyproject toml add sync run init",
-   tab:[["Avec pip et venv","Avec uv"],["`python -m venv .venv`","`uv venv`"],["`source .venv/Scripts/activate`","inutile : `uv run` s'en charge"],["`pip install pandas`","`uv add pandas`"],["`pip freeze > requirements.txt`","automatique, dans `pyproject.toml`"],["`pip install -r requirements.txt`","`uv sync`"]],
-   s:[["Installer uv", c`pip install uv`],["Créer un projet (dossier, .gitignore, pyproject.toml…)", c`uv init essai-uv`],["Ajouter une bibliothèque", c`uv add pandas`],["Exécuter sans activer", c`uv run python main.py`],["Reconstituer un projet cloné", c`uv sync`]],
-   trap:"`uv init` crée aussi un dépôt Git (`.git`) : ne refais pas `git init` derrière, passe directement à `git status`.",
-   why:"Mêmes notions, outil plus rapide (écrit en Rust) et une commande en moins. Un dépôt avec un `pyproject.toml` et sans `requirements.txt` est géré avec uv : `uv sync`."}
+ {id:"uv", ic:"bolt", t:"uv : gérer un projet Python", cards:[
+  {id:"uv-idee", t:"uv en une phrase", k:"uv quoi pourquoi venv pip un seul outil rust rapide astral environnement bibliotheques commandes essentielles",
+   lead:"**uv fait le travail de venv et de pip en un seul outil** : il crée l'environnement, installe les bibliothèques, note leurs versions exactes et lance le code, sans rien à activer.",
+   tab:[["Besoin","Commande","Ce qu'elle fait"],["Démarrer un projet","`uv init . --python 3.12`","crée `pyproject.toml` et `.python-version` ; pas encore d'environnement"],["Ajouter une bibliothèque","`uv add dbt-bigquery`","crée le `.venv` s'il n'existe pas, installe, et note la bibliothèque dans `pyproject.toml` et `uv.lock`"],["Lancer une commande","`uv run dbt debug`","utilise le `.venv` du projet, sans l'activer"],["Recréer l'environnement ailleurs","`uv sync`","réinstalle exactement les versions notées dans `uv.lock`"],["Lire un ancien requirements.txt","`uv pip install -r requirements.txt`","compatibilité avec la méthode pip"]],
+   s:[["Installer uv (une fois sur la machine)", c`pip install uv`]],
+   why:"Avec venv et pip, c'est toi qui fais chaque étape à la main : créer, activer, installer, puis penser à `pip freeze`. uv enchaîne tout et tient la liste à jour tout seul. Il est aussi beaucoup plus rapide (écrit en Rust)."},
+  {id:"uv-init", t:"Démarrer un projet : init, add, run", k:"uv init add run python version pyproject toml python-version demarrer projet dossier pwd git gitignore main.py dbt-bigquery lancer sans activer",
+   s:[["1. Vérifier où l'on est", c`pwd`],["2. Faire du dossier courant un projet uv, en Python 3.12", c`uv init . --python 3.12`],["Voir ce qui a été créé", c`ls -a`],["3. Ajouter une bibliothèque", c`uv add dbt-bigquery`],["4. Lancer, sans activer", c`uv run python main.py`],["Lancer un outil installé dans le projet", c`uv run dbt debug`]],
+   why:"`uv init` crée la fiche d'identité du projet, mais **pas encore d'environnement**. Le premier `uv add` fait le reste : il crée le `.venv` avec la version de Python du projet (téléchargée si l'ordinateur ne l'a pas), installe la bibliothèque et l'inscrit dans `pyproject.toml` et `uv.lock`. Ensuite, `uv run` lance tout dans ce `.venv`, sans `source .venv/Scripts/activate`.",
+   trap:"Lancé dans le mauvais dossier, `uv init` fait de ce dossier son projet : toujours `pwd` avant. S'il a créé un `.git` (seulement quand le dossier n'est pas déjà dans un dépôt), ne refais pas `git init` derrière.",
+   tip:"uv donne au projet le nom du dossier, en remplaçant `_` par `-` : `failles_dbt` devient `failles-dbt`."},
+  {id:"uv-fichiers", t:"Les fichiers, et recréer l'environnement ailleurs", k:"uv fichiers pyproject toml uv.lock python-version venv gitignore versionner github sync clone requirements uv pip install -r",
+   tab:[["Fichier","Ce que c'est","Sur GitHub ?"],["`pyproject.toml`","la fiche d'identité du projet : nom, version de Python, bibliothèques","oui"],["`uv.lock`","les versions exactes de **toutes** les bibliothèques","oui"],["`.python-version`","la version de Python du projet","oui"],["`.venv/`","l'environnement lui-même","jamais (`.gitignore`)"]],
+   s:[["Après un git clone : tout réinstaller à l'identique", c`uv sync`],["Un projet qui n'a qu'un requirements.txt", c`uv pip install -r requirements.txt`]],
+   why:"`uv.lock` garantit que tout le monde obtient exactement la même installation : c'est le rôle de `requirements.txt`, mais tenu à jour tout seul. `uv sync` le relit et reconstruit le `.venv` à l'identique.",
+   tip:"Complément : `uv pip install -r` installe sans rien noter dans `pyproject.toml`. Pour faire passer définitivement un ancien projet à uv, `uv add -r requirements.txt` inscrit en plus chaque bibliothèque."},
+  {id:"uv-equivalences", t:"venv + pip ou uv : comparer", k:"uv pip venv comparer equivalences rust rapide pyproject toml add sync run init activer requirements deux environnements dbt failles_dbt 3.12 3.13",
+   tab:[["","venv + pip","uv"],["Créer l'environnement","`python -m venv .venv`","automatique (`uv add`)"],["Version de Python","celle de l'ordinateur","celle demandée, téléchargée si besoin"],["Activer","`source .venv/Scripts/activate`","inutile (`uv run`)"],["Installer","`pip install pandas`","`uv add pandas`"],["Liste des bibliothèques","`requirements.txt`, à tenir à jour soi-même (`pip freeze`)","`pyproject.toml` et `uv.lock`, mis à jour tout seuls"],["Réinstaller ailleurs","`pip install -r requirements.txt`","`uv sync`"],["Vitesse","normale","beaucoup plus rapide"]],
+   why:"Les deux méthodes cohabitent très bien, même dans un seul projet. Dans ton projet : la racine (scripts, notebooks) en venv + pip avec Python 3.13, et `failles_dbt/` en uv avec Python 3.12, la version exigée par dbt. **Une étape de la chaîne, un environnement** : chacun garde ses versions, sans conflit.",
+   tip:"Place-toi dans `failles_dbt/` avant les commandes uv : `cd failles_dbt` puis `uv run dbt debug`."},
+  {id:"uv-pieges", t:"Les pièges de uv", k:"uv pieges erreur mauvais dossier acces refuse windows venv supprime vs code nom dossier dbt self-dependencies conflit",
+   tab:[["Piège","Ce qui se passe","La parade"],["`uv init` dans le mauvais dossier","uv fait de ce dossier son projet","`pwd` avant"],["Un `.venv` existe déjà, avec une autre version de Python","uv veut l'effacer pour le recréer ; si VS Code ou un notebook l'utilise, Windows refuse (**Accès refusé**) et l'environnement peut rester à moitié supprimé","fermer VS Code, supprimer le `.venv`, relancer `uv add` ou `uv sync`"],["Créer le `.venv` à la main avant `uv add`","il prend le Python de l'ordinateur, pas celui du projet","laisser uv le créer"],["Le dossier porte le nom d'une bibliothèque (`dbt`)","le projet s'appelle comme elle : uv refuse de l'installer","renommer le dossier (`failles_dbt`)"]],
+   s:[["Le dernier piège : un dossier nommé dbt", c`uv add dbt`]]}
  ]}
 ]},
 {g:"Git en local", col:"orange", sections:[
@@ -1254,6 +1271,12 @@ const ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" str
 const ICON_TIP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const ICON_TRAP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
 /*OUT*/const OUT = {
+ "uv-init#1": {out:[["o", c`Initialized project ${"`"}failles-dbt${"`"} at ${"`"}/c/Users/.../failles_dbt${"`"}`], ["i", "Le projet prend le nom du dossier, avec - à la place de _. Le chemin dépend de ta machine."]]},
+ "uv-init#2": {out:[["o", c`.  ..  .git  .gitignore  .python-version  README.md  main.py  pyproject.toml`], ["i", "Pas encore de .venv : il arrivera au premier uv add ou uv run. Ici le dossier n'était pas dans un dépôt Git, d'où .git et .gitignore."]]},
+ "uv-init#4": {out:[["o", c`Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Hello from failles-dbt!`], ["i", "Premier lancement : uv crée le .venv en Python 3.12, puis lance le main.py d'exemple. Les fois suivantes, seule la dernière ligne s'affiche."]]},
+ "uv-pieges#0": {out:[["e", "error: Requirement name `dbt` matches project name `dbt`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`dbt`) is shadowing that of a third-party dependency, consider renaming the project."], ["i", "uv lit : « ton projet s'appelle déjà dbt, il ne peut pas s'installer lui-même ». Le remède : renommer le dossier."]]},
  "gp-venv#1": {out:[["o", c`/c/Users/VotrePrenom/Documents/nom-du-projet/.venv/Scripts/python
 pip 24.0 from C:\Users\VotrePrenom\Documents\nom-du-projet\.venv\Lib\site-packages\pip (python 3.13)`], ["i", "Les deux chemins passent par .venv : l'environnement est le bon. Exemple : le reste du chemin dépend de ta machine."]]},
  "gp-git-local#0": {out:[["i", "Rien ne s'affiche ? Git ne te connaît pas encore : passe au bloc suivant. Sinon, ton nom et ton e-mail s'affichent."]]},
@@ -2143,7 +2166,7 @@ if (el) setTimeout(() => { el.scrollIntoView({block: "center"}); { const sc = el
   }, true);
 })();
 /*/SON*/</script>
-<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"gp-donnees": "2026-12-08", "gp-routine": "2026-12-08", "gp-readme": "2026-12-08", "language-server": "2026-12-08"},J=7,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
+<!--NOUVEAU--><script>/*NOUVEAU*/(function(){var N={"gp-donnees": "2026-12-08", "gp-routine": "2026-12-08", "gp-readme": "2026-12-08", "language-server": "2026-12-08", "uv-idee": "2026-12-15", "uv-init": "2026-12-15", "uv-fichiers": "2026-12-15", "uv-pieges": "2026-12-15"},J=7,now=Date.now();function f(){document.querySelectorAll('.card[id]').forEach(function(c){var d=N[c.id];if(!d||c.dataset.nv)return;if((now-Date.parse(d))/864e5>J)return;c.dataset.nv=1;var h=c.querySelector('h3');if(!h)return;var s=document.createElement('span');s.className='nouveau';s.textContent='Nouveau';s.title='Fiche ajoutée le '+d.split('-').reverse().join('/');h.appendChild(s);});}f();new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();/*/NOUVEAU*/</script><!--/NOUVEAU-->
 <!--MORE--><script>/*MORE*/(function(){
   /* Codes courts des tableaux : jamais coupés (tuple, [1, 2, 2]) ; les longs peuvent passer à la ligne entre deux mots. */
   function nw(){ document.querySelectorAll('td code:not(.nw)').forEach(function (c) { if (c.textContent.length <= 18) c.classList.add('nw'); }); }
