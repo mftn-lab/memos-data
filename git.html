@@ -1440,7 +1440,8 @@ function venn(kind){
   const fill = kind === "left" ? L + f + "/>" : kind === "right" ? R + f + "/>" : kind === "inner" ? R + f + ' clip-path="url(#cpL)"/>' : L + f + "/>" + R + f + "/>";
   return '<svg width="48" height="28" viewBox="0 0 48 28" aria-label="' + kind + '">' + fill + L + o + R + o + "</svg>";
 }
-const cell = (v) => v.startsWith("@venn:") ? venn(v.slice(6)) : fmt(v);
+const cell = (v) => { if (!v.startsWith("@venn:")) return fmt(v); const i = v.indexOf(" "), k = i < 0 ? v.slice(6) : v.slice(6, i); return '<span class="vnc">' + venn(k) + (i < 0 ? "" : "<span>" + fmt(v.slice(i + 1)) + "</span>") + "</span>"; };
+document.head.insertAdjacentHTML("beforeend", "<style>.vnc{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.vnc svg{flex:none}</style>");
 const table = (rows) => '<div class="tbl"><table><thead><tr>' + rows[0].map((h) => "<th>" + fmt(h) + "</th>").join("") + "</tr></thead><tbody>"
   + rows.slice(1).map((r) => "<tr>" + r.map((v, j) => '<td data-l="' + esc(rows[0][j].replace(/`/g, "")) + '">' + cell(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
 
